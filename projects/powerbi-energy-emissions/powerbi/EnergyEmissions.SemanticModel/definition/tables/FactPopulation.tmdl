@@ -1,0 +1,39 @@
+table FactPopulation
+	lineageTag: 1281f44a-9b08-53d3-b666-49f34d4ab4b8
+
+	column ISO3
+		dataType: string
+		isHidden
+		lineageTag: 0a6caa11-960c-580f-96eb-16c399fcd78c
+		summarizeBy: none
+		sourceColumn: ISO3
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5a15967f-a3a1-5b59-a2f3-a8a391889e2f
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Population
+		dataType: double
+		isHidden
+		lineageTag: ba2b7cf1-e388-54dd-af34-d4d2f50d90c2
+		summarizeBy: none
+		sourceColumn: Population
+
+	column GDP_USD
+		dataType: double
+		isHidden
+		lineageTag: b7054165-4894-5429-97ed-2a224572ecb7
+		summarizeBy: none
+		sourceColumn: GDP_USD
+
+	partition FactPopulation = m
+		mode: import
+		source =
+			let
+			    Source = LoadCsv("FactPopulation.csv", {{"ISO3", type text}, {"Year", Int64.Type}, {"Population", type number}, {"GDP_USD", type number}})
+			in
+			    Source

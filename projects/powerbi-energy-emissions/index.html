@@ -67,6 +67,8 @@
     </ul>
     <p>Filtered to 2000 onward and real countries: 233 countries, 24,916 emission rows and 16,506 energy rows.</p>
 
+    <p class="note"><strong>Open in Power BI Desktop:</strong> open <code>EnergyEmissions.pbip</code> in Power BI Desktop (June 2025 release or later; enable the PBIP/PBIR preview features if prompted) &gt; Refresh &gt; File &gt; Save as .pbix. <a href="powerbi/EnergyEmissions-pbip.zip">Download EnergyEmissions-pbip.zip</a>. Generated to the documented PBIP/TMDL/PBIR formats but <strong>not opened in Power BI Desktop</strong> here; DAX/TMDL syntax is unverified; the previews below are still rendered in Python.</p>
+
     <h2>Approach</h2>
     <ul class="list">
       <li><strong>Star schema:</strong> three fact tables (CO2 by fuel, energy by source, population and GDP) and four dimensions (country with UN region, year, emission source, energy source). A Python build script checks that fuel components add back to the OWID total and that every fact row joins to a country.</li>
@@ -112,6 +114,7 @@
     <h2>Limitations</h2>
     <ul class="list">
       <li>The M, DAX and theme were not run in Power BI Desktop; the Python mirror checks the numbers, not the DAX syntax.</li>
+      <li>The Power BI Project in <code>powerbi/</code> follows the documented PBIP/TMDL/PBIR formats and passes schema and reference checks, but it has not been opened in Power BI Desktop, so DAX/TMDL/M syntax and the relative CSV path are unverified.</li>
       <li>Totals are sums of countries: 96.9% of OWID's World CO2 in 2024 (international aviation and shipping are excluded) and 94.9% of World primary energy.</li>
       <li>CO2 covers fossil fuels and industry only, not land-use change or other greenhouse gases. 2025 values are preliminary.</li>
       <li>Primary energy uses OWID's substitution method, which raises the low-carbon share compared with a direct method.</li>

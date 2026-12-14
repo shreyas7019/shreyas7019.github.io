@@ -1,0 +1,34 @@
+table DimCountry
+	lineageTag: f3b4fd82-92e7-5252-8c85-926e62c66115
+
+	column ISO3
+		dataType: string
+		lineageTag: 3dd47c40-a126-57af-91a0-f4c706ab2d9c
+		summarizeBy: none
+		sourceColumn: ISO3
+
+	column Country
+		dataType: string
+		lineageTag: 93a34acd-4816-5fa4-a749-4b92fda934fe
+		summarizeBy: none
+		sourceColumn: Country
+
+	column Region
+		dataType: string
+		lineageTag: 3cb182eb-de3c-59dc-8e48-e3c87ef365f8
+		summarizeBy: none
+		sourceColumn: Region
+
+	column SubRegion
+		dataType: string
+		lineageTag: 74ac6e9d-a383-59be-bf9f-7485def1cbce
+		summarizeBy: none
+		sourceColumn: SubRegion
+
+	partition DimCountry = m
+		mode: import
+		source =
+			let
+			    Source = LoadCsv("DimCountry.csv", {{"ISO3", type text}, {"Country", type text}, {"Region", type text}, {"SubRegion", type text}})
+			in
+			    Source

@@ -1,0 +1,39 @@
+table FactEmissions
+	lineageTag: d3f32576-ce98-5398-8a45-29114848d361
+
+	column ISO3
+		dataType: string
+		isHidden
+		lineageTag: 7e8ab0a9-58bf-5365-b0fb-0b02076e2640
+		summarizeBy: none
+		sourceColumn: ISO3
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2dd990b7-da84-5e77-8ed4-b375343aa120
+		summarizeBy: none
+		sourceColumn: Year
+
+	column EmissionSource
+		dataType: string
+		isHidden
+		lineageTag: f38ee36e-5aa5-5fef-bc5e-b8b4ba05063f
+		summarizeBy: none
+		sourceColumn: EmissionSource
+
+	column CO2_Mt
+		dataType: double
+		isHidden
+		lineageTag: e252b525-5dff-53bf-8810-8f5e96802ccf
+		summarizeBy: none
+		sourceColumn: CO2_Mt
+
+	partition FactEmissions = m
+		mode: import
+		source =
+			let
+			    Source = LoadCsv("FactEmissions.csv", {{"ISO3", type text}, {"Year", Int64.Type}, {"EmissionSource", type text}, {"CO2_Mt", type number}})
+			in
+			    Source

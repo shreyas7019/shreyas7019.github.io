@@ -1,0 +1,148 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "b75151f8a08e5463a801",
+  "position": {
+    "x": 16,
+    "y": 420,
+    "z": 5,
+    "height": 284,
+    "width": 820,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCountry"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "DimCountry.Region",
+              "nativeQueryRef": "Region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCountry"
+                    }
+                  },
+                  "Property": "Country"
+                }
+              },
+              "queryRef": "DimCountry.Country",
+              "nativeQueryRef": "Country"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total CO2 (Mt)"
+                }
+              },
+              "queryRef": "_Measures.Total CO2 (Mt)",
+              "nativeQueryRef": "Total CO2 (Mt)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CO2 YoY %"
+                }
+              },
+              "queryRef": "_Measures.CO2 YoY %",
+              "nativeQueryRef": "CO2 YoY %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CO2 per Capita (t)"
+                }
+              },
+              "queryRef": "_Measures.CO2 per Capita (t)",
+              "nativeQueryRef": "CO2 per Capita (t)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CO2 Rank"
+                }
+              },
+              "queryRef": "_Measures.CO2 Rank",
+              "nativeQueryRef": "CO2 Rank"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Share of Global CO2 %"
+                }
+              },
+              "queryRef": "_Measures.Share of Global CO2 %",
+              "nativeQueryRef": "Share of Global CO2 %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total CO2 (Mt), CO2 YoY %, CO2 per Capita (t), CO2 Rank, Share of Global CO2 % by Region'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

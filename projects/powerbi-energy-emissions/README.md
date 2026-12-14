@@ -61,7 +61,25 @@ python3 src/render_previews.py  # KPI check tables + images/*.png
 rm -rf data/raw/cache           # optional: drop the full downloads
 ```
 
-## Build the .pbix from the kit (about 30 minutes)
+## Open the generated Power BI Project (PBIP)
+`powerbi/EnergyEmissions.pbip` with `EnergyEmissions.SemanticModel/` (TMDL: tables, relationships, all measures, M partitions) and
+`EnergyEmissions.Report/` (PBIR: pages and visuals bound to the model, theme applied). `powerbi/EnergyEmissions-pbip.zip` is a
+downloadable copy that also holds `data/processed/` so the relative path resolves.
+
+**Open `EnergyEmissions.pbip` in Power BI Desktop (June 2025 release or later; enable the Power BI Project (.pbip) and
+PBIR preview features under File > Options > Preview features if it asks) > Home > Refresh > File > Save as .pbix.**
+
+- The parameter `DataFolder` defaults to the relative path `..\data\processed\`. If Refresh cannot find the CSVs, use
+  Home > Transform data > Edit parameters and paste the absolute folder path, ending in `\`.
+- Not generated (set by hand, see `report_spec.json`): the Top N 10 filters, the Population >= 10,000,000 visual filter, data bars on the matrix, the callout colour rule (field value `KPI Colour CO2 YoY`), the default Year = 2024, slicer sync across pages, 'Edit interactions' (Year slicer off the trend visuals), tile style on the Region slicer and binding the tooltip page to the bar chart and matrix (the bar charts are sorted descending instead of Top N).
+- Rebuild or check: `python3 src/build_pbip.py` then `python3 src/check_pbip.py` (needs only the standard library).
+
+**Status: generated to the documented PBIP / TMDL / PBIR formats but NOT opened in Power BI Desktop here.** The
+JSON files were validated against Microsoft's published schemas and `check_pbip.py` confirms that every
+measure, column, relationship and visual field resolves. The DAX, TMDL and M syntax is unverified, and the
+previews in `images/` remain Python-rendered, not Power BI screenshots.
+
+## Or build the .pbix by hand from the kit (about 30 minutes)
 
 1. **Load (8 min).** Power BI Desktop > Transform data > Manage parameters: create text parameter
    `DataFolder` = the full path to `data/processed\`. Create a blank query `LoadCsv` and paste the function
@@ -83,6 +101,9 @@ README.md, index.html
 src/download.sh               fetch source CSVs
 src/build_data.py             filter + star schema + self-checks
 src/render_previews.py        DAX-equivalent KPIs + Python previews
+src/build_pbip.py            generates powerbi/ (PBIP + zip) from the files below
+src/check_pbip.py            validates the generated PBIP
+powerbi/EnergyEmissions.pbip, .SemanticModel/, .Report/, EnergyEmissions-pbip.zip   Power BI Project (not opened in Desktop)
 src/powerbi/queries.pq        Power Query M
 src/powerbi/measures.dax      DAX measures (YoY, per capita, energy share, rank)
 src/powerbi/theme.json        report theme (navy / amber)
@@ -97,6 +118,7 @@ images/cover.png + 01-04      previews rendered in Python
 
 - **Not built in Power BI.** The M, DAX and theme were written against Power BI syntax but not executed
   in Power BI Desktop; the pandas mirror verifies the numbers, not the DAX itself.
+- **PBIP not opened in Power BI Desktop.** `powerbi/` follows the documented formats and passes the schema and reference checks, but the DAX/TMDL/M syntax is unverified; relative-path resolution of the CSV parameter is also untested.
 - **Sum of countries, not OWID "World".** Country totals exclude international aviation and shipping and
   some unallocated emissions: they are 96.9% of OWID's World CO2 in 2024. Country energy totals are 94.9%
   of OWID's World primary energy (fuel detail is not published for every small country).

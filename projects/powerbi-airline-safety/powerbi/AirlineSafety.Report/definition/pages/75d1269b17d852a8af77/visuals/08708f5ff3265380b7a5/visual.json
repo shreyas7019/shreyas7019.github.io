@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "08708f5ff3265380b7a5",
+  "position": {
+    "x": 568,
+    "y": 56,
+    "z": 3,
+    "height": 110,
+    "width": 440,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSafety"
+                    }
+                  },
+                  "Property": "Airlines With Lower Incident Rate"
+                }
+              },
+              "queryRef": "FactSafety.Airlines With Lower Incident Rate",
+              "nativeQueryRef": "Airlines With Lower Incident Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSafety"
+                    }
+                  },
+                  "Property": "Airline Count"
+                }
+              },
+              "queryRef": "FactSafety.Airline Count",
+              "nativeQueryRef": "Airline Count"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

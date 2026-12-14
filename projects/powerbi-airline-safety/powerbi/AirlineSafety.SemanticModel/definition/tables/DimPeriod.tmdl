@@ -1,0 +1,50 @@
+table DimPeriod
+	lineageTag: 69650d93-1bf1-5e0e-8b96-b80aca20bee3
+
+	column PeriodKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fa4ac611-6185-54ab-8df2-e6ea103f5a2f
+		summarizeBy: none
+		sourceColumn: PeriodKey
+
+	column Period
+		dataType: string
+		lineageTag: 004753a0-0ee3-564d-999c-b7dd9899062a
+		summarizeBy: none
+		sortByColumn: StartYear
+		sourceColumn: Period
+
+	column StartYear
+		dataType: int64
+		formatString: 0
+		lineageTag: bf817538-8f30-5671-a767-18efe96b37d6
+		summarizeBy: none
+		sourceColumn: StartYear
+
+	column EndYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 1363590d-477a-5516-968c-8af7b8e6b4de
+		summarizeBy: none
+		sourceColumn: EndYear
+
+	column Years
+		dataType: int64
+		formatString: 0
+		lineageTag: 43b42d7c-8b44-5b47-9a7b-79a738494968
+		summarizeBy: none
+		sourceColumn: Years
+
+	partition DimPeriod = m
+		mode: import
+		source =
+			let
+			    Source   = Csv.Document(File.Contents(CsvFolder & "DimPeriod.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed    = Table.TransformColumnTypes(Promoted, {
+			        {"PeriodKey", Int64.Type}, {"Period", type text},
+			        {"StartYear", Int64.Type}, {"EndYear", Int64.Type}, {"Years", Int64.Type}})
+			in
+			    Typed

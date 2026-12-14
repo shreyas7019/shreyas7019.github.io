@@ -1,0 +1,25 @@
+table DimEmissionSource
+	lineageTag: f7be3942-cc1d-5471-a43e-bde706f0e36b
+
+	column EmissionSource
+		dataType: string
+		lineageTag: c98b7c39-5a37-544b-894c-e8e832889544
+		summarizeBy: none
+		sortByColumn: SortOrder
+		sourceColumn: EmissionSource
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b1dd3d0f-3c39-50f6-8e88-8b92ef720ad5
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	partition DimEmissionSource = m
+		mode: import
+		source =
+			let
+			    Source = LoadCsv("DimEmissionSource.csv", {{"EmissionSource", type text}, {"SortOrder", Int64.Type}})
+			in
+			    Source

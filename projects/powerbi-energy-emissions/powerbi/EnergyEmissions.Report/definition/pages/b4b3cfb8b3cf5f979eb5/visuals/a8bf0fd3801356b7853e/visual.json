@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "a8bf0fd3801356b7853e",
+  "position": {
+    "x": 332,
+    "y": 194,
+    "z": 6,
+    "height": 40,
+    "width": 300,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CO2 per Capita YoY %"
+                }
+              },
+              "queryRef": "_Measures.CO2 per Capita YoY %",
+              "nativeQueryRef": "CO2 per Capita YoY %"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

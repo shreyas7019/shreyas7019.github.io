@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "c45c295b64ce5cac91f9",
+  "position": {
+    "x": 632,
+    "y": 56,
+    "z": 2,
+    "height": 420,
+    "width": 632,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAirline"
+                    }
+                  },
+                  "Property": "Airline"
+                }
+              },
+              "queryRef": "DimAirline.Airline",
+              "nativeQueryRef": "Airline"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSafety"
+                    }
+                  },
+                  "Property": "Incident Rate 1985-1999"
+                }
+              },
+              "queryRef": "FactSafety.Incident Rate 1985-1999",
+              "nativeQueryRef": "Incident Rate 1985-1999"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSafety"
+                    }
+                  },
+                  "Property": "Incident Rate 2000-2014"
+                }
+              },
+              "queryRef": "FactSafety.Incident Rate 2000-2014",
+              "nativeQueryRef": "Incident Rate 2000-2014"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSafety"
+                    }
+                  },
+                  "Property": "Incident Rate Change %"
+                }
+              },
+              "queryRef": "FactSafety.Incident Rate Change %",
+              "nativeQueryRef": "Incident Rate Change %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSafety"
+                    }
+                  },
+                  "Property": "Total Fatal Accidents"
+                }
+              },
+              "queryRef": "FactSafety.Total Fatal Accidents",
+              "nativeQueryRef": "Total Fatal Accidents"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Airline, Incident Rate 1985-1999, Incident Rate 2000-2014, Incident Rate Change %, Total Fatal Accidents'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

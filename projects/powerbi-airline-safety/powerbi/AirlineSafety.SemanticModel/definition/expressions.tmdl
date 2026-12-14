@@ -1,0 +1,4 @@
+expression CsvFolder = "..\data\processed\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 682cbeac-1744-566e-bb07-76c907387fe9
+
+	annotation PBI_ResultType = Text

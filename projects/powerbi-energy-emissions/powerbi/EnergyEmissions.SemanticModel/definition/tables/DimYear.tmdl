@@ -1,0 +1,23 @@
+table DimYear
+	lineageTag: e5fa4ff9-d2a2-5316-a54f-d1ac0c46bb90
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: f7be5f6b-604d-5c37-abb5-ce012768d1d2
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Decade
+		dataType: string
+		lineageTag: 9e413370-b32a-5c51-ab1e-4a694cc06bd5
+		summarizeBy: none
+		sourceColumn: Decade
+
+	partition DimYear = m
+		mode: import
+		source =
+			let
+			    Source = LoadCsv("DimYear.csv", {{"Year", Int64.Type}, {"Decade", type text}})
+			in
+			    Source

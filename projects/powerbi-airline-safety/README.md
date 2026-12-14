@@ -28,7 +28,25 @@ pip install pandas matplotlib
 python3 src/pipeline.py      # run from this folder; rewrites data/processed/ and images/
 ```
 
-## Build the .pbix (about 30 minutes, Power BI Desktop on Windows)
+## Open the generated Power BI Project (PBIP)
+`powerbi/AirlineSafety.pbip` with `AirlineSafety.SemanticModel/` (TMDL: tables, relationships, all measures, M partitions) and
+`AirlineSafety.Report/` (PBIR: pages and visuals bound to the model, theme applied). `powerbi/AirlineSafety-pbip.zip` is a
+downloadable copy that also holds `data/processed/` so the relative path resolves.
+
+**Open `AirlineSafety.pbip` in Power BI Desktop (June 2025 release or later; enable the Power BI Project (.pbip) and
+PBIR preview features under File > Options > Preview features if it asks) > Home > Refresh > File > Save as .pbix.**
+
+- The parameter `CsvFolder` defaults to the relative path `..\data\processed\`. If Refresh cannot find the CSVs, use
+  Home > Transform data > Edit parameters and paste the absolute folder path, ending in `\`.
+- Not generated (set by hand, see `report_spec.json`): conditional formatting on the comparison table (navy if negative, red if positive), trend lines on the scatter plots and the search box on the airline slicer.
+- Rebuild or check: `python3 src/build_pbip.py` then `python3 src/check_pbip.py` (needs only the standard library).
+
+**Status: generated to the documented PBIP / TMDL / PBIR formats but NOT opened in Power BI Desktop here.** The
+JSON files were validated against Microsoft's published schemas and `check_pbip.py` confirms that every
+measure, column, relationship and visual field resolves. The DAX, TMDL and M syntax is unverified, and the
+previews in `images/` remain Python-rendered, not Power BI screenshots.
+
+## Or build the .pbix by hand (about 30 minutes, Power BI Desktop on Windows)
 1. Copy `data/processed/` to your PC. In Power BI Desktop: Transform data > Manage Parameters > New: `CsvFolder` (Text) = that folder's full path, ending in `\`.
 2. For each of `DimAirline.pq`, `DimPeriod.pq` and `FactSafety.pq`: New Source > Blank Query > Advanced Editor, paste the file and name the query after it. Close & Apply.
 3. Model view: create the two relationships listed in `report_spec.json` (both one-to-many, single direction). Sort `DimPeriod[Period]` by `StartYear`.
@@ -40,6 +58,9 @@ python3 src/pipeline.py      # run from this folder; rewrites data/processed/ an
 ## File map
 ```
 src/pipeline.py              data -> star schema -> stats -> previews
+src/build_pbip.py            generates powerbi/ (PBIP + zip) from the files below
+src/check_pbip.py            validates the generated PBIP
+powerbi/AirlineSafety.pbip, .SemanticModel/, .Report/, AirlineSafety-pbip.zip   Power BI Project (not opened in Desktop)
 src/powerbi/CsvFolder.pq     folder parameter
 src/powerbi/Dim*.pq, FactSafety.pq   Power Query M
 src/powerbi/measures.dax     DAX measures
@@ -53,6 +74,7 @@ index.html                   case-study page
 
 ## Limitations
 - Power BI Desktop does not run on Linux, so no .pbix was built or opened here. The M, DAX and theme are untested in Power BI. The images are previews rendered in Python, not Power BI screenshots.
+- **PBIP not opened in Power BI Desktop.** `powerbi/` follows the documented formats and passes the schema and reference checks, but the DAX/TMDL/M syntax is unverified; relative-path resolution of the CSV parameter is also untested.
 - ASK is a single 2014-era weekly figure applied to both 15-year periods. Airlines that grew fast get overstated exposure in 1985-1999, which makes their earlier rates look better than they were.
 - Airline mergers are grouped as in the source (for example "United / Continental"), so periods may cover different companies.
 - 56 airlines and two periods are a small sample. The correlations are descriptive, not tests of significance.

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "caf2281db01357d190ac",
+  "position": {
+    "x": 16,
+    "y": 420,
+    "z": 5,
+    "height": 284,
+    "width": 400,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimEnergySource"
+                    }
+                  },
+                  "Property": "SourceGroup"
+                }
+              },
+              "queryRef": "DimEnergySource.SourceGroup",
+              "nativeQueryRef": "SourceGroup"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Primary Energy (TWh)"
+                }
+              },
+              "queryRef": "_Measures.Primary Energy (TWh)",
+              "nativeQueryRef": "Primary Energy (TWh)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Primary Energy (TWh) by SourceGroup'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

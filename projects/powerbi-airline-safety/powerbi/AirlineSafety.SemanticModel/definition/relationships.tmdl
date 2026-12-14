@@ -1,0 +1,7 @@
+relationship 0e88bcbb-9b0a-5909-ae2e-9871b8d1de79
+	fromColumn: FactSafety.AirlineKey
+	toColumn: DimAirline.AirlineKey
+
+relationship 51025434-8b65-5bf3-842d-ea0ff6a7f871
+	fromColumn: FactSafety.PeriodKey
+	toColumn: DimPeriod.PeriodKey

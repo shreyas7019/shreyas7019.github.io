@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "d58ba467d443593997a4",
+  "position": {
+    "x": 644,
+    "y": 56,
+    "z": 2,
+    "height": 500,
+    "width": 620,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAirline"
+                    }
+                  },
+                  "Property": "Airline"
+                }
+              },
+              "queryRef": "DimAirline.Airline",
+              "nativeQueryRef": "Airline"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSafety"
+                    }
+                  },
+                  "Property": "Fatal Accident Rate 1985-1999"
+                }
+              },
+              "queryRef": "FactSafety.Fatal Accident Rate 1985-1999",
+              "nativeQueryRef": "Fatal Accident Rate 1985-1999"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSafety"
+                    }
+                  },
+                  "Property": "Fatal Accident Rate 2000-2014"
+                }
+              },
+              "queryRef": "FactSafety.Fatal Accident Rate 2000-2014",
+              "nativeQueryRef": "Fatal Accident Rate 2000-2014"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fatal Accident Rate 2000-2014'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

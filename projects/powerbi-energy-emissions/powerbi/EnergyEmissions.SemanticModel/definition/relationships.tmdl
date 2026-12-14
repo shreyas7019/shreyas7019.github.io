@@ -1,0 +1,31 @@
+relationship ea67b86c-a747-518a-8160-4fe2e128518e
+	fromColumn: FactEmissions.ISO3
+	toColumn: DimCountry.ISO3
+
+relationship 07d37de9-1f93-5437-8d3d-809456b16cd2
+	fromColumn: FactEnergy.ISO3
+	toColumn: DimCountry.ISO3
+
+relationship 4a7e6534-ab15-5b99-997a-ee601214e5fb
+	fromColumn: FactPopulation.ISO3
+	toColumn: DimCountry.ISO3
+
+relationship f963340e-b710-5e89-8638-a029c52d304d
+	fromColumn: FactEmissions.Year
+	toColumn: DimYear.Year
+
+relationship c7262389-07c1-5abb-97ed-abbadef3771d
+	fromColumn: FactEnergy.Year
+	toColumn: DimYear.Year
+
+relationship 4c54c876-fcf3-5cd5-b21b-f2b88c6e713a
+	fromColumn: FactPopulation.Year
+	toColumn: DimYear.Year
+
+relationship cb831c8a-7550-5505-bef0-25a9bf655c3f
+	fromColumn: FactEmissions.EmissionSource
+	toColumn: DimEmissionSource.EmissionSource
+
+relationship 84cd8590-b0b6-5d81-9b42-3716df57dae2
+	fromColumn: FactEnergy.EnergySource
+	toColumn: DimEnergySource.EnergySource

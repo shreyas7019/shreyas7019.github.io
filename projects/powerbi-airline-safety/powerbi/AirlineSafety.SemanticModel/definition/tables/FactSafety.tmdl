@@ -1,0 +1,132 @@
+table FactSafety
+	lineageTag: 1273e791-bfac-565e-8eb5-e424adba620a
+
+	column AirlineKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e315b49d-e5a2-56c0-8d35-fbd05a2b8d12
+		summarizeBy: none
+		sourceColumn: AirlineKey
+
+	column PeriodKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d2a2be1d-f5b5-5950-978c-fad1a799ee1f
+		summarizeBy: none
+		sourceColumn: PeriodKey
+
+	column Incidents
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3a747e3b-b8ea-502c-84f7-7b92655c9c3b
+		summarizeBy: none
+		sourceColumn: Incidents
+
+	column FatalAccidents
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 49943975-3a76-5540-bd67-39336bf4f008
+		summarizeBy: none
+		sourceColumn: FatalAccidents
+
+	column Fatalities
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bbf28f2a-bdc4-5575-bb2d-5bcadc1ccb15
+		summarizeBy: none
+		sourceColumn: Fatalities
+
+	column ExposureASK
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d9694383-1662-5514-8434-6ab1b2660d3e
+		summarizeBy: none
+		sourceColumn: ExposureASK
+
+	measure 'Total Incidents' = SUM ( FactSafety[Incidents] )
+		formatString: #,0
+		lineageTag: de039653-3e66-5487-aaac-bbe38661eb03
+
+	measure 'Total Fatal Accidents' = SUM ( FactSafety[FatalAccidents] )
+		formatString: #,0
+		lineageTag: 23846c34-6093-5166-b52c-f713ecda6c2e
+
+	measure 'Total Fatalities' = SUM ( FactSafety[Fatalities] )
+		formatString: #,0
+		lineageTag: 050a7718-bc20-58f2-bcb1-bca21a316ba5
+
+	measure 'Exposure ASK' = SUM ( FactSafety[ExposureASK] )
+		formatString: #,0
+		lineageTag: f60a8563-1a78-5357-8725-ab9d3e7da085
+
+	measure 'Incident Rate' = DIVIDE ( [Total Incidents], [Exposure ASK] ) * 1e12
+		formatString: 0.00
+		lineageTag: 15951ce0-da02-5b3e-8153-47dbba7e72c0
+
+	measure 'Fatal Accident Rate' = DIVIDE ( [Total Fatal Accidents], [Exposure ASK] ) * 1e12
+		formatString: 0.00
+		lineageTag: 6ed4bf01-3ca9-5927-8a03-661a946f290a
+
+	measure 'Fatality Rate' = DIVIDE ( [Total Fatalities], [Exposure ASK] ) * 1e12
+		formatString: 0.00
+		lineageTag: 96d5b94d-3796-50a8-a4a7-aa87717aa1c8
+
+	measure 'Incident Rate 1985-1999' = CALCULATE ( [Incident Rate], DimPeriod[PeriodKey] = 1 )
+		formatString: 0.00
+		lineageTag: 0b6949de-a590-59a3-b182-4d56f3f98423
+
+	measure 'Incident Rate 2000-2014' = CALCULATE ( [Incident Rate], DimPeriod[PeriodKey] = 2 )
+		formatString: 0.00
+		lineageTag: 492c5c20-fbe6-524b-aff5-abbe070ba245
+
+	measure 'Incident Rate Change %' = DIVIDE ( [Incident Rate 2000-2014] - [Incident Rate 1985-1999], [Incident Rate 1985-1999] )
+		formatString: 0%
+		lineageTag: ba1329b0-e26d-58e3-8c3a-d2b61cae4141
+
+	measure 'Fatal Accident Rate 1985-1999' = CALCULATE ( [Fatal Accident Rate], DimPeriod[PeriodKey] = 1 )
+		formatString: 0.00
+		lineageTag: df25b575-eecb-5fdb-b838-9890d2fe8fe5
+
+	measure 'Fatal Accident Rate 2000-2014' = CALCULATE ( [Fatal Accident Rate], DimPeriod[PeriodKey] = 2 )
+		formatString: 0.00
+		lineageTag: 30f78e3c-7720-58c6-8dd1-4fd8813cfabf
+
+	measure 'Fatal Accident Rate Change %' = DIVIDE ( [Fatal Accident Rate 2000-2014] - [Fatal Accident Rate 1985-1999], [Fatal Accident Rate 1985-1999] )
+		formatString: 0%
+		lineageTag: cc26c096-ccbb-52f5-9605-59587d82c5e1
+
+	measure 'Airlines With Lower Incident Rate' =
+			COUNTROWS (
+			    FILTER ( VALUES ( DimAirline[AirlineKey] ), [Incident Rate 2000-2014] < [Incident Rate 1985-1999] )
+			)
+		formatString: 0.00
+		lineageTag: f98cc46d-c644-51dc-a1de-a40e78ba6abc
+
+	measure 'Airlines With Zero Fatal Accidents' =
+			COUNTROWS (
+			    FILTER ( VALUES ( DimAirline[AirlineKey] ), [Total Fatal Accidents] = 0 )
+			)
+		formatString: #,0
+		lineageTag: d62d4539-1a27-54a7-80d4-b8c33e99048d
+
+	measure 'Airline Count' = DISTINCTCOUNT ( DimAirline[AirlineKey] )
+		formatString: #,0
+		lineageTag: c08dbc76-cb97-5a10-9cd8-e5c6167180db
+
+	partition FactSafety = m
+		mode: import
+		source =
+			let
+			    Source   = Csv.Document(File.Contents(CsvFolder & "FactSafety.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed    = Table.TransformColumnTypes(Promoted, {
+			        {"AirlineKey", Int64.Type}, {"PeriodKey", Int64.Type}, {"Incidents", Int64.Type},
+			        {"FatalAccidents", Int64.Type}, {"Fatalities", Int64.Type}, {"ExposureASK", Int64.Type}})
+			in
+			    Typed

@@ -1,0 +1,16 @@
+expression DataFolder = "..\data\processed\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 2acdd3c6-4d80-5d10-8f9f-33729845af03
+
+	annotation PBI_ResultType = Text
+
+expression LoadCsv =
+		(fileName as text, types as list) as table =>
+		let
+		    Source   = Csv.Document(File.Contents(DataFolder & fileName), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    Typed    = Table.TransformColumnTypes(Promoted, types, "en-US")
+		in
+		    Typed
+	lineageTag: 38bf6997-2a8f-5b1b-98ff-d1802e891c22
+
+	annotation PBI_ResultType = Function

@@ -1,0 +1,31 @@
+table DimEnergySource
+	lineageTag: db3b8b11-60b2-596f-bcf2-904dc7268aa7
+
+	column EnergySource
+		dataType: string
+		lineageTag: 2dc3e3bb-3f8e-53f6-9d87-1a8047230ce3
+		summarizeBy: none
+		sortByColumn: SortOrder
+		sourceColumn: EnergySource
+
+	column SourceGroup
+		dataType: string
+		lineageTag: 9bd801cb-eab8-5a26-8851-ebc884b7613f
+		summarizeBy: none
+		sourceColumn: SourceGroup
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 39c6db0b-f9e7-5f1e-b07a-cc8be9b28d8a
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	partition DimEnergySource = m
+		mode: import
+		source =
+			let
+			    Source = LoadCsv("DimEnergySource.csv", {{"EnergySource", type text}, {"SourceGroup", type text}, {"SortOrder", Int64.Type}})
+			in
+			    Source

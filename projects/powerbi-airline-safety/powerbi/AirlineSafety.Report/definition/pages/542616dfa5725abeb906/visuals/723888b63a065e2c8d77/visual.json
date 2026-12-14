@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "723888b63a065e2c8d77",
+  "position": {
+    "x": 16,
+    "y": 56,
+    "z": 1,
+    "height": 500,
+    "width": 620,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAirline"
+                    }
+                  },
+                  "Property": "Airline"
+                }
+              },
+              "queryRef": "DimAirline.Airline",
+              "nativeQueryRef": "Airline"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSafety"
+                    }
+                  },
+                  "Property": "Incident Rate 1985-1999"
+                }
+              },
+              "queryRef": "FactSafety.Incident Rate 1985-1999",
+              "nativeQueryRef": "Incident Rate 1985-1999"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSafety"
+                    }
+                  },
+                  "Property": "Incident Rate 2000-2014"
+                }
+              },
+              "queryRef": "FactSafety.Incident Rate 2000-2014",
+              "nativeQueryRef": "Incident Rate 2000-2014"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Incident Rate 2000-2014'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

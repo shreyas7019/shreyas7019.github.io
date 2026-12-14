@@ -1,0 +1,115 @@
+table _Measures
+	lineageTag: 39b43eaf-adbb-5852-a93d-517e888d835e
+
+	column Dummy
+		dataType: string
+		isHidden
+		lineageTag: e10c3fc9-8cee-57e6-ae10-c65d1f045287
+		summarizeBy: none
+		sourceColumn: Dummy
+
+	measure 'Total CO2 (Mt)' = SUM ( FactEmissions[CO2_Mt] )
+		formatString: #,0
+		lineageTag: bfcdf8e5-d749-558a-902c-cdb3dcafae09
+
+	measure 'CO2 PY (Mt)' =
+			VAR _yr = MAX ( DimYear[Year] )
+			RETURN CALCULATE ( [Total CO2 (Mt)], DimYear[Year] = _yr - 1 )
+		formatString: #,0
+		lineageTag: 9ee302c7-d4f9-5e17-827c-4ed40b5001b3
+
+	measure 'CO2 YoY Change (Mt)' = IF ( NOT ISBLANK ( [CO2 PY (Mt)] ), [Total CO2 (Mt)] - [CO2 PY (Mt)] )
+		formatString: +#,0;-#,0
+		lineageTag: aec84890-76bc-5b2b-b55d-b13e9f9452fc
+
+	measure 'CO2 YoY %' = DIVIDE ( [Total CO2 (Mt)] - [CO2 PY (Mt)], [CO2 PY (Mt)] )
+		formatString: +0.0%;-0.0%
+		lineageTag: 00cf73a0-c0c7-5960-a43e-1e2b0154d3d0
+
+	measure 'CO2 vs 2000 %' = DIVIDE ( [Total CO2 (Mt)], CALCULATE ( [Total CO2 (Mt)], DimYear[Year] = 2000 ) ) - 1
+		formatString: +0%;-0%
+		lineageTag: ec404d91-b176-5108-9f2f-bf6ac8cbe2b6
+
+	measure 'Share of Global CO2 %' = DIVIDE ( [Total CO2 (Mt)], CALCULATE ( [Total CO2 (Mt)], ALL ( DimCountry ) ) )
+		formatString: 0.0%
+		lineageTag: 6c6f77c8-9293-56a5-b491-b6b8d6b3364a
+
+	measure 'CO2 Rank' =
+			IF ( HASONEVALUE ( DimCountry[Country] ) && NOT ISBLANK ( [Total CO2 (Mt)] ),
+			     RANKX ( ALL ( DimCountry[Country] ), [Total CO2 (Mt)], , DESC ) )
+		formatString: #,0
+		lineageTag: 2589e1f5-384a-5a5f-b7a2-c2cdffba59bb
+
+	measure Population = SUM ( FactPopulation[Population] )
+		formatString: #,0
+		lineageTag: ab6df75f-7dda-5dcb-838c-323ea4a96796
+
+	measure 'CO2 per Capita (t)' = DIVIDE ( [Total CO2 (Mt)] * 1e6, [Population] )
+		formatString: 0.00
+		lineageTag: 3d7460da-285e-554d-85bf-fb1de33ea649
+
+	measure 'CO2 per Capita PY (t)' =
+			VAR _yr = MAX ( DimYear[Year] )
+			RETURN CALCULATE ( [CO2 per Capita (t)], DimYear[Year] = _yr - 1 )
+		formatString: 0.00
+		lineageTag: 537c47e6-3c0a-5e8f-b685-9f3002e93bbf
+
+	measure 'CO2 per Capita YoY %' = DIVIDE ( [CO2 per Capita (t)] - [CO2 per Capita PY (t)], [CO2 per Capita PY (t)] )
+		formatString: +0.0%;-0.0%
+		lineageTag: fbbe579f-c248-5129-88d6-fbf4bcb910a9
+
+	measure 'GDP (USD)' = SUM ( FactPopulation[GDP_USD] )
+		formatString: #,0
+		lineageTag: fa04ad55-9a33-5e1b-a68a-c715acdd6868
+
+	measure 'CO2 per $1k GDP (kg)' = DIVIDE ( [Total CO2 (Mt)] * 1e9, [GDP (USD)] / 1000 )
+		formatString: 0.00
+		lineageTag: 3ebd9665-d489-5c6d-8373-89cba2045c3f
+
+	measure 'Primary Energy (TWh)' = SUM ( FactEnergy[Consumption_TWh] )
+		formatString: #,0
+		lineageTag: a5f8bd90-f882-57f5-93fd-c4c858863972
+
+	measure 'Low-carbon Energy (TWh)' = CALCULATE ( [Primary Energy (TWh)], DimEnergySource[SourceGroup] = "Low-carbon" )
+		formatString: #,0
+		lineageTag: 49a7197f-a4a5-5efb-992d-3f69357a6c46
+
+	measure 'Fossil Energy (TWh)' = CALCULATE ( [Primary Energy (TWh)], DimEnergySource[SourceGroup] = "Fossil" )
+		formatString: #,0
+		lineageTag: 46929f1e-665c-5266-83c5-2651a8090452
+
+	measure 'Low-carbon Share %' = DIVIDE ( [Low-carbon Energy (TWh)], [Primary Energy (TWh)] )
+		formatString: 0.0%
+		lineageTag: 6901a2d8-8dc9-5359-bda3-6e3088a30608
+
+	measure 'Low-carbon Share PY %' =
+			VAR _yr = MAX ( DimYear[Year] )
+			RETURN CALCULATE ( [Low-carbon Share %], DimYear[Year] = _yr - 1 )
+		formatString: 0.0%
+		lineageTag: 3e83b4f8-30df-5b88-b2f3-1a54934fe4d9
+
+	measure 'Low-carbon Share YoY (pp)' = ( [Low-carbon Share %] - [Low-carbon Share PY %] ) * 100
+		formatString: +0.00;-0.00
+		lineageTag: 07933bff-8f5d-53a9-9eb7-08b52979afcf
+
+	measure 'Energy YoY %' =
+			VAR _yr = MAX ( DimYear[Year] )
+			VAR _py = CALCULATE ( [Primary Energy (TWh)], DimYear[Year] = _yr - 1 )
+			RETURN DIVIDE ( [Primary Energy (TWh)] - _py, _py )
+		formatString: +0.0%;-0.0%
+		lineageTag: 1869e55b-44d9-5dd2-aff2-0ac475e1692d
+
+	measure 'Selected Year' = MAX ( DimYear[Year] )
+		formatString: 0
+		lineageTag: 1f65cff1-60c5-55e7-aeab-23085d41117b
+
+	measure 'KPI Colour CO2 YoY' = IF ( [CO2 YoY %] < 0, "#2E7D32", "#C62828" )
+		lineageTag: 515def90-e43c-5236-ab7a-978ed1dd900c
+
+	partition _Measures = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [Dummy = text], {})
+			in
+			    Source

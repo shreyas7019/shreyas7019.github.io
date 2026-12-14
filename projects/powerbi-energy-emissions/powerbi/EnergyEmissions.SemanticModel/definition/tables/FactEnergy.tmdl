@@ -1,0 +1,39 @@
+table FactEnergy
+	lineageTag: 7ced71f4-0c3c-502f-8349-e02624c33de7
+
+	column ISO3
+		dataType: string
+		isHidden
+		lineageTag: bac31824-e9b7-5757-af42-ee2c31690dd1
+		summarizeBy: none
+		sourceColumn: ISO3
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c47d3093-fc7f-50c5-a738-1d382e586f65
+		summarizeBy: none
+		sourceColumn: Year
+
+	column EnergySource
+		dataType: string
+		isHidden
+		lineageTag: 1290e450-77d4-5380-8c54-0e73001aac52
+		summarizeBy: none
+		sourceColumn: EnergySource
+
+	column Consumption_TWh
+		dataType: double
+		isHidden
+		lineageTag: a4d09310-9cf1-5c0c-9f44-2551f787e4a5
+		summarizeBy: none
+		sourceColumn: Consumption_TWh
+
+	partition FactEnergy = m
+		mode: import
+		source =
+			let
+			    Source = LoadCsv("FactEnergy.csv", {{"ISO3", type text}, {"Year", Int64.Type}, {"EnergySource", type text}, {"Consumption_TWh", type number}})
+			in
+			    Source

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "fb9a3a62a3ca52199838",
+  "position": {
+    "x": 964,
+    "y": 194,
+    "z": 10,
+    "height": 40,
+    "width": 300,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Low-carbon Share YoY (pp)"
+                }
+              },
+              "queryRef": "_Measures.Low-carbon Share YoY (pp)",
+              "nativeQueryRef": "Low-carbon Share YoY (pp)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

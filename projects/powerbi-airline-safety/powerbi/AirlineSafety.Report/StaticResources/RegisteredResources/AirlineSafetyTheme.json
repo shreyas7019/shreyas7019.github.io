@@ -1,0 +1,22 @@
+{
+  "name": "Airline Safety Navy Amber",
+  "dataColors": ["#13294b", "#f2b632", "#15539f", "#4a586b", "#8fa7c4", "#c98f12"],
+  "background": "#f6f4ef",
+  "foreground": "#0f1b2d",
+  "tableAccent": "#f2b632",
+  "good": "#13294b",
+  "bad": "#c0392b",
+  "neutral": "#4a586b",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#0f1b2d"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#13294b"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#4a586b"}
+  },
+  "visualStyles": {
+    "*": {"*": {
+      "background": [{"color": {"solid": {"color": "#ffffff"}}, "transparency": 0}],
+      "border": [{"show": true, "color": {"solid": {"color": "#ddd8cc"}}}]
+    }},
+    "page": {"*": {"background": [{"color": {"solid": {"color": "#f6f4ef"}}, "transparency": 0}]}}
+  }
+}

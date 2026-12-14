@@ -22,6 +22,7 @@
     .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
     .links .btn{background:var(--navy);color:#fff}
     .links .btn.primary{background:var(--amber);color:var(--navy)}
+    .note{background:#fff7e3;border-left:4px solid var(--amber);padding:12px 16px;border-radius:6px;margin-top:16px}
   </style>
 </head>
 <body>
@@ -45,6 +46,8 @@
 
     <h2>Data</h2>
     <p>The data is FiveThirtyEight's <a href="https://github.com/fivethirtyeight/data/tree/master/airline-safety">airline-safety dataset</a> (CC BY 4.0), compiled from the Aviation Safety Network. It gives incidents, fatal accidents and fatalities per airline for each period, plus available seat kilometres (ASK) per week. The FAA website has no bulk download of airline accident records, so FAA data was not used.</p>
+
+    <p class="note"><strong>Open in Power BI Desktop:</strong> open <code>AirlineSafety.pbip</code> in Power BI Desktop (June 2025 release or later; enable the PBIP/PBIR preview features if prompted) &gt; Refresh &gt; File &gt; Save as .pbix. <a href="powerbi/AirlineSafety-pbip.zip">Download AirlineSafety-pbip.zip</a>. Generated to the documented PBIP/TMDL/PBIR formats but <strong>not opened in Power BI Desktop</strong> here; DAX/TMDL syntax is unverified; the previews below are still rendered in Python.</p>
 
     <h2>Approach</h2>
     <ul class="dots">
@@ -71,6 +74,7 @@
     <h2>Limitations</h2>
     <ul class="dots">
       <li>No .pbix was built here, because Power BI Desktop does not run on Linux. The M and DAX code is untested in Power BI, and the images are Python previews, not Power BI screenshots.</li>
+      <li>The Power BI Project in <code>powerbi/</code> follows the documented PBIP/TMDL/PBIR formats and passes schema and reference checks, but it has not been opened in Power BI Desktop, so DAX/TMDL/M syntax and the relative CSV path are unverified.</li>
       <li>One 2014-era ASK figure is used for both periods, so fast-growing airlines get overstated exposure in 1985-1999.</li>
       <li>56 airlines and two periods make a small sample, and the correlations are descriptive only. Incident definitions follow the Aviation Safety Network, not FAA reporting rules.</li>
     </ul>
