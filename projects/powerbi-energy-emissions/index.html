@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Power BI kit for a global energy and CO2 executive dashboard built on Our World in Data: star schema, Power Query M, DAX YoY and per-capita measures, theme and report spec.">
+  <meta name="theme-color" content="#0f2a47">
+  <title>Global Energy &amp; CO2 Executive Dashboard | Shreyas Adyanthaya</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .case{padding-top:48px;padding-bottom:72px}
+    .case h1{font-size:clamp(30px,5vw,48px);margin:8px 0 16px;color:var(--navy)}
+    .case h2{font-size:clamp(24px,3.4vw,30px);margin:44px 0 14px}
+    .case p,.case li{max-width:72ch}
+    .case p+p{margin-top:12px}
+    .case ul.list{list-style:disc;padding-left:22px;display:grid;gap:8px}
+    .case .eyebrow{color:var(--blue);margin:0}
+    .note{background:#fff7e3;border-left:4px solid var(--amber);padding:12px 16px;border-radius:6px;margin-top:16px}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:20px}
+    .stats div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:10px;padding:14px 16px}
+    .stats b{display:block;font:700 28px/1.2 var(--serif);color:var(--navy)}
+    .stats span{color:var(--muted);font-size:15px}
+    .shots{display:grid;gap:28px;margin-top:12px}
+    .shots figure{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+    .shots img{border-radius:6px;width:100%}
+    .shots figcaption{font-size:15px;color:var(--muted);padding:8px 4px 2px}
+    .case code{font-size:15px;background:#ebe7dc;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+    .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+    .links .btn.ghost{color:var(--navy);border-color:var(--navy)}
+    .links .btn.ghost:hover{background:#0f2a4712}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="../../index.html" aria-label="Shreyas Adyanthaya, home">Shreyas Adyanthaya</a>
+      <nav aria-label="Main navigation"><a href="../../index.html#projects">Projects</a><a href="../../index.html#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap case" tabindex="-1">
+    <p class="eyebrow">Power BI</p>
+    <h1>Global Energy &amp; CO2 Executive Dashboard</h1>
+    <ul class="chips" aria-label="Tools">
+      <li>Power BI (kit)</li><li>Power Query M</li><li>DAX</li><li>Star schema</li><li>Python</li><li>pandas</li><li>matplotlib</li>
+    </ul>
+
+    <h2>Summary</h2>
+    <p>A three-page executive dashboard on global CO2 emissions and the energy mix, delivered as a buildable Power BI kit: star-schema CSVs, Power Query M, DAX measures (YoY and per-capita), a theme and a report spec. Every KPI is recomputed in Python with the same definitions as the DAX, and the visuals below are previews rendered in Python from the same data.</p>
+    <p class="note">Power BI Desktop is not available on the Linux machine this was built on, so the .pbix was not built here. The images are <strong>Preview rendered in Python</strong>, not Power BI screenshots. The README explains how to build the report from the kit in about 30 minutes.</p>
+    <div class="stats">
+      <div><b>37,453 Mt</b><span>CO2 in 2024, +1.1% YoY</span></div>
+      <div><b>4.59 t</b><span>CO2 per person in 2024</span></div>
+      <div><b>18.0%</b><span>low-carbon share of primary energy, 2024</span></div>
+      <div><b>71.2%</b><span>of 2024 CO2 from the top 10 countries</span></div>
+    </div>
+
+    <h2>The question</h2>
+    <p>How fast are global CO2 emissions still growing, who emits the most in total and per person, and how quickly is the energy mix moving to low-carbon sources?</p>
+
+    <h2>Data</h2>
+    <ul class="list">
+      <li><a href="https://github.com/owid/co2-data">Our World in Data, CO2 and greenhouse gas emissions</a> (CC BY 4.0): CO2 by fuel, population, GDP.</li>
+      <li><a href="https://github.com/owid/energy-data">Our World in Data, Energy data</a> (CC BY 4.0): primary energy by source.</li>
+      <li><a href="https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes">ISO-3166 countries with regional codes</a> (CC BY-SA 4.0): UN regions.</li>
+    </ul>
+    <p>Filtered to 2000 onward and real countries: 233 countries, 24,916 emission rows and 16,506 energy rows.</p>
+
+    <h2>Approach</h2>
+    <ul class="list">
+      <li><strong>Star schema:</strong> three fact tables (CO2 by fuel, energy by source, population and GDP) and four dimensions (country with UN region, year, emission source, energy source). A Python build script checks that fuel components add back to the OWID total and that every fact row joins to a country.</li>
+      <li><strong>Power Query M:</strong> one reusable <code>LoadCsv</code> function and a <code>DataFolder</code> parameter, so the model points at a new folder in one step.</li>
+      <li><strong>DAX:</strong> totals, prior-year and YoY measures for CO2, per-capita CO2 and energy, low-carbon share with a YoY change in percentage points, share of global CO2 and country rank.</li>
+      <li><strong>Verification:</strong> a pandas mirror of the measures writes the KPI tables quoted on this page, so the cards can be checked once the report is built.</li>
+    </ul>
+
+    <h2>Visuals</h2>
+    <div class="shots">
+      <figure>
+        <img src="images/cover.png" width="1200" height="675" loading="lazy" alt="Executive overview mock-up for 2024: KPI cards for total CO2 37.5 Gt (+1.1% YoY), 4.59 t per capita, 168 PWh primary energy and an 18.0% low-carbon share, a CO2 trend line from 2000 to 2025 and a bar chart of the top 5 emitters led by China.">
+        <figcaption>Page 1, Executive Overview. Preview rendered in Python.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/01_co2_trend_yoy.png" width="1200" height="675" loading="lazy" alt="Line chart of global CO2 from about 24.7 Gt in 2000 to 37.7 Gt in 2025, with a year-over-year bar chart below showing falls in 2009, 2015, 2016 and a 4.4% drop in 2020.">
+        <figcaption>Global CO2 and YoY change. Preview rendered in Python.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/02_top_emitters_total_vs_per_capita.png" width="1200" height="675" loading="lazy" alt="Two bar charts for 2024: top 10 emitters by total CO2 led by China at 12,401 Mt, and top 10 by CO2 per person among countries over 10 million people, led by the United Arab Emirates at 20.4 t, against a world average of 4.6 t.">
+        <figcaption>Total vs per-capita emitters, 2024. Preview rendered in Python.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/04_per_capita_by_region.png" width="1200" height="675" loading="lazy" alt="Line chart of CO2 per person by UN region from 2000 to 2025: Oceania falls to 9.2 t, Americas 7.0 t, Europe 6.5 t, Asia rises to 4.9 t, Africa stays near 1.0 t; the world average is a dotted line.">
+        <figcaption>Page 2, CO2 per capita by region. Preview rendered in Python.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/03_energy_mix.png" width="1200" height="675" loading="lazy" alt="Stacked area chart of primary energy by source from 2000 to 2024 dominated by oil, coal and gas, and a line chart of the low-carbon share rising from 13.7% in 2000 to 18.0% in 2024 after a dip around 2007.">
+        <figcaption>Page 3, Energy transition. Preview rendered in Python.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Findings</h2>
+    <ul class="list">
+      <li>Fossil and industry CO2 (sum of countries) reached 37,453 Mt in 2024, up 1.1% on 2023 and 51.5% above 2000. The 2025 estimate is 37,748 Mt (+0.8%).</li>
+      <li>The only large fall was 2020 (-4.4%), reversed in 2021 (+5.1%).</li>
+      <li>CO2 per person is flat at 4.59 t in 2024 and 2025, up from 4.01 t in 2000.</li>
+      <li>China emitted 33.1% of the 2024 total; the top 10 countries together emitted 71.2%.</li>
+      <li>Per person, the UAE (20.4 t) and Saudi Arabia (18.6 t) lead countries with 10m+ people. In 2025, Oceania averages 9.2 t and Africa 1.0 t.</li>
+      <li>Low-carbon sources rose from 13.7% of primary energy in 2000 to 18.0% in 2024 (+0.93 pp in 2024 alone), but total energy grew 2.6% that year, so fossil use still rose.</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <ul class="list">
+      <li>The M, DAX and theme were not run in Power BI Desktop; the Python mirror checks the numbers, not the DAX syntax.</li>
+      <li>Totals are sums of countries: 96.9% of OWID's World CO2 in 2024 (international aviation and shipping are excluded) and 94.9% of World primary energy.</li>
+      <li>CO2 covers fossil fuels and industry only, not land-use change or other greenhouse gases. 2025 values are preliminary.</li>
+      <li>Primary energy uses OWID's substitution method, which raises the low-carbon share compared with a direct method.</li>
+      <li>GDP ends in 2022, so the CO2-per-GDP measure is not used on any page.</li>
+    </ul>
+
+    <div class="links">
+      <a class="btn primary" href="../../index.html#projects">Back to portfolio</a>
+      <a class="btn ghost" href="https://github.com/shreyas7019/shreyas7019.github.io/tree/main/projects/powerbi-energy-emissions">Source code</a>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot"><span>Data: Our World in Data (CC BY 4.0).</span><a href="../../index.html">Home</a></div>
+  </footer>
+</body>
+</html>

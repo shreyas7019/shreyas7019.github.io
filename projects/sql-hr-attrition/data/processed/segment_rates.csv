@@ -1,0 +1,46 @@
+dimension,segment,headcount,leavers,attrition_pct
+Age band,18-24,97,38,39.2
+Age band,25-34,554,112,20.2
+Age band,45+,314,36,11.5
+Age band,35-44,505,51,10.1
+Business travel,Travel Frequently,277,69,24.9
+Business travel,Travel Rarely,1043,156,15.0
+Business travel,Non-Travel,150,12,8.0
+Department,Sales,446,92,20.6
+Department,Human Resources,63,12,19.0
+Department,Research & Development,961,133,13.8
+Job level,Level 1,543,143,26.3
+Job level,Level 3,218,32,14.7
+Job level,Level 2,534,52,9.7
+Job level,Level 5,69,5,7.2
+Job level,Level 4,106,5,4.7
+Job role,Sales Representative,83,33,39.8
+Job role,Laboratory Technician,259,62,23.9
+Job role,Human Resources,52,12,23.1
+Job role,Sales Executive,326,57,17.5
+Job role,Research Scientist,292,47,16.1
+Job role,Manufacturing Director,145,10,6.9
+Job role,Healthcare Representative,131,9,6.9
+Job role,Manager,102,5,4.9
+Job role,Research Director,80,2,2.5
+Job satisfaction,1 Low,289,66,22.8
+Job satisfaction,3 High,442,73,16.5
+Job satisfaction,2 Medium,280,46,16.4
+Job satisfaction,4 Very high,459,52,11.3
+Marital status,Single,470,120,25.5
+Marital status,Married,673,84,12.5
+Marital status,Divorced,327,33,10.1
+Overtime,Yes,416,127,30.5
+Overtime,No,1054,110,10.4
+Stock option level,Level 0,631,154,24.4
+Stock option level,Level 3,85,15,17.6
+Stock option level,Level 1,596,56,9.4
+Stock option level,Level 2,158,12,7.6
+Tenure,0-1 yrs,215,75,34.9
+Tenure,2-4 yrs,365,66,18.1
+Tenure,5-9 yrs,524,58,11.1
+Tenure,10+ yrs,366,38,10.4
+Work-life balance,1 Bad,80,25,31.3
+Work-life balance,4 Best,153,27,17.6
+Work-life balance,2 Good,344,58,16.9
+Work-life balance,3 Better,893,127,14.2

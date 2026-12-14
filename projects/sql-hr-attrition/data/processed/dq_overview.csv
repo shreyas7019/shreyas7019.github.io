@@ -1,0 +1,2 @@
+row_count,distinct_employee_ids,duplicate_ids,null_attrition,invalid_attrition_values,nulls_in_key_columns,min_age,max_age,min_monthly_income,max_monthly_income
+1470,1470,0,0,0,0,18,60,1009,19999

@@ -1,0 +1,57 @@
+{
+  "report": "Airline Safety & Reliability",
+  "canvas": "16:9, 1280 x 720",
+  "theme": "theme.json",
+  "measuresFile": "measures.dax (home table FactSafety)",
+  "model": {
+    "relationships": [
+      "DimAirline[AirlineKey] 1 -> * FactSafety[AirlineKey], single direction",
+      "DimPeriod[PeriodKey] 1 -> * FactSafety[PeriodKey], single direction"
+    ],
+    "setup": [
+      "Sort DimPeriod[Period] by DimPeriod[StartYear]",
+      "Hide key columns and the FactSafety numeric columns; report on measures only"
+    ]
+  },
+  "pages": [
+    {
+      "name": "Overview",
+      "preview": "images/cover.png",
+      "visuals": [
+        {"type": "card", "fields": ["Incident Rate Change %"], "format": "percent, 0 decimals"},
+        {"type": "card", "fields": ["Fatal Accident Rate Change %"], "format": "percent, 0 decimals"},
+        {"type": "multi-row card", "fields": ["Airlines With Lower Incident Rate", "Airline Count"]},
+        {"type": "clustered column", "axis": "DimPeriod[Period]", "values": ["Incident Rate"], "dataLabels": true},
+        {"type": "clustered column", "axis": "DimPeriod[Period]", "values": ["Fatal Accident Rate"], "dataLabels": "2 decimals"},
+        {"type": "clustered column", "axis": "DimPeriod[Period]", "values": ["Total Fatalities"], "dataLabels": true},
+        {"type": "slicer", "field": "DimAirline[IncludesRegionalSubsidiaries]", "position": "top right"}
+      ]
+    },
+    {
+      "name": "Airline comparison",
+      "preview": "images/incident_rate_by_airline.png",
+      "visuals": [
+        {"type": "clustered bar", "axis": "DimAirline[Airline]", "legend": "DimPeriod[Period]", "values": ["Incident Rate"],
+         "sort": "Incident Rate 2000-2014 descending",
+         "note": "The preview is a dumbbell chart; clustered bar is the built-in equivalent"},
+        {"type": "table", "fields": ["DimAirline[Airline]", "Incident Rate 1985-1999", "Incident Rate 2000-2014", "Incident Rate Change %", "Total Fatal Accidents"],
+         "conditionalFormatting": "Incident Rate Change %: navy if negative, red if positive"},
+        {"type": "slicer", "field": "DimAirline[Airline]", "search": true}
+      ]
+    },
+    {
+      "name": "Is the past predictive?",
+      "preview": "images/past_vs_present.png",
+      "visuals": [
+        {"type": "scatter", "values": "DimAirline[Airline]", "x": "Incident Rate 1985-1999", "y": "Incident Rate 2000-2014", "analytics": "trend line"},
+        {"type": "scatter", "values": "DimAirline[Airline]", "x": "Fatal Accident Rate 1985-1999", "y": "Fatal Accident Rate 2000-2014", "analytics": "trend line"},
+        {"type": "text box", "text": "Pearson r across 56 airlines: incidents 0.37, fatal accidents 0.31, fatalities 0.00 (computed in src/pipeline.py)"}
+      ]
+    },
+    {
+      "name": "Data model",
+      "preview": "images/star_schema.png",
+      "visuals": [{"type": "image", "note": "Optional: paste a Model view screenshot after building"}]
+    }
+  ]
+}

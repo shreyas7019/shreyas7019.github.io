@@ -1,0 +1,31 @@
+{
+  "name": "Energy & Emissions - Navy Amber",
+  "dataColors": ["#13294B", "#F2B632", "#5B7FA6", "#B5651D", "#8FA9C7", "#6B8E23", "#9C6ADE", "#7A7A7A"],
+  "background": "#FAF8F3",
+  "foreground": "#13294B",
+  "tableAccent": "#F2B632",
+  "good": "#2E7D32",
+  "bad": "#C62828",
+  "neutral": "#7A7A7A",
+  "maximum": "#13294B",
+  "center": "#F2EBDA",
+  "minimum": "#FAF8F3",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#13294B" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#13294B" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#4A586B" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#13294B" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#DDD8CC" } }, "radius": 8 }],
+        "title": [{ "show": true, "fontColor": { "solid": { "color": "#13294B" } } }]
+      }
+    },
+    "page": {
+      "*": { "background": [{ "color": { "solid": { "color": "#FAF8F3" } }, "transparency": 0 }] }
+    }
+  }
+}

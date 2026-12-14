@@ -1,0 +1,45 @@
+feature,coef,odds_ratio
+OverTime_Yes,1.63,5.11
+JobRole_Laboratory Technician,1.591,4.91
+BusinessTravel_Travel_Frequently,1.542,4.67
+JobRole_Sales Representative,1.219,3.38
+JobRole_Research Director,-0.939,0.39
+MaritalStatus_Single,0.926,2.52
+EducationField_Other,-0.901,0.41
+BusinessTravel_Travel_Rarely,0.797,2.22
+JobRole_Human Resources,0.76,2.14
+JobLevel,0.594,1.81
+TotalWorkingYears,-0.529,0.59
+YearsSinceLastPromotion,0.522,1.68
+EducationField_Life Sciences,-0.5,0.61
+NumCompaniesWorked,0.472,1.6
+YearsWithCurrManager,-0.452,0.64
+Department_Research & Development,-0.444,0.64
+Department_Sales,0.431,1.54
+EnvironmentSatisfaction,-0.405,0.67
+JobSatisfaction,-0.393,0.67
+EducationField_Medical,-0.363,0.7
+MonthlyIncome,-0.355,0.7
+JobRole_Research Scientist,0.347,1.41
+Gender_Male,0.33,1.39
+DistanceFromHome,0.316,1.37
+Age,-0.312,0.73
+RelationshipSatisfaction,-0.306,0.74
+YearsInCurrentRole,-0.293,0.75
+JobInvolvement,-0.286,0.75
+JobRole_Manufacturing Director,0.282,1.33
+MaritalStatus_Married,0.278,1.32
+YearsAtCompany,0.231,1.26
+WorkLifeBalance,-0.215,0.81
+DailyRate,-0.206,0.81
+StockOptionLevel,-0.201,0.82
+PercentSalaryHike,-0.19,0.83
+TrainingTimesLastYear,-0.182,0.83
+JobRole_Sales Executive,0.153,1.16
+JobRole_Manager,0.136,1.15
+HourlyRate,-0.116,0.89
+PerformanceRating,0.116,1.12
+EducationField_Marketing,-0.094,0.91
+MonthlyRate,0.065,1.07
+EducationField_Technical Degree,0.045,1.05
+Education,-0.003,1.0

@@ -1,0 +1,7 @@
+rule,violations
+YearsAtCompany > TotalWorkingYears,0
+YearsInCurrentRole > YearsAtCompany,0
+YearsWithCurrManager > YearsAtCompany,0
+YearsSinceLastPromotion > YearsAtCompany,0
+Age - TotalWorkingYears < 14,0
+Satisfaction scores outside 1-4,0

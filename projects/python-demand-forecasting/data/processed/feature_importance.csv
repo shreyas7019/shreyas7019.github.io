@@ -1,0 +1,15 @@
+feature,mae_increase,std
+hr,62.85,1.41
+lag_168,38.93,0.8
+lag_24,17.89,0.73
+workingday,17.77,1.05
+temp,11.77,0.45
+hum,8.92,0.56
+weekday,6.19,0.63
+weathersit,4.91,0.43
+atemp,3.54,0.29
+windspeed,1.0,0.16
+holiday,0.69,0.16
+season,0.67,0.06
+mnth,0.2,0.04
+yr,0.0,0.0

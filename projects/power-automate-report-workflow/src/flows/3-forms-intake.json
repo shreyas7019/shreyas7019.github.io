@@ -1,0 +1,125 @@
+{
+  "properties": {
+    "displayName": "3 - Forms intake to SharePoint list",
+    "connectionReferences": {
+      "shared_microsoftforms": { "connectionName": "<forms-connection>", "source": "Embedded", "id": "/providers/Microsoft.PowerApps/apis/shared_microsoftforms", "tier": "NotSpecified" },
+      "shared_sharepointonline": { "connectionName": "<sharepoint-connection>", "source": "Embedded", "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline", "tier": "NotSpecified" },
+      "shared_office365": { "connectionName": "<outlook-connection>", "source": "Embedded", "id": "/providers/Microsoft.PowerApps/apis/shared_office365", "tier": "NotSpecified" }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": { "defaultValue": {}, "type": "Object" },
+        "$authentication": { "defaultValue": {}, "type": "SecureObject" }
+      },
+      "triggers": {
+        "When_a_new_response_is_submitted": {
+          "type": "OpenApiConnectionWebhook",
+          "splitOn": "@triggerOutputs()?['body/value']",
+          "inputs": {
+            "host": { "connectionName": "shared_microsoftforms", "operationId": "CreateFormWebhook", "apiId": "/providers/Microsoft.PowerApps/apis/shared_microsoftforms" },
+            "parameters": { "form_id": "<form-id>" },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_response_details": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": { "connectionName": "shared_microsoftforms", "operationId": "GetFormResponseById", "apiId": "/providers/Microsoft.PowerApps/apis/shared_microsoftforms" },
+            "parameters": { "form_id": "<form-id>", "response_id": "@triggerOutputs()?['body/resourceData/responseId']" },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {}
+        },
+        "Compose_fields": {
+          "type": "Compose",
+          "inputs": {
+            "title": "@trim(coalesce(outputs('Get_response_details')?['body/<q-title-id>'], ''))",
+            "category": "@outputs('Get_response_details')?['body/<q-category-id>']",
+            "priority": "@outputs('Get_response_details')?['body/<q-priority-id>']",
+            "orderId": "@trim(coalesce(outputs('Get_response_details')?['body/<q-orderid-id>'], ''))",
+            "details": "@outputs('Get_response_details')?['body/<q-details-id>']",
+            "responder": "@outputs('Get_response_details')?['body/responder']",
+            "submitDate": "@outputs('Get_response_details')?['body/submitDate']"
+          },
+          "runAfter": { "Get_response_details": ["Succeeded"] }
+        },
+        "Is_valid_request": {
+          "type": "If",
+          "expression": {
+            "and": [
+              { "not": { "equals": ["@outputs('Compose_fields')?['title']", ""] } },
+              { "or": [
+                { "equals": ["@outputs('Compose_fields')?['orderId']", ""] },
+                { "and": [
+                  { "startsWith": ["@outputs('Compose_fields')?['orderId']", "SO-"] },
+                  { "equals": ["@length(outputs('Compose_fields')?['orderId'])", 8] },
+                  { "greaterOrEquals": ["@int(if(isInt(substring(concat(outputs('Compose_fields')?['orderId'], 'XXXXXXXX'), 3, 5)), substring(concat(outputs('Compose_fields')?['orderId'], 'XXXXXXXX'), 3, 5), '0'))", 10000] }
+                ] }
+              ] }
+            ]
+          },
+          "actions": {
+            "Create_request_item": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": { "connectionName": "shared_sharepointonline", "operationId": "PostItem", "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline" },
+                "parameters": {
+                  "dataset": "https://contoso.sharepoint.com/sites/Ops",
+                  "table": "<Report-Requests-list-id>",
+                  "item/Title": "@substring(outputs('Compose_fields')?['title'], 0, min(255, length(outputs('Compose_fields')?['title'])))",
+                  "item/Category/Value": "@outputs('Compose_fields')?['category']",
+                  "item/Priority/Value": "@outputs('Compose_fields')?['priority']",
+                  "item/RelatedOrder": "@outputs('Compose_fields')?['orderId']",
+                  "item/RequestedBy": "@outputs('Compose_fields')?['responder']",
+                  "item/Submitted": "@formatDateTime(outputs('Compose_fields')?['submitDate'], 'yyyy-MM-dd')",
+                  "item/DueDate": "@formatDateTime(addDays(outputs('Compose_fields')?['submitDate'], if(equals(outputs('Compose_fields')?['priority'], 'High'), 2, if(equals(outputs('Compose_fields')?['priority'], 'Normal'), 5, 10))), 'yyyy-MM-dd')",
+                  "item/Details": "@outputs('Compose_fields')?['details']",
+                  "item/Status/Value": "New"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "Confirm_to_requester": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": { "connectionName": "shared_office365", "operationId": "SendEmailV2", "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365" },
+                "parameters": {
+                  "emailMessage/To": "@outputs('Compose_fields')?['responder']",
+                  "emailMessage/Subject": "Request received: @{outputs('Compose_fields')?['title']}",
+                  "emailMessage/Body": "<p>Your request was logged as item @{outputs('Create_request_item')?['body/ID']}. Target date: @{outputs('Create_request_item')?['body/DueDate']}.</p>"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": { "Create_request_item": ["Succeeded"] }
+            }
+          },
+          "else": {
+            "actions": {
+              "Reject_to_requester": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": { "connectionName": "shared_office365", "operationId": "SendEmailV2", "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365" },
+                  "parameters": {
+                    "emailMessage/To": "@outputs('Compose_fields')?['responder']",
+                    "emailMessage/Subject": "Request not logged - please resubmit",
+                    "emailMessage/Body": "<p>We could not log your request. A title is required and an order ID, if given, must look like SO-12345 (you entered '@{outputs('Compose_fields')?['orderId']}').</p>"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                },
+                "runAfter": {}
+              }
+            }
+          },
+          "runAfter": { "Compose_fields": ["Succeeded"] }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

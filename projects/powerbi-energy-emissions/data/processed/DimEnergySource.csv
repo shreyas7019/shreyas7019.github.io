@@ -1,0 +1,9 @@
+EnergySource,SourceGroup,SortOrder
+Coal,Fossil,1
+Oil,Fossil,2
+Gas,Fossil,3
+Nuclear,Low-carbon,4
+Hydro,Low-carbon,5
+Wind,Low-carbon,6
+Solar,Low-carbon,7
+Other renewables,Low-carbon,8

@@ -1,0 +1,77 @@
+{
+  "report": "Global Energy & CO2 Executive Dashboard",
+  "canvas": "16:9, 1280 x 720",
+  "theme": "theme.json",
+  "measures": "measures.dax",
+  "model": {
+    "tables": {
+      "FactEmissions": {"grain": "country x year x emission source", "columns": ["ISO3", "Year", "EmissionSource", "CO2_Mt"]},
+      "FactEnergy": {"grain": "country x year x energy source", "columns": ["ISO3", "Year", "EnergySource", "Consumption_TWh"]},
+      "FactPopulation": {"grain": "country x year", "columns": ["ISO3", "Year", "Population", "GDP_USD"]},
+      "DimCountry": {"key": "ISO3", "columns": ["ISO3", "Country", "Region", "SubRegion"]},
+      "DimYear": {"key": "Year", "columns": ["Year", "Decade"]},
+      "DimEmissionSource": {"key": "EmissionSource", "columns": ["EmissionSource", "SortOrder"], "sortBy": {"EmissionSource": "SortOrder"}},
+      "DimEnergySource": {"key": "EnergySource", "columns": ["EnergySource", "SourceGroup", "SortOrder"], "sortBy": {"EnergySource": "SortOrder"}}
+    },
+    "relationships": [
+      "FactEmissions[ISO3] *->1 DimCountry[ISO3]",
+      "FactEnergy[ISO3] *->1 DimCountry[ISO3]",
+      "FactPopulation[ISO3] *->1 DimCountry[ISO3]",
+      "FactEmissions[Year] *->1 DimYear[Year]",
+      "FactEnergy[Year] *->1 DimYear[Year]",
+      "FactPopulation[Year] *->1 DimYear[Year]",
+      "FactEmissions[EmissionSource] *->1 DimEmissionSource[EmissionSource]",
+      "FactEnergy[EnergySource] *->1 DimEnergySource[EnergySource]"
+    ],
+    "notes": [
+      "All relationships single-direction, dimension filters fact.",
+      "Hide fact key columns. Year is an integer key; no date table is needed because YoY measures shift DimYear[Year] directly."
+    ]
+  },
+  "pages": [
+    {
+      "name": "Executive Overview",
+      "preview": "images/cover.png, images/01_co2_trend_yoy.png",
+      "visuals": [
+        {"type": "slicer (dropdown, single select)", "fields": ["DimYear[Year]"], "notes": "Default 2024: latest year with both CO2 and energy data"},
+        {"type": "slicer (tile, multi select)", "fields": ["DimCountry[Region]"]},
+        {"type": "card", "fields": ["Total CO2 (Mt)"], "subtitle": "CO2 YoY %", "notes": "Callout colour: field value KPI Colour CO2 YoY"},
+        {"type": "card", "fields": ["CO2 per Capita (t)"], "subtitle": "CO2 per Capita YoY %"},
+        {"type": "card", "fields": ["Primary Energy (TWh)"], "subtitle": "Energy YoY %"},
+        {"type": "card", "fields": ["Low-carbon Share %"], "subtitle": "Low-carbon Share YoY (pp)"},
+        {"type": "line chart", "x": "DimYear[Year]", "y": ["Total CO2 (Mt)"], "tooltip": ["CO2 YoY %"], "notes": "Edit interactions: Year slicer does not filter this visual"},
+        {"type": "clustered bar chart", "y": "DimCountry[Country]", "x": ["Total CO2 (Mt)"], "tooltip": ["Share of Global CO2 %"], "filter": "Top N 10 by Total CO2 (Mt)"}
+      ]
+    },
+    {
+      "name": "Per Capita",
+      "preview": "images/02_top_emitters_total_vs_per_capita.png, images/04_per_capita_by_region.png",
+      "visuals": [
+        {"type": "slicers", "notes": "Sync Year and Region slicers from page 1"},
+        {"type": "line chart", "x": "DimYear[Year]", "y": ["CO2 per Capita (t)"], "legend": "DimCountry[Region]", "notes": "Year slicer not applied"},
+        {"type": "clustered bar chart", "y": "DimCountry[Country]", "x": ["CO2 per Capita (t)"], "filter": "Top N 10 by CO2 per Capita (t); visual filter Population >= 10,000,000"},
+        {"type": "matrix", "rows": ["DimCountry[Region]", "DimCountry[Country]"], "values": ["Total CO2 (Mt)", "CO2 YoY %", "CO2 per Capita (t)", "CO2 Rank", "Share of Global CO2 %"], "notes": "Data bars on Total CO2 (Mt)"},
+        {"type": "stacked bar chart", "y": "DimEmissionSource[EmissionSource]", "x": ["Total CO2 (Mt)"]}
+      ]
+    },
+    {
+      "name": "Energy Transition",
+      "preview": "images/03_energy_mix.png",
+      "visuals": [
+        {"type": "slicers", "notes": "Sync Year and Region slicers from page 1"},
+        {"type": "stacked area chart", "x": "DimYear[Year]", "y": ["Primary Energy (TWh)"], "legend": "DimEnergySource[EnergySource]", "notes": "Year slicer not applied"},
+        {"type": "line chart", "x": "DimYear[Year]", "y": ["Low-carbon Share %"], "notes": "Year slicer not applied"},
+        {"type": "donut chart", "legend": "DimEnergySource[SourceGroup]", "values": ["Primary Energy (TWh)"]},
+        {"type": "table", "columns": ["DimCountry[Country]", "Primary Energy (TWh)", "Low-carbon Share %", "Low-carbon Share YoY (pp)"], "sort": "Primary Energy (TWh) desc"}
+      ]
+    },
+    {
+      "name": "Country Tooltip",
+      "pageType": "tooltip",
+      "visuals": [
+        {"type": "multi-row card", "fields": ["DimCountry[Country]", "Total CO2 (Mt)", "CO2 YoY %", "CO2 per Capita (t)", "Low-carbon Share %"]}
+      ],
+      "notes": "Enable as report-page tooltip on the Executive Overview bar chart and the Per Capita matrix"
+    }
+  ]
+}

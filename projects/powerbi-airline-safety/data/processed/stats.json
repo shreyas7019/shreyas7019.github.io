@@ -1,0 +1,27 @@
+{
+  "airlines": 56,
+  "1985-1999": {
+    "incidents": 402,
+    "fatal_accidents": 122,
+    "fatalities": 6295,
+    "incident_rate": 6.65,
+    "fatal_accident_rate": 2.017,
+    "airlines_zero_fatal": 17
+  },
+  "2000-2014": {
+    "incidents": 231,
+    "fatal_accidents": 37,
+    "fatalities": 3109,
+    "incident_rate": 3.82,
+    "fatal_accident_rate": 0.612,
+    "airlines_zero_fatal": 32
+  },
+  "incident_rate_change_pct": -42.6,
+  "fatal_accident_rate_change_pct": -69.7,
+  "airlines_lower_incident_rate": 30,
+  "rate_correlation_r": {
+    "Incidents": 0.37,
+    "FatalAccidents": 0.31,
+    "Fatalities": 0.0
+  }
+}

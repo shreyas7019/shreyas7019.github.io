@@ -1,0 +1,7 @@
+EmissionSource,SortOrder
+Coal,1
+Oil,2
+Gas,3
+Cement,4
+Flaring,5
+Other industry,6

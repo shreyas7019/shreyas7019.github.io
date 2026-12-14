@@ -1,0 +1,57 @@
+AirlineKey,Airline,IncludesRegionalSubsidiaries,AvailSeatKmPerWeek
+1,Aer Lingus,False,320906734
+2,Aeroflot,True,1197672318
+3,Aerolineas Argentinas,False,385803648
+4,Aeromexico,True,596871813
+5,Air Canada,False,1865253802
+6,Air France,False,3004002661
+7,Air India,True,869253552
+8,Air New Zealand,True,710174817
+9,Alaska Airlines,True,965346773
+10,Alitalia,False,698012498
+11,All Nippon Airways,False,1841234177
+12,American,True,5228357340
+13,Austrian Airlines,False,358239823
+14,Avianca,False,396922563
+15,British Airways,True,3179760952
+16,Cathay Pacific,True,2582459303
+17,China Airlines,False,813216487
+18,Condor,False,417982610
+19,COPA,False,550491507
+20,Delta / Northwest,True,6525658894
+21,Egyptair,False,557699891
+22,El Al,False,335448023
+23,Ethiopian Airlines,False,488560643
+24,Finnair,False,506464950
+25,Garuda Indonesia,False,613356665
+26,Gulf Air,False,301379762
+27,Hawaiian Airlines,False,493877795
+28,Iberia,False,1173203126
+29,Japan Airlines,False,1574217531
+30,Kenya Airways,False,277414794
+31,KLM,True,1874561773
+32,Korean Air,False,1734522605
+33,LAN Airlines,False,1001965891
+34,Lufthansa,True,3426529504
+35,Malaysia Airlines,False,1039171244
+36,Pakistan International,False,348563137
+37,Philippine Airlines,False,413007158
+38,Qantas,True,1917428984
+39,Royal Air Maroc,False,295705339
+40,SAS,True,682971852
+41,Saudi Arabian,False,859673901
+42,Singapore Airlines,False,2376857805
+43,South African,False,651502442
+44,Southwest Airlines,False,3276525770
+45,Sri Lankan / AirLanka,False,325582976
+46,SWISS,True,792601299
+47,TACA,False,259373346
+48,TAM,False,1509195646
+49,TAP - Air Portugal,False,619130754
+50,Thai Airways,False,1702802250
+51,Turkish Airlines,False,1946098294
+52,United / Continental,True,7139291291
+53,US Airways / America West,True,2455687887
+54,Vietnam Airlines,False,625084918
+55,Virgin Atlantic,False,1005248585
+56,Xiamen Airlines,False,430462962

@@ -1,0 +1,210 @@
+{
+  "properties": {
+    "displayName": "1 - Weekly KPI report",
+    "connectionReferences": {
+      "shared_excelonlinebusiness": { "connectionName": "<excel-connection>", "source": "Embedded", "id": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness", "tier": "NotSpecified" },
+      "shared_office365": { "connectionName": "<outlook-connection>", "source": "Embedded", "id": "/providers/Microsoft.PowerApps/apis/shared_office365", "tier": "NotSpecified" },
+      "shared_teams": { "connectionName": "<teams-connection>", "source": "Embedded", "id": "/providers/Microsoft.PowerApps/apis/shared_teams", "tier": "NotSpecified" },
+      "shared_sharepointonline": { "connectionName": "<sharepoint-connection>", "source": "Embedded", "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline", "tier": "NotSpecified" }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": { "defaultValue": {}, "type": "Object" },
+        "$authentication": { "defaultValue": {}, "type": "SecureObject" }
+      },
+      "triggers": {
+        "Weekly_Monday_0700": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Week",
+            "interval": 1,
+            "timeZone": "Eastern Standard Time",
+            "schedule": { "weekDays": ["Monday"], "hours": ["7"], "minutes": [0] }
+          }
+        }
+      },
+      "actions": {
+        "Compose_report_date": {
+          "type": "Compose",
+          "inputs": "@formatDateTime(convertFromUtc(utcNow(), 'Eastern Standard Time'), 'yyyy-MM-dd')",
+          "runAfter": {}
+        },
+        "Run_ComputeKpis_script": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": { "connectionName": "shared_excelonlinebusiness", "operationId": "RunScriptProd", "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness" },
+            "parameters": {
+              "source": "sites/<tenant>.sharepoint.com,<site-id>",
+              "drive": "<documents-drive-id>",
+              "file": "<orders-workbook-item-id>",
+              "scriptId": "<ComputeKpis-script-id>",
+              "ScriptParameters/reportDate": "@outputs('Compose_report_date')"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": { "Compose_report_date": ["Succeeded"] }
+        },
+        "Notify_owner_on_failure": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": { "connectionName": "shared_office365", "operationId": "SendEmailV2", "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365" },
+            "parameters": {
+              "emailMessage/To": "flow-owner@contoso.example",
+              "emailMessage/Subject": "KPI report flow failed: @{outputs('Compose_report_date')}",
+              "emailMessage/Body": "<p>The ComputeKpis script failed or timed out. Run: @{workflow()?['run']?['name']}</p>",
+              "emailMessage/Importance": "High"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": { "Run_ComputeKpis_script": ["Failed", "TimedOut"] }
+        },
+        "Parse_KPI_result": {
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@outputs('Run_ComputeKpis_script')?['body/result']",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "reportDate": { "type": "string" },
+                "kpis": {
+                  "type": "object",
+                  "properties": {
+                    "orders": { "type": "integer" }, "revenue": { "type": "number" }, "shipped": { "type": "integer" },
+                    "on_time_pct": { "type": ["number", "null"] }, "avg_lead_days": { "type": ["number", "null"] },
+                    "open_backlog": { "type": "integer" }, "open_overdue": { "type": "integer" },
+                    "exceptions": { "type": "integer" }, "high_severity": { "type": "integer" }
+                  }
+                },
+                "byRegion": { "type": "array", "items": { "type": "object" } },
+                "exceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "OrderID": { "type": "string" }, "Region": { "type": "string" }, "Amount": { "type": "number" },
+                      "DaysLate": { "type": "integer" }, "Reasons": { "type": "string" }, "Severity": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "runAfter": { "Run_ComputeKpis_script": ["Succeeded"] }
+        },
+        "Create_region_table": {
+          "type": "Table",
+          "inputs": {
+            "from": "@body('Parse_KPI_result')?['byRegion']",
+            "format": "HTML",
+            "columns": [
+              { "header": "Region", "value": "@item()?['region']" },
+              { "header": "Orders", "value": "@item()?['orders']" },
+              { "header": "On-time %", "value": "@item()?['on_time_pct']" },
+              { "header": "Avg lead (days)", "value": "@item()?['avg_lead_days']" },
+              { "header": "Open", "value": "@item()?['open_backlog']" },
+              { "header": "Exceptions", "value": "@item()?['exceptions']" }
+            ]
+          },
+          "runAfter": { "Parse_KPI_result": ["Succeeded"] }
+        },
+        "Filter_high_severity": {
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Parse_KPI_result')?['exceptions']",
+            "where": "@equals(item()?['Severity'], 'High')"
+          },
+          "runAfter": { "Parse_KPI_result": ["Succeeded"] }
+        },
+        "Create_high_severity_table": {
+          "type": "Table",
+          "inputs": { "from": "@body('Filter_high_severity')", "format": "HTML" },
+          "runAfter": { "Filter_high_severity": ["Succeeded"] }
+        },
+        "Send_summary_email": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": { "connectionName": "shared_office365", "operationId": "SendEmailV2", "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365" },
+            "parameters": {
+              "emailMessage/To": "ops-leads@contoso.example",
+              "emailMessage/Subject": "Weekly order KPIs - @{body('Parse_KPI_result')?['reportDate']}: @{body('Parse_KPI_result')?['kpis']?['on_time_pct']}% on time, @{body('Parse_KPI_result')?['kpis']?['exceptions']} exceptions",
+              "emailMessage/Body": "<h2>Weekly order KPIs</h2><p>Orders: <b>@{body('Parse_KPI_result')?['kpis']?['orders']}</b> | Revenue: <b>@{formatNumber(body('Parse_KPI_result')?['kpis']?['revenue'], 'C0', 'en-US')}</b> | On time: <b>@{body('Parse_KPI_result')?['kpis']?['on_time_pct']}%</b> | Avg lead: <b>@{body('Parse_KPI_result')?['kpis']?['avg_lead_days']} days</b> | Open: <b>@{body('Parse_KPI_result')?['kpis']?['open_backlog']}</b> (@{body('Parse_KPI_result')?['kpis']?['open_overdue']} overdue)</p><h3>By region</h3>@{body('Create_region_table')}<h3>High-severity exceptions (@{body('Parse_KPI_result')?['kpis']?['high_severity']})</h3>@{body('Create_high_severity_table')}<p>All @{body('Parse_KPI_result')?['kpis']?['exceptions']} exceptions were logged to the KPI Exceptions list for approval.</p>",
+              "emailMessage/Importance": "@{if(greater(body('Parse_KPI_result')?['kpis']?['high_severity'], 0), 'High', 'Normal')}"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": { "Create_region_table": ["Succeeded"], "Create_high_severity_table": ["Succeeded"] }
+        },
+        "Post_Teams_summary": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": { "connectionName": "shared_teams", "operationId": "PostMessageToConversation", "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams" },
+            "parameters": {
+              "poster": "Flow bot",
+              "location": "Channel",
+              "body/recipient/groupId": "<team-id>",
+              "body/recipient/channelId": "<channel-id>",
+              "body/messageBody": "<p><b>Weekly order KPIs @{body('Parse_KPI_result')?['reportDate']}</b><br>@{body('Parse_KPI_result')?['kpis']?['orders']} orders, @{body('Parse_KPI_result')?['kpis']?['on_time_pct']}% on time, @{body('Parse_KPI_result')?['kpis']?['exceptions']} exceptions (@{body('Parse_KPI_result')?['kpis']?['high_severity']} high). Full summary sent by email.</p>"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": { "Parse_KPI_result": ["Succeeded"] }
+        },
+        "For_each_exception": {
+          "type": "Foreach",
+          "foreach": "@body('Parse_KPI_result')?['exceptions']",
+          "runtimeConfiguration": { "concurrency": { "repetitions": 1 } },
+          "actions": {
+            "Get_open_item_for_order": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": { "connectionName": "shared_sharepointonline", "operationId": "GetItems", "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline" },
+                "parameters": {
+                  "dataset": "https://contoso.sharepoint.com/sites/Ops",
+                  "table": "<KPI-Exceptions-list-id>",
+                  "$filter": "OrderID eq '@{items('For_each_exception')?['OrderID']}' and Status ne 'Closed'",
+                  "$top": 1
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "If_not_already_logged": {
+              "type": "If",
+              "expression": { "and": [ { "equals": ["@length(outputs('Get_open_item_for_order')?['body/value'])", 0] } ] },
+              "actions": {
+                "Create_exception_item": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": { "connectionName": "shared_sharepointonline", "operationId": "PostItem", "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline" },
+                    "parameters": {
+                      "dataset": "https://contoso.sharepoint.com/sites/Ops",
+                      "table": "<KPI-Exceptions-list-id>",
+                      "item/Title": "@{items('For_each_exception')?['OrderID']} - @{items('For_each_exception')?['Reasons']}",
+                      "item/OrderID": "@items('For_each_exception')?['OrderID']",
+                      "item/Region": "@items('For_each_exception')?['Region']",
+                      "item/Amount": "@items('For_each_exception')?['Amount']",
+                      "item/DaysLate": "@items('For_each_exception')?['DaysLate']",
+                      "item/Reasons": "@items('For_each_exception')?['Reasons']",
+                      "item/Severity": "@items('For_each_exception')?['Severity']",
+                      "item/Status": "Pending",
+                      "item/ReportDate": "@body('Parse_KPI_result')?['reportDate']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  },
+                  "runAfter": {}
+                }
+              },
+              "else": { "actions": {} },
+              "runAfter": { "Get_open_item_for_order": ["Succeeded"] }
+            }
+          },
+          "runAfter": { "Parse_KPI_result": ["Succeeded"] }
+        }
+      },
+      "outputs": {}
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

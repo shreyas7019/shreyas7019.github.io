@@ -1,0 +1,21 @@
+{
+  "n_train": 1102,
+  "n_test": 368,
+  "test_leaver_rate_pct": 16.0,
+  "cv5_roc_auc_mean": 0.837,
+  "cv5_roc_auc_sd": 0.047,
+  "test_roc_auc": 0.81,
+  "test_pr_auc": 0.555,
+  "pr_auc_no_skill_baseline": 0.16,
+  "threshold": 0.5,
+  "test_precision": 0.386,
+  "test_recall": 0.661,
+  "test_accuracy": 0.777,
+  "accuracy_if_always_predict_stay": 0.84,
+  "confusion_matrix": {
+    "tn": 247,
+    "fp": 62,
+    "fn": 20,
+    "tp": 39
+  }
+}

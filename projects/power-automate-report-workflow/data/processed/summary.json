@@ -1,0 +1,686 @@
+{
+  "reportDate": "2026-11-30",
+  "kpis": {
+    "orders": 240,
+    "revenue": 894016.8,
+    "shipped": 219,
+    "on_time_pct": 84.0,
+    "avg_lead_days": 6.12,
+    "open_backlog": 21,
+    "open_overdue": 3,
+    "exceptions": 78,
+    "high_severity": 14
+  },
+  "byRegion": [
+    {
+      "region": "East",
+      "orders": 43,
+      "revenue": 161509.22,
+      "shipped": 40,
+      "on_time_pct": 80.0,
+      "avg_lead_days": 6.1,
+      "open_backlog": 3,
+      "open_overdue": 0,
+      "exceptions": 17
+    },
+    {
+      "region": "North",
+      "orders": 74,
+      "revenue": 294652.03,
+      "shipped": 69,
+      "on_time_pct": 87.0,
+      "avg_lead_days": 6.09,
+      "open_backlog": 5,
+      "open_overdue": 0,
+      "exceptions": 21
+    },
+    {
+      "region": "South",
+      "orders": 64,
+      "revenue": 225203.89,
+      "shipped": 57,
+      "on_time_pct": 84.2,
+      "avg_lead_days": 6.21,
+      "open_backlog": 7,
+      "open_overdue": 1,
+      "exceptions": 19
+    },
+    {
+      "region": "West",
+      "orders": 59,
+      "revenue": 212651.66,
+      "shipped": 53,
+      "on_time_pct": 83.0,
+      "avg_lead_days": 6.08,
+      "open_backlog": 6,
+      "open_overdue": 2,
+      "exceptions": 21
+    }
+  ],
+  "exceptions": [
+    {
+      "OrderID": "SO-10001",
+      "Region": "East",
+      "Amount": 4563.74,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10005",
+      "Region": "East",
+      "Amount": 9647.31,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10013",
+      "Region": "North",
+      "Amount": 1612.45,
+      "DaysLate": 4,
+      "Reasons": "LATE",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10016",
+      "Region": "South",
+      "Amount": 1744.71,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10017",
+      "Region": "North",
+      "Amount": 2385.19,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10018",
+      "Region": "South",
+      "Amount": 4699.79,
+      "DaysLate": 9,
+      "Reasons": "LATE",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10019",
+      "Region": "West",
+      "Amount": 1089.8,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10024",
+      "Region": "South",
+      "Amount": 2998.61,
+      "DaysLate": 2,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10025",
+      "Region": "North",
+      "Amount": 8483.24,
+      "DaysLate": 9,
+      "Reasons": "LATE|HIGH_DISCOUNT",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10026",
+      "Region": "North",
+      "Amount": 1411.88,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10027",
+      "Region": "West",
+      "Amount": 1963.16,
+      "DaysLate": 1,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10028",
+      "Region": "North",
+      "Amount": 3495.4,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10040",
+      "Region": "South",
+      "Amount": 4396.66,
+      "DaysLate": 12,
+      "Reasons": "LATE",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10042",
+      "Region": "East",
+      "Amount": 1969.09,
+      "DaysLate": 3,
+      "Reasons": "LATE",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10046",
+      "Region": "South",
+      "Amount": 2472.84,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10047",
+      "Region": "South",
+      "Amount": 5430.75,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10052",
+      "Region": "West",
+      "Amount": 4458.66,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10055",
+      "Region": "West",
+      "Amount": 1994.15,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10056",
+      "Region": "West",
+      "Amount": 1978.38,
+      "DaysLate": 3,
+      "Reasons": "LATE",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10059",
+      "Region": "East",
+      "Amount": 1290.5,
+      "DaysLate": 9,
+      "Reasons": "LATE|HIGH_DISCOUNT",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10064",
+      "Region": "North",
+      "Amount": 8975.53,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10065",
+      "Region": "West",
+      "Amount": 3243.73,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10070",
+      "Region": "West",
+      "Amount": 3918.22,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10073",
+      "Region": "North",
+      "Amount": 2361.84,
+      "DaysLate": 0,
+      "Reasons": "MISSING_DATA",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10078",
+      "Region": "North",
+      "Amount": 4609.52,
+      "DaysLate": 4,
+      "Reasons": "LATE",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10079",
+      "Region": "East",
+      "Amount": 6664.21,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10086",
+      "Region": "East",
+      "Amount": 5697.83,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10088",
+      "Region": "South",
+      "Amount": 4213.97,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10090",
+      "Region": "North",
+      "Amount": 2229.72,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10091",
+      "Region": "South",
+      "Amount": 2811.89,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10096",
+      "Region": "East",
+      "Amount": 3942.91,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10098",
+      "Region": "North",
+      "Amount": 1339.4,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10100",
+      "Region": "South",
+      "Amount": 3559.46,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10103",
+      "Region": "North",
+      "Amount": 3490.46,
+      "DaysLate": 4,
+      "Reasons": "LATE",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10107",
+      "Region": "East",
+      "Amount": 3805.84,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10114",
+      "Region": "South",
+      "Amount": 2274.23,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10115",
+      "Region": "West",
+      "Amount": 6089.02,
+      "DaysLate": 4,
+      "Reasons": "LATE",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10117",
+      "Region": "North",
+      "Amount": 4414.28,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10120",
+      "Region": "East",
+      "Amount": 12069.92,
+      "DaysLate": 6,
+      "Reasons": "LATE|HIGH_DISCOUNT",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10123",
+      "Region": "West",
+      "Amount": 9056.22,
+      "DaysLate": 9,
+      "Reasons": "LATE",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10126",
+      "Region": "South",
+      "Amount": 2019.74,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10129",
+      "Region": "North",
+      "Amount": 1174.63,
+      "DaysLate": 4,
+      "Reasons": "LATE",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10135",
+      "Region": "South",
+      "Amount": 2480.03,
+      "DaysLate": 0,
+      "Reasons": "MISSING_DATA",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10136",
+      "Region": "West",
+      "Amount": 828.79,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10137",
+      "Region": "West",
+      "Amount": 8238.35,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10155",
+      "Region": "South",
+      "Amount": 3715.6,
+      "DaysLate": 0,
+      "Reasons": "MISSING_DATA",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10157",
+      "Region": "South",
+      "Amount": 4749.54,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10161",
+      "Region": "East",
+      "Amount": 12262.46,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10165",
+      "Region": "West",
+      "Amount": 12677.27,
+      "DaysLate": 6,
+      "Reasons": "LATE",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10166",
+      "Region": "North",
+      "Amount": 7841.44,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10167",
+      "Region": "South",
+      "Amount": 2042.25,
+      "DaysLate": 3,
+      "Reasons": "LATE|HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10168",
+      "Region": "North",
+      "Amount": 6308.23,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10171",
+      "Region": "West",
+      "Amount": 2591.52,
+      "DaysLate": 9,
+      "Reasons": "LATE|HIGH_DISCOUNT",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10172",
+      "Region": "South",
+      "Amount": 3009.57,
+      "DaysLate": 9,
+      "Reasons": "LATE",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10173",
+      "Region": "South",
+      "Amount": 912.72,
+      "DaysLate": 3,
+      "Reasons": "LATE",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10182",
+      "Region": "East",
+      "Amount": 2387.04,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10183",
+      "Region": "West",
+      "Amount": 3083.4,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10184",
+      "Region": "West",
+      "Amount": 4731.54,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10185",
+      "Region": "North",
+      "Amount": 3083.99,
+      "DaysLate": 0,
+      "Reasons": "MISSING_DATA",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10188",
+      "Region": "West",
+      "Amount": 1668.32,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10189",
+      "Region": "East",
+      "Amount": 4394.83,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10190",
+      "Region": "West",
+      "Amount": 1754.1,
+      "DaysLate": 1,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10191",
+      "Region": "North",
+      "Amount": 3180.07,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10192",
+      "Region": "South",
+      "Amount": 5312.16,
+      "DaysLate": 4,
+      "Reasons": "LATE",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10193",
+      "Region": "North",
+      "Amount": 12447.0,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10196",
+      "Region": "West",
+      "Amount": 1242.99,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10200",
+      "Region": "East",
+      "Amount": 2330.33,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT|MISSING_DATA",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10201",
+      "Region": "East",
+      "Amount": 2938.26,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10203",
+      "Region": "North",
+      "Amount": 4183.68,
+      "DaysLate": 9,
+      "Reasons": "LATE",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10204",
+      "Region": "East",
+      "Amount": 1405.12,
+      "DaysLate": 9,
+      "Reasons": "LATE",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10207",
+      "Region": "South",
+      "Amount": 3701.5,
+      "DaysLate": 4,
+      "Reasons": "LATE",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10210",
+      "Region": "West",
+      "Amount": 2897.2,
+      "DaysLate": 4,
+      "Reasons": "LATE|HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10214",
+      "Region": "North",
+      "Amount": 6285.43,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10218",
+      "Region": "North",
+      "Amount": 2006.48,
+      "DaysLate": 0,
+      "Reasons": "MISSING_DATA",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10220",
+      "Region": "West",
+      "Amount": 2418.62,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10221",
+      "Region": "East",
+      "Amount": 1693.96,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    },
+    {
+      "OrderID": "SO-10232",
+      "Region": "West",
+      "Amount": 4188.26,
+      "DaysLate": 9,
+      "Reasons": "LATE",
+      "Severity": "High"
+    },
+    {
+      "OrderID": "SO-10238",
+      "Region": "East",
+      "Amount": 3833.43,
+      "DaysLate": 0,
+      "Reasons": "HIGH_DISCOUNT",
+      "Severity": "Medium"
+    }
+  ]
+}

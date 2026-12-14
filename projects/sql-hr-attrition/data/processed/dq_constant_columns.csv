@@ -1,0 +1,4 @@
+column_name,distinct_values,only_value
+EmployeeCount,1,1
+Over18,1,Y
+StandardHours,1,80

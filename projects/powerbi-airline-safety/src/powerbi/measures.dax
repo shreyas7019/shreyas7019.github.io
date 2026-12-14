@@ -1,0 +1,30 @@
+// DAX measures for table FactSafety. Rates are per trillion available seat km (ASK).
+
+Total Incidents = SUM ( FactSafety[Incidents] )
+Total Fatal Accidents = SUM ( FactSafety[FatalAccidents] )
+Total Fatalities = SUM ( FactSafety[Fatalities] )
+Exposure ASK = SUM ( FactSafety[ExposureASK] )
+
+Incident Rate = DIVIDE ( [Total Incidents], [Exposure ASK] ) * 1e12
+Fatal Accident Rate = DIVIDE ( [Total Fatal Accidents], [Exposure ASK] ) * 1e12
+Fatality Rate = DIVIDE ( [Total Fatalities], [Exposure ASK] ) * 1e12
+
+Incident Rate 1985-1999 = CALCULATE ( [Incident Rate], DimPeriod[PeriodKey] = 1 )
+Incident Rate 2000-2014 = CALCULATE ( [Incident Rate], DimPeriod[PeriodKey] = 2 )
+Incident Rate Change % = DIVIDE ( [Incident Rate 2000-2014] - [Incident Rate 1985-1999], [Incident Rate 1985-1999] )
+
+Fatal Accident Rate 1985-1999 = CALCULATE ( [Fatal Accident Rate], DimPeriod[PeriodKey] = 1 )
+Fatal Accident Rate 2000-2014 = CALCULATE ( [Fatal Accident Rate], DimPeriod[PeriodKey] = 2 )
+Fatal Accident Rate Change % = DIVIDE ( [Fatal Accident Rate 2000-2014] - [Fatal Accident Rate 1985-1999], [Fatal Accident Rate 1985-1999] )
+
+Airlines With Lower Incident Rate =
+COUNTROWS (
+    FILTER ( VALUES ( DimAirline[AirlineKey] ), [Incident Rate 2000-2014] < [Incident Rate 1985-1999] )
+)
+
+Airlines With Zero Fatal Accidents =
+COUNTROWS (
+    FILTER ( VALUES ( DimAirline[AirlineKey] ), [Total Fatal Accidents] = 0 )
+)
+
+Airline Count = DISTINCTCOUNT ( DimAirline[AirlineKey] )
