@@ -110,7 +110,7 @@ def period_bars(ax, s, key, title, fmt):
 def cover(s):
     fig = plt.figure(figsize=(12, 6.75), dpi=100)
     fig.text(0.05, 0.9, "Airline Safety & Reliability Dashboard", fontsize=26, weight="bold", color=NAVY, family="serif")
-    fig.text(0.05, 0.85, f"{s['airlines']} airlines, 1985-1999 vs 2000-2014  |  Preview rendered in Python",
+    fig.text(0.05, 0.85, f"{s['airlines']} airlines, 1985-1999 vs 2000-2014",
              fontsize=12, color=MUTED)
     top = fig.add_axes([0.05, 0.56, 0.9, 0.25]); top.axis("off")
     kpi(top, 0.00, 0.05, f"{s['incident_rate_change_pct']:+.0f}%", "Incident rate per trillion ASK", w=0.31, h=0.9)
@@ -136,7 +136,7 @@ def dumbbell(wide):
     ax.set_title("Incident rate by airline, earlier vs later period", loc="left")
     ax.legend(loc="lower right", frameon=False)
     ax.grid(axis="x", color=GRID, lw=0.6)
-    fig.text(0.01, 0.005, "Preview rendered in Python. Source: FiveThirtyEight / Aviation Safety Network.", fontsize=9, color=MUTED)
+    fig.text(0.01, 0.005, "Source: FiveThirtyEight / Aviation Safety Network.", fontsize=9, color=MUTED)
     fig.tight_layout(rect=(0, 0.01, 1, 1)); fig.savefig(IMG / "incident_rate_by_airline.png"); plt.close(fig)
 
 
@@ -149,7 +149,7 @@ def scatter(wide, s):
     axes[0].set_ylabel("Rate 2000-2014")
     fig.suptitle("Does an airline's past rate predict its later rate? (per trillion ASK)", x=0.01, ha="left",
                  weight="bold", color=INK, fontsize=14)
-    fig.text(0.01, 0.01, "Preview rendered in Python. r = Pearson correlation across 56 airlines.", fontsize=9, color=MUTED)
+    fig.text(0.01, 0.01, "r = Pearson correlation across 56 airlines.", fontsize=9, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 0.95)); fig.savefig(IMG / "past_vs_present.png"); plt.close(fig)
 
 

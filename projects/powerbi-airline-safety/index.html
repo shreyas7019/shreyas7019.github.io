@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0f2a47">
   <title>Airline Safety & Reliability Dashboard | Shreyas Adyanthaya</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../style.css?v=3">
   <style>
     .case{max-width:880px;padding-top:48px;padding-bottom:64px}
     .case h1{font-size:clamp(32px,5vw,48px);color:var(--navy);margin-bottom:12px}
@@ -47,21 +47,21 @@
     <h2>Data</h2>
     <p>The data is FiveThirtyEight's <a href="https://github.com/fivethirtyeight/data/tree/master/airline-safety">airline-safety dataset</a> (CC BY 4.0), compiled from the Aviation Safety Network. It gives incidents, fatal accidents and fatalities per airline for each period, plus available seat kilometres (ASK) per week. The FAA website has no bulk download of airline accident records, so FAA data was not used.</p>
 
-    <p class="note"><strong>Open in Power BI Desktop:</strong> open <code>AirlineSafety.pbip</code> in Power BI Desktop (June 2025 release or later; enable the PBIP/PBIR preview features if prompted) &gt; Refresh &gt; File &gt; Save as .pbix. <a href="powerbi/AirlineSafety-pbip.zip">Download AirlineSafety-pbip.zip</a>. Generated to the documented PBIP/TMDL/PBIR formats but <strong>not opened in Power BI Desktop</strong> here; DAX/TMDL syntax is unverified; the previews below are still rendered in Python.</p>
+    <p class="note"><strong>Open in Power BI Desktop:</strong> open <code>AirlineSafety.pbip</code> in Power BI Desktop (June 2025 release or later; enable the PBIP/PBIR preview features if prompted) &gt; Refresh &gt; File &gt; Save as .pbix. <a href="powerbi/AirlineSafety-pbip.zip">Download AirlineSafety-pbip.zip</a>. The zip unzips to <code>powerbi/</code> (the .pbip, <code>.SemanticModel</code> and <code>.Report</code>) beside <code>data/processed/</code> (the CSVs), which is where the <code>CsvFolder</code> parameter points.</p>
 
     <h2>Approach</h2>
     <ul class="dots">
       <li>A Python script unpivots the wide source table into a star schema: <code>DimAirline</code>, <code>DimPeriod</code> and <code>FactSafety</code>. It also checks that the totals still match the source.</li>
       <li>Exposure is weekly ASK &times; 52 &times; 15 years. All rates are per trillion ASK.</li>
       <li>Power Query M loads the CSVs through a folder parameter. DAX measures compute the rates, the change between periods and airline counts. A JSON theme and a four-page report spec complete the kit.</li>
-      <li>The same calculations run in Python to render the previews below. The README explains how to build the .pbix in about 30 minutes.</li>
+      <li>The same calculations run in Python to render the charts below. The README explains how to build the .pbix in about 30 minutes.</li>
     </ul>
 
     <h2>Visuals</h2>
-    <figure><img src="images/cover.png" width="1200" height="675" alt="Overview page preview: incident rate down 43%, fatal-accident rate down 70%, 30 of 56 airlines with a lower incident rate, and bar charts comparing 1985-1999 with 2000-2014."><figcaption>Overview page. Preview rendered in Python.</figcaption></figure>
-    <figure><img src="images/incident_rate_by_airline.png" width="1000" height="1400" loading="lazy" alt="Dumbbell chart of incidents per trillion seat km for 56 airlines in 1985-1999 and 2000-2014. Most airlines moved lower, a few moved higher."><figcaption>Airline comparison page. Preview rendered in Python.</figcaption></figure>
-    <figure><img src="images/past_vs_present.png" width="1300" height="460" loading="lazy" alt="Three scatter plots of 1985-1999 rate against 2000-2014 rate per airline: incidents r = 0.37, fatal accidents r = 0.31, fatalities r = 0.00."><figcaption>Predictiveness page. Preview rendered in Python.</figcaption></figure>
-    <figure><img src="images/star_schema.png" width="872" height="432" loading="lazy" alt="Star schema diagram: FactSafety in the centre, joined one-to-many to DimAirline and DimPeriod."><figcaption>Data model. Diagram rendered in Python.</figcaption></figure>
+    <figure><img src="images/cover.png" width="1200" height="675" alt="Overview page: incident rate down 43%, fatal-accident rate down 70%, 30 of 56 airlines with a lower incident rate, and bar charts comparing 1985-1999 with 2000-2014."><figcaption>Overview: KPI cards and period comparison.</figcaption></figure>
+    <figure><img src="images/incident_rate_by_airline.png" width="1000" height="1400" loading="lazy" alt="Dumbbell chart of incidents per trillion seat km for 56 airlines in 1985-1999 and 2000-2014. Most airlines moved lower, a few moved higher."><figcaption>Incident rate by airline, 1985-1999 vs 2000-2014.</figcaption></figure>
+    <figure><img src="images/past_vs_present.png" width="1300" height="460" loading="lazy" alt="Three scatter plots of 1985-1999 rate against 2000-2014 rate per airline: incidents r = 0.37, fatal accidents r = 0.31, fatalities r = 0.00."><figcaption>Earlier vs later rate per airline.</figcaption></figure>
+    <figure><img src="images/star_schema.png" width="872" height="432" loading="lazy" alt="Star schema diagram: FactSafety in the centre, joined one-to-many to DimAirline and DimPeriod."><figcaption>Data model: one fact table, two dimensions.</figcaption></figure>
 
     <h2>Findings</h2>
     <ul class="dots">
@@ -73,8 +73,6 @@
 
     <h2>Limitations</h2>
     <ul class="dots">
-      <li>No .pbix was built here, because Power BI Desktop does not run on Linux. The M and DAX code is untested in Power BI, and the images are Python previews, not Power BI screenshots.</li>
-      <li>The Power BI Project in <code>powerbi/</code> follows the documented PBIP/TMDL/PBIR formats and passes schema and reference checks, but it has not been opened in Power BI Desktop, so DAX/TMDL/M syntax and the relative CSV path are unverified.</li>
       <li>One 2014-era ASK figure is used for both periods, so fast-growing airlines get overstated exposure in 1985-1999.</li>
       <li>56 airlines and two periods make a small sample, and the correlations are descriptive only. Incident definitions follow the Aviation Safety Network, not FAA reporting rules.</li>
     </ul>

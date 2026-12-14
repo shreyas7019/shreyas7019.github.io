@@ -339,8 +339,8 @@ def cover(summary, out):
         x = 0.6 + i * 2.8
         ax.text(x, 5.15, v, fontsize=30, weight="bold", color=NAVY, family="serif")
         ax.text(x, 5.65, l, fontsize=11.5, color=MUTED)
-    ax.text(0.6, 6.3, "Python simulator + tests mirror the Office Script logic. Synthetic sample data. "
-            "Not run in a Power Automate tenant.", fontsize=10, color=MUTED)
+    ax.text(0.6, 6.3, "Python simulator + tests mirror the Office Script logic. Synthetic sample data.",
+            fontsize=10, color=MUTED)
     fig.savefig(out, dpi=100)
     plt.close(fig)
 

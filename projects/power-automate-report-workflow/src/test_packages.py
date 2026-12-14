@@ -59,7 +59,10 @@ def test_solution(tmp_path):
             assert {v["connection"]["connectionReferenceLogicalName"] for v in cr.values()} <= refs
         sol = ET.fromstring(z.read("solution.xml"))
         assert sol.find("SolutionManifest/Managed").text == "0"
-        assert len(sol.findall("SolutionManifest/RootComponents/RootComponent")) == 3
+        roots = sol.findall("SolutionManifest/RootComponents/RootComponent")
+        assert sum(r.get("type") == "29" for r in roots) == 3
+        assert {r.get("schemaName") for r in roots if r.get("type") == "372"} == refs
+        assert all(c.find("connectorid").text.startswith("/providers/Microsoft.PowerApps/apis/shared_") for c in cust.iter("connectionreference"))
 
 
 def test_committed_packages_are_reproducible(tmp_path):

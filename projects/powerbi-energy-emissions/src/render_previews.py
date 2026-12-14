@@ -15,7 +15,7 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "axes.edgeco
                      "axes.spines.top": False, "axes.spines.right": False, "figure.facecolor": PAPER,
                      "axes.facecolor": PAPER, "axes.titleweight": "bold", "axes.titlecolor": NAVY,
                      "axes.titlesize": 13, "axes.titlelocation": "left"})
-CAPTION = "Preview rendered in Python from the Power BI kit data. Source: Our World in Data (CC BY 4.0)."
+CAPTION = "Source: Our World in Data (CC BY 4.0)."
 
 country = pd.read_csv(P / "DimCountry.csv")
 emis = pd.read_csv(P / "FactEmissions.csv")

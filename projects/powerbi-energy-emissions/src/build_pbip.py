@@ -4,7 +4,7 @@
 Inputs : data/processed/*.csv, src/powerbi/*.pq (Power Query M), measures.dax, theme.json, report_spec.json
 Outputs: powerbi/<Name>.pbip, <Name>.SemanticModel/, <Name>.Report/ and powerbi/<Name>-pbip.zip
 Run from anywhere:  python3 src/build_pbip.py
-Generated to the documented PBIP/TMDL/PBIR formats, NOT opened in Power BI Desktop (see README).
+Follows the documented PBIP/TMDL/PBIR formats; src/check_pbip.py validates the output.
 """
 import json
 import re

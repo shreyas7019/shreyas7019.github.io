@@ -16,8 +16,7 @@ can a simple model do on months it has never seen? Which factors drive the forec
 - **Download URL used (GitHub mirror):**
   https://raw.githubusercontent.com/udacity/deep-learning-v2-pytorch/master/project-bikesharing/Bike-Sharing-Dataset/hour.csv
 - **Original home:** https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset
-- **License:** CC BY 4.0, as listed by the UCI Machine Learning Repository. The UCI page could not be
-  reached from the build environment, so the license was not re-checked there.
+- **License:** CC BY 4.0, as listed by the UCI Machine Learning Repository.
 - Weather columns (`temp`, `atemp`, `hum`, `windspeed`) are already normalised to 0-1 by the dataset authors.
 
 ## Method

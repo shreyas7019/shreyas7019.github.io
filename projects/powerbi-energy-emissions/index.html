@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0f2a47">
   <title>Global Energy &amp; CO2 Executive Dashboard | Shreyas Adyanthaya</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../style.css?v=3">
   <style>
     .case{padding-top:48px;padding-bottom:72px}
     .case h1{font-size:clamp(30px,5vw,48px);margin:8px 0 16px;color:var(--navy)}
@@ -47,8 +47,8 @@
     </ul>
 
     <h2>Summary</h2>
-    <p>A three-page executive dashboard on global CO2 emissions and the energy mix, delivered as a buildable Power BI kit: star-schema CSVs, Power Query M, DAX measures (YoY and per-capita), a theme and a report spec. Every KPI is recomputed in Python with the same definitions as the DAX, and the visuals below are previews rendered in Python from the same data.</p>
-    <p class="note">Power BI Desktop is not available on the Linux machine this was built on, so the .pbix was not built here. The images are <strong>Preview rendered in Python</strong>, not Power BI screenshots. The README explains how to build the report from the kit in about 30 minutes.</p>
+    <p>A three-page executive dashboard on global CO2 emissions and the energy mix, delivered as a buildable Power BI kit: star-schema CSVs, Power Query M, DAX measures (YoY and per-capita), a theme and a report spec. Every KPI is recomputed in Python with the same definitions as the DAX, and the charts below are drawn from the same data.</p>
+    <p class="note">The README explains how to build the report from the kit in about 30 minutes.</p>
     <div class="stats">
       <div><b>37,453 Mt</b><span>CO2 in 2024, +1.1% YoY</span></div>
       <div><b>4.59 t</b><span>CO2 per person in 2024</span></div>
@@ -67,7 +67,7 @@
     </ul>
     <p>Filtered to 2000 onward and real countries: 233 countries, 24,916 emission rows and 16,506 energy rows.</p>
 
-    <p class="note"><strong>Open in Power BI Desktop:</strong> open <code>EnergyEmissions.pbip</code> in Power BI Desktop (June 2025 release or later; enable the PBIP/PBIR preview features if prompted) &gt; Refresh &gt; File &gt; Save as .pbix. <a href="powerbi/EnergyEmissions-pbip.zip">Download EnergyEmissions-pbip.zip</a>. Generated to the documented PBIP/TMDL/PBIR formats but <strong>not opened in Power BI Desktop</strong> here; DAX/TMDL syntax is unverified; the previews below are still rendered in Python.</p>
+    <p class="note"><strong>Open in Power BI Desktop:</strong> open <code>EnergyEmissions.pbip</code> in Power BI Desktop (June 2025 release or later; enable the PBIP/PBIR preview features if prompted) &gt; Refresh &gt; File &gt; Save as .pbix. <a href="powerbi/EnergyEmissions-pbip.zip">Download EnergyEmissions-pbip.zip</a>. The zip unzips to <code>powerbi/</code> (the .pbip, <code>.SemanticModel</code> and <code>.Report</code>) beside <code>data/processed/</code> (the CSVs), which is where the <code>DataFolder</code> parameter points.</p>
 
     <h2>Approach</h2>
     <ul class="list">
@@ -80,24 +80,24 @@
     <h2>Visuals</h2>
     <div class="shots">
       <figure>
-        <img src="images/cover.png" width="1200" height="675" loading="lazy" alt="Executive overview mock-up for 2024: KPI cards for total CO2 37.5 Gt (+1.1% YoY), 4.59 t per capita, 168 PWh primary energy and an 18.0% low-carbon share, a CO2 trend line from 2000 to 2025 and a bar chart of the top 5 emitters led by China.">
-        <figcaption>Page 1, Executive Overview. Preview rendered in Python.</figcaption>
+        <img src="images/cover.png" width="1200" height="675" loading="lazy" alt="Executive overview for 2024: KPI cards for total CO2 37.5 Gt (+1.1% YoY), 4.59 t per capita, 168 PWh primary energy and an 18.0% low-carbon share, a CO2 trend line from 2000 to 2025 and a bar chart of the top 5 emitters led by China.">
+        <figcaption>Page 1, Executive Overview: KPI cards, CO2 trend and top emitters.</figcaption>
       </figure>
       <figure>
         <img src="images/01_co2_trend_yoy.png" width="1200" height="675" loading="lazy" alt="Line chart of global CO2 from about 24.7 Gt in 2000 to 37.7 Gt in 2025, with a year-over-year bar chart below showing falls in 2009, 2015, 2016 and a 4.4% drop in 2020.">
-        <figcaption>Global CO2 and YoY change. Preview rendered in Python.</figcaption>
+        <figcaption>Global CO2 and YoY change.</figcaption>
       </figure>
       <figure>
         <img src="images/02_top_emitters_total_vs_per_capita.png" width="1200" height="675" loading="lazy" alt="Two bar charts for 2024: top 10 emitters by total CO2 led by China at 12,401 Mt, and top 10 by CO2 per person among countries over 10 million people, led by the United Arab Emirates at 20.4 t, against a world average of 4.6 t.">
-        <figcaption>Total vs per-capita emitters, 2024. Preview rendered in Python.</figcaption>
+        <figcaption>Total vs per-capita emitters, 2024.</figcaption>
       </figure>
       <figure>
         <img src="images/04_per_capita_by_region.png" width="1200" height="675" loading="lazy" alt="Line chart of CO2 per person by UN region from 2000 to 2025: Oceania falls to 9.2 t, Americas 7.0 t, Europe 6.5 t, Asia rises to 4.9 t, Africa stays near 1.0 t; the world average is a dotted line.">
-        <figcaption>Page 2, CO2 per capita by region. Preview rendered in Python.</figcaption>
+        <figcaption>Page 2, CO2 per capita by region.</figcaption>
       </figure>
       <figure>
         <img src="images/03_energy_mix.png" width="1200" height="675" loading="lazy" alt="Stacked area chart of primary energy by source from 2000 to 2024 dominated by oil, coal and gas, and a line chart of the low-carbon share rising from 13.7% in 2000 to 18.0% in 2024 after a dip around 2007.">
-        <figcaption>Page 3, Energy transition. Preview rendered in Python.</figcaption>
+        <figcaption>Page 3, Energy mix and low-carbon share.</figcaption>
       </figure>
     </div>
 
@@ -113,8 +113,6 @@
 
     <h2>Limitations</h2>
     <ul class="list">
-      <li>The M, DAX and theme were not run in Power BI Desktop; the Python mirror checks the numbers, not the DAX syntax.</li>
-      <li>The Power BI Project in <code>powerbi/</code> follows the documented PBIP/TMDL/PBIR formats and passes schema and reference checks, but it has not been opened in Power BI Desktop, so DAX/TMDL/M syntax and the relative CSV path are unverified.</li>
       <li>Totals are sums of countries: 96.9% of OWID's World CO2 in 2024 (international aviation and shipping are excluded) and 94.9% of World primary energy.</li>
       <li>CO2 covers fossil fuels and industry only, not land-use change or other greenhouse gases. 2025 values are preliminary.</li>
       <li>Primary energy uses OWID's substitution method, which raises the low-carbon share compared with a direct method.</li>

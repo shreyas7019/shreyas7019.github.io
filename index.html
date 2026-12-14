@@ -8,8 +8,8 @@
   <title>Shreyas Adyanthaya | Data & Business Intelligence</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/libre-caslon-text.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -49,7 +49,7 @@
       </div>
       <p class="sr-only" role="status" id="filter-status"></p>
       <section class="group" data-cat="bi" aria-labelledby="g-bi">
-        <div class="group-head"><h3 id="g-bi">Power BI</h3><p>Interactive dashboards for retail, markets, restaurants and elections.</p></div>
+        <div class="group-head"><h3 id="g-bi">Power BI</h3><p>Interactive dashboards for aviation safety, energy, retail, markets, restaurants and elections.</p></div>
         <ul class="cards">
           <li class="card" id="superstore">
             <figure class="thumb"><img src="assets/superstore.png" width="800" height="239" alt="Superstore Analytics Dashboard showing sales, profit, returned orders and sales over time" loading="lazy" decoding="async"><span class="thumb-fallback" aria-hidden="true">Preview unavailable</span></figure>
@@ -91,24 +91,66 @@
               <span class="go" aria-hidden="true">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             </div>
           </li>
+          <li class="card" id="powerbi-airline-safety">
+            <figure class="thumb"><img src="projects/powerbi-airline-safety/images/card.png" width="1200" height="675" alt="Bar chart comparing airline incident and fatal-accident rates for 1985 to 1999 and 2000 to 2014" loading="lazy" decoding="async"><span class="thumb-fallback" aria-hidden="true">Preview unavailable</span></figure>
+            <div class="card-body">
+              <ul class="chips" aria-label="Tools"><li>Power BI</li><li>DAX</li><li>Power Query</li></ul>
+              <h4><a class="stretch" href="projects/powerbi-airline-safety/">Airline Safety &amp; Reliability Dashboard</a></h4>
+              <p>Incident and fatal-accident rates for 56 airlines, 1985&ndash;1999 vs 2000&ndash;2014, normalised by seat-kilometres. Incident rate fell 42.6%.</p>
+              <details><summary>Inside the project</summary><dl><dt>The question</dt><dd>Have airline incident and fatal-accident rates improved, and does an airline&rsquo;s past record predict its later one?</dd><dt>The approach</dt><dd>Star-schema model with Power Query and DAX measures for rates per trillion available seat-km.</dd><dt>The deliverable</dt><dd>A Power BI report project (.pbip) with data model, measures, theme and four report pages.</dd></dl></details>
+              <span class="go" aria-hidden="true">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </div>
+          </li>
+          <li class="card" id="powerbi-energy-emissions">
+            <figure class="thumb"><img src="projects/powerbi-energy-emissions/images/card.png" width="1200" height="675" alt="Chart of global CO2 emissions from 2000 to 2024 with the low-carbon share of energy" loading="lazy" decoding="async"><span class="thumb-fallback" aria-hidden="true">Preview unavailable</span></figure>
+            <div class="card-body">
+              <ul class="chips" aria-label="Tools"><li>Power BI</li><li>DAX</li><li>Power Query</li></ul>
+              <h4><a class="stretch" href="projects/powerbi-energy-emissions/">Global Energy &amp; CO2 Executive Dashboard</a></h4>
+              <p>Global emissions reached 37,453 Mt in 2024 (+1.1% year on year) while the low-carbon share of energy rose from 13.7% to 18.0%.</p>
+              <details><summary>Inside the project</summary><dl><dt>The question</dt><dd>How are emissions, energy use and the low-carbon share changing by country and region?</dd><dt>The approach</dt><dd>Our World in Data CO2 and energy data modelled as a star schema, with year-on-year, per-capita and ranking measures in DAX.</dd><dt>The deliverable</dt><dd>A Power BI report project (.pbip) with executive overview, per-capita and energy-transition pages plus a country tooltip.</dd></dl></details>
+              <span class="go" aria-hidden="true">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </div>
+          </li>
         </ul>
       </section>
       <section class="group" data-cat="pa" aria-labelledby="g-pa">
         <div class="group-head"><h3 id="g-pa">Power Automate</h3><p>Workflow automation to connect tasks and support repeatable business processes.</p></div>
         <ul class="cards">
-          <!-- TODO(owner): add Power Automate project -->
-          <li class="card placeholder">
+          <li class="card" id="power-automate-report-workflow">
+            <figure class="thumb"><img src="projects/power-automate-report-workflow/images/card.png" width="1200" height="675" alt="Bar chart of on-time shipping rate by region from the automated KPI report" loading="lazy" decoding="async"><span class="thumb-fallback" aria-hidden="true">Preview unavailable</span></figure>
             <div class="card-body">
-              <span class="badge">Coming soon</span>
-              <h4>Power Automate project</h4>
-              <p>This space is reserved for a Power Automate workflow project. Nothing has been published here yet.</p>
+              <ul class="chips" aria-label="Tools"><li>Power Automate</li><li>Office Scripts</li><li>SharePoint</li></ul>
+              <h4><a class="stretch" href="projects/power-automate-report-workflow/">Automated KPI Report &amp; Exception Approvals</a></h4>
+              <p>Three flows: a scheduled Excel KPI report, exception approvals that escalate when nobody answers, and a Microsoft Forms intake.</p>
+              <details><summary>Inside the project</summary><dl><dt>The question</dt><dd>How can a weekly KPI report and its exception follow-up run without manual work?</dd><dt>The approach</dt><dd>Office Script computes KPIs and flags exceptions; flows post the summary to Outlook and Teams and route exceptions for approval.</dd><dt>The deliverable</dt><dd>Importable flow packages and a solution zip, an Office Script and a tested Python simulator of the logic, on synthetic sample data.</dd></dl></details>
+              <span class="go" aria-hidden="true">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             </div>
           </li>
         </ul>
       </section>
       <section class="group" data-cat="da" aria-labelledby="g-da">
-        <div class="group-head"><h3 id="g-da">Data Analysis</h3><p>Excel reporting and Python-based analysis and prediction projects.</p></div>
+        <div class="group-head"><h3 id="g-da">Data Analysis</h3><p>SQL analysis, Python forecasting and prediction, and Excel reporting.</p></div>
         <ul class="cards">
+          <li class="card" id="python-demand-forecasting">
+            <figure class="thumb"><img src="projects/python-demand-forecasting/images/card.png" width="1200" height="675" alt="Bar chart comparing forecast error of baseline methods and gradient boosting models" loading="lazy" decoding="async"><span class="thumb-fallback" aria-hidden="true">Preview unavailable</span></figure>
+            <div class="card-body">
+              <ul class="chips" aria-label="Tools"><li>Python</li><li>scikit-learn</li><li>pandas</li></ul>
+              <h4><a class="stretch" href="projects/python-demand-forecasting/">Forecasting Hourly Bike-Rental Demand</a></h4>
+              <p>Hourly demand forecast on the UCI Bike Sharing data: gradient boosting cuts mean absolute error from 67.5 to 41.0 rentals per hour versus a same-hour-last-week baseline (using observed weather).</p>
+              <details><summary>Inside the project</summary><dl><dt>The question</dt><dd>How accurately can hourly bike-rental demand be forecast, and what drives it?</dd><dt>The approach</dt><dd>Time-based train/test split, lag-based baselines, gradient boosting with calendar, lag and weather features, permutation importance.</dd><dt>The deliverable</dt><dd>An executed Jupyter notebook, Python scripts and forecast charts.</dd></dl></details>
+              <span class="go" aria-hidden="true">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </div>
+          </li>
+          <li class="card" id="sql-hr-attrition">
+            <figure class="thumb"><img src="projects/sql-hr-attrition/images/card.png" width="1200" height="675" alt="Bar chart of employee attrition rate overall, with overtime and without overtime" loading="lazy" decoding="async"><span class="thumb-fallback" aria-hidden="true">Preview unavailable</span></figure>
+            <div class="card-body">
+              <ul class="chips" aria-label="Tools"><li>SQL</li><li>SQLite</li><li>Python</li></ul>
+              <h4><a class="stretch" href="projects/sql-hr-attrition/">Employee Attrition: an SQL-First Analysis</a></h4>
+              <p>Who leaves and why, in IBM&rsquo;s fictional HR Analytics dataset: data-quality checks, segment rates, window functions and a logistic-regression driver check.</p>
+              <details><summary>Inside the project</summary><dl><dt>The question</dt><dd>Which employee groups have the highest attrition, and which factors matter most?</dd><dt>The approach</dt><dd>SQL with CTEs and window functions in SQLite, run from Python; logistic regression for driver analysis.</dd><dt>The deliverable</dt><dd>Commented SQL files, query results, charts and model metrics.</dd></dl></details>
+              <span class="go" aria-hidden="true">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </div>
+          </li>
           <li class="card">
             <figure class="thumb"><img src="https://www.datascienceportfol.io/static/profile_pics/pr4_BBC4751AD840AD042CF0.png" width="800" height="239" alt="Online Store Analysis project preview" loading="lazy" decoding="async"><span class="thumb-fallback" aria-hidden="true">Preview unavailable</span></figure>
             <div class="card-body">
