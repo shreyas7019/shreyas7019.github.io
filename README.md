@@ -1,30 +1,24 @@
-# Shreyas Adyanthaya — portfolio
+# Shreyas Adyanthaya: portfolio
 
-A static portfolio site for GitHub Pages: a homepage plus a `projects/` folder with five case studies. There are no packages to install and no build step; open `index.html` or serve this folder with any static web server.
+Static portfolio site for GitHub Pages. A homepage lists the projects, and each case study has its own page under `projects/`. There is no build step: open `index.html` or serve the folder with any static web server.
 
-## What is here
+## Projects
 
-- `index.html`, `style.css`, `script.js`: the homepage (projects with a category filter, skills, experience, contact).
-- `assets/`: favicon, three local project previews and the self-hosted Libre Caslon Text font with its license.
-- `projects/<slug>/`: one folder per case study, each with an `index.html` page, a `README.md`, `data/`, `images/` and `src/`.
+| Folder | Category | What it is |
+|---|---|---|
+| `projects/powerbi-airline-safety` | Power BI | Airline incident and fatal-accident rates, 1985-1999 vs 2000-2014 |
+| `projects/powerbi-energy-emissions` | Power BI | Global CO2 emissions and energy mix, 2000-2025 |
+| `projects/power-automate-report-workflow` | Power Automate | Weekly KPI email, exception approvals and a Forms intake flow |
+| `projects/python-demand-forecasting` | Data Analysis | Hourly bike-rental demand forecast |
+| `projects/sql-hr-attrition` | Data Analysis | SQL analysis of employee attrition |
 
-| Project | Category |
-|---|---|
-| `powerbi-airline-safety` | Power BI |
-| `powerbi-energy-emissions` | Power BI |
-| `power-automate-report-workflow` | Power Automate |
-| `python-demand-forecasting` | Data Analysis |
-| `sql-hr-attrition` | Data Analysis |
+Each project folder has an `index.html` case study, a `README.md`, `data/`, `images/` and `src/`. Older projects (Superstore, Stocks, Zomato, elections, online store, fraud detection, stroke prediction) link to their write-ups on datascienceportfol.io.
 
-The older projects (Superstore, Stocks, Zomato, elections, online store, fraud detection, stroke prediction) link to their write-ups on datascienceportfol.io.
+## Layout
 
-## Editing
-
-- Projects sit in three category groups in `index.html`: Power BI, Power Automate and Data Analysis. To add one, copy an existing `<li class="card">` into the right group.
-- Card thumbnails are shown at 16:9. Case-study covers are 1200 × 675; older previews are 800 × 239 and are letterboxed. Remote previews that fail to load show a "Preview unavailable" panel.
-- Colors and typography are CSS variables at the top of `style.css`.
-- `script.js` adds the category filter and the image fallback. With JavaScript disabled the filter is hidden and every project stays visible.
+- `index.html`, `style.css`, `script.js`: the homepage.
+- `assets/`: favicon, images and the self-hosted Libre Caslon Text font with its license.
 
 ## GitHub Pages
 
-Publish from the `main` branch root of `shreyas7019/shreyas7019.github.io`. Keep `.nojekyll`, `assets/` and `projects/` alongside the homepage files.
+Publish from the `main` branch root of `shreyas7019/shreyas7019.github.io`. Keep `.nojekyll`, `assets/` and `projects/` next to the homepage files.

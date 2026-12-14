@@ -1,5 +1,5 @@
-"""Compute the report KPIs exactly as the DAX measures define them, and render Python previews
-of the planned Power BI pages.  Run: python3 src/render_previews.py  (after src/build_data.py)
+"""Compute the report KPIs exactly as the DAX measures define them, and render the charts
+for the Power BI pages.  Run: python3 src/render_previews.py  (after src/build_data.py)
 """
 from pathlib import Path
 import matplotlib

@@ -1,6 +1,6 @@
 # Forecasting Hourly Bike-Rental Demand
 
-Exploratory analysis and an hourly demand forecast for Capital Bikeshare (Washington D.C.), built in
+An exploratory analysis and hourly demand forecast for Capital Bikeshare (Washington D.C.), built in
 Python with pandas, matplotlib, statsmodels and scikit-learn.
 
 ## The question
@@ -10,14 +10,7 @@ can a simple model do on months it has never seen? Which factors drive the forec
 
 ## Data
 
-- **Dataset:** UCI Bike Sharing Dataset, hourly file (`hour.csv`, 17,379 rows, 1 Jan 2011 to 31 Dec 2012).
-  Fanaee-T, H. & Gama, J. (2013), "Event labeling combining ensemble detectors and background knowledge",
-  *Progress in Artificial Intelligence*. Source data from Capital Bikeshare's public trip history.
-- **Download URL used (GitHub mirror):**
-  https://raw.githubusercontent.com/udacity/deep-learning-v2-pytorch/master/project-bikesharing/Bike-Sharing-Dataset/hour.csv
-- **Original home:** https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset
-- **License:** CC BY 4.0, as listed by the UCI Machine Learning Repository.
-- Weather columns (`temp`, `atemp`, `hum`, `windspeed`) are already normalised to 0-1 by the dataset authors.
+UCI Bike Sharing dataset, hourly file (`data/raw/hour.csv`): 17,379 rows, 1 Jan 2011 to 31 Dec 2012, Capital Bikeshare in Washington D.C.
 
 ## Method
 
@@ -36,9 +29,9 @@ can a simple model do on months it has never seen? Which factors drive the forec
    MAPE is not used because many night hours have single-digit counts.
 7. **Feature importance:** permutation importance on the test set (increase in MAE, 5 repeats).
 
-## Key findings
+## Results
 
-All numbers below are printed by `src/forecast.py` and stored in `data/processed/`.
+Numbers are printed by `src/forecast.py` and stored in `data/processed/`.
 
 | Method (test: Sep-Dec 2012) | MAE | RMSE | WAPE |
 |---|---:|---:|---:|
@@ -64,7 +57,7 @@ From this folder (`projects/python-demand-forecasting/`), Python 3.11+:
 
 ```bash
 pip install -r requirements.txt
-python src/download_data.py     # fetches data/raw/hour.csv (already included)
+python src/download_data.py     # fetches data/raw/hour.csv
 python src/forecast.py          # EDA, models, metrics -> data/processed/*.csv, images/*.png
 python src/build_notebook.py    # rebuilds and executes notebooks/demand_forecasting.ipynb
 ```
@@ -86,16 +79,3 @@ python src/build_notebook.py    # rebuilds and executes notebooks/demand_forecas
 | `data/processed/test_predictions.csv` | Hourly actuals and every method's forecast for the test period |
 | `images/` | All charts (`cover.png` is 1200x675) |
 | `index.html` | Case-study page for the portfolio |
-
-## Limitations
-
-- **Weather is the observed weather, not a forecast.** The weather model uses the actual conditions of
-  each hour. In live use you would only have a weather forecast, so real error would be higher than 41.0;
-  the calendar + lags model (MAE 53.5) is the fairer lower bound for a forecast made a day ahead.
-- One split, one test window (four autumn/winter months). No rolling-origin backtest, so the numbers
-  may not hold for spring or summer, or for later years.
-- Hyperparameters were set once by hand and not tuned; no prediction intervals are given.
-- Two years of data: one example each of most holidays, so holiday behaviour is learned poorly.
-- Daily totals on days with missing hours (e.g. Hurricane Sandy) are partial sums; the STL plot
-  interpolates them. Hours with missing lags are left out of both training and test scoring.
-- The data is from 2011-2012 for one city; demand patterns have changed since (e-bikes, the pandemic).

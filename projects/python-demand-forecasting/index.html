@@ -3,112 +3,134 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hourly bike-rental demand forecasting in Python: EDA, seasonality, a time-based split and gradient boosting vs naive baselines on the UCI Bike Sharing data.">
-  <meta name="theme-color" content="#0f2a47">
+  <meta name="description" content="Forecasting hourly bike-rental demand with gradient boosting on the UCI Bike Sharing dataset: MAE 41.0 against a 67.5 baseline.">
+  <meta name="theme-color" content="#f5f3ee">
   <title>Forecasting Hourly Bike-Rental Demand | Shreyas Adyanthaya</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=3">
-  <style>
-    .case{padding-top:48px;padding-bottom:72px}
-    .case .eyebrow{color:var(--blue)}
-    .case h1{color:var(--navy);font-size:clamp(32px,5vw,52px);margin-bottom:16px}
-    .case h2{font-size:clamp(24px,3.4vw,32px);color:var(--navy);margin:44px 0 14px}
-    .case p,.case li{max-width:72ch}
-    .case p+p{margin-top:12px}
-    .tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
-    .tools li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--muted)}
-    .case ul.list{list-style:disc;padding-left:22px}
-    .case ul.list li{margin:6px 0}
-    .hero-img{margin:28px 0 8px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-    .figs{display:grid;gap:28px;margin-top:10px}
-    .figs figure{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
-    .figs figcaption{font-size:15px;color:var(--muted);margin-top:10px}
-    .tbl{overflow-x:auto;margin:14px 0}
-    .tbl table{border-collapse:collapse;min-width:100%;background:var(--card);font-size:15px}
-    .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 12px;text-align:right}
-    .tbl th:first-child,.tbl td:first-child{text-align:left}
-    .tbl tr.best td{font-weight:700;color:var(--navy)}
-    .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-    .links .btn.ghost{color:var(--navy);border-color:var(--navy)}
-    code{font-size:.92em;background:#ece8de;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-  </style>
+  <link rel="stylesheet" href="../../style.css?v=4">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="top">
-    <div class="wrap bar">
-      <a class="brand" href="../../index.html" aria-label="Shreyas Adyanthaya, home">Shreyas Adyanthaya</a>
-      <nav aria-label="Main navigation"><a href="../../index.html#projects">Projects</a><a href="../../index.html#contact">Contact</a></nav>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap mast">
+    <a class="brand" href="../../">Shreyas Adyanthaya</a>
+    <nav aria-label="Main"><a href="../../#work">All work</a><a href="../../#contact">Contact</a></nav>
   </header>
-  <main id="main" tabindex="-1" class="case wrap">
-    <p class="eyebrow">Data Analysis · Python</p>
-    <h1>Forecasting Hourly Bike-Rental Demand</h1>
-    <ul class="tools" aria-label="Tools used">
-      <li>Python</li><li>pandas</li><li>matplotlib</li><li>scikit-learn</li><li>statsmodels</li><li>Jupyter</li>
-    </ul>
-    <figure class="hero-img"><img src="images/cover.png" width="1200" height="675" alt="Line chart of actual and forecast hourly rentals for 8 to 21 October 2012; the dashed forecast closely tracks the daily commute peaks."></figure>
 
-    <h2>Summary</h2>
-    <p>Using two years of hourly Capital Bikeshare data, I forecast rentals for each hour of September to December 2012, months the model never saw in training. A gradient-boosting model cut the mean absolute error from 67.5 to 41.0 rentals per hour against a "same hour last week" rule (a 39% reduction). Without weather inputs the model's MAE is 53.5.</p>
-
-    <h2>The question</h2>
-    <p>How many bikes will be rented in each hour, and how much better than a naive rule can a simple model do? What drives the forecast: time of day, recent demand, or weather?</p>
-
-    <h2>Data</h2>
-    <p>UCI Bike Sharing Dataset (Fanaee-T &amp; Gama, 2013), hourly file: 17,379 hours from 1 Jan 2011 to 31 Dec 2012 with counts, calendar flags and weather. Downloaded from a <a href="https://raw.githubusercontent.com/udacity/deep-learning-v2-pytorch/master/project-bikesharing/Bike-Sharing-Dataset/hour.csv">GitHub mirror</a> of the <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">UCI original</a> (CC BY 4.0). On a full hourly clock, 165 hours are missing, most of them on 29-30 Oct 2012 (Hurricane Sandy) and in late January 2011. They are left missing, not filled.</p>
-
-    <h2>Approach</h2>
-    <ul class="list">
-      <li><strong>Split by time, no shuffling.</strong> Train on 8 Jan 2011 to 31 Aug 2012 (14,129 hours), test on 1 Sep to 31 Dec 2012 (2,821 hours).</li>
-      <li><strong>Baselines:</strong> same hour last week (lag 168 h) and same hour yesterday (lag 24 h).</li>
-      <li><strong>Model:</strong> scikit-learn <code>HistGradientBoostingRegressor</code> with Poisson loss, using calendar features plus 24 h and 168 h lags, with and without weather.</li>
-      <li><strong>Metrics on the test months only:</strong> MAE, RMSE and WAPE. MAPE is skipped because night hours have tiny counts.</li>
-      <li><strong>EDA:</strong> hour x weekday heatmap, daily trend, and an STL decomposition with statsmodels. Permutation importance explains the model.</li>
-    </ul>
-
-    <h2>Visuals</h2>
-    <div class="figs">
-      <figure><img src="images/seasonality_heatmap.png" loading="lazy" width="1100" height="462" alt="Heatmap of mean rentals by hour and weekday: dark cells at 08:00 and 17:00-18:00 on Monday to Friday, a broad midday band on Saturday and Sunday."><figcaption>Weekdays have two commute peaks; weekends have one broad midday peak.</figcaption></figure>
-      <figure><img src="images/daily_trend.png" loading="lazy" width="1100" height="462" alt="Daily rentals from 2011 to 2012 with a 28-day mean: rising through each spring, falling each winter, with 2012 higher than 2011; the test period from September 2012 is shaded."><figcaption>Daily rentals with a 28-day mean. The shaded test period includes the seasonal fall into winter.</figcaption></figure>
-      <figure><img src="images/stl_decomposition.png" loading="lazy" width="1100" height="715" alt="Three panels from an STL decomposition of daily rentals: a trend rising to about 7,500 per day in autumn 2012, a weekly component swinging up to about 1,000 either way, and residuals with a few large negative spikes."><figcaption>STL decomposition (weekly period). On average Sunday sits 236 rentals below trend and Friday 158 above.</figcaption></figure>
-      <figure><img src="images/model_comparison.png" loading="lazy" width="1100" height="418" alt="Bar chart of test MAE: GBM with weather 41.0, GBM without weather 53.5, same hour last week 67.5, same hour yesterday 79.2."><figcaption>Test MAE in rentals per hour, September to December 2012.</figcaption></figure>
-      <figure><img src="images/feature_importance.png" loading="lazy" width="1100" height="506" alt="Horizontal bar chart of permutation importance: hour of day highest, then the 168-hour lag, the 24-hour lag, the working-day flag, temperature and humidity."><figcaption>Permutation importance: how much test MAE rises when one feature is shuffled.</figcaption></figure>
-      <figure><img src="images/forecast_vs_actual.png" loading="lazy" width="1100" height="484" alt="Line chart of actual and forecast hourly rentals over two October 2012 weeks; the forecast follows the peaks but undershoots some of the tallest ones."><figcaption>Two held-out weeks: the model tracks the shape well but undershoots some of the sharpest peaks.</figcaption></figure>
+  <main id="main" class="wrap">
+    <div class="case-head">
+      <p class="label">Data Analysis · Case study 04</p>
+      <h1>Forecasting Hourly Bike-Rental Demand</h1>
+      <p class="overview">I forecast rentals for every hour of September to December 2012 for Washington’s Capital Bikeshare, using a model trained only on the twenty months before. A gradient-boosting model cuts the mean absolute error from 67.5 to 41.0 rentals per hour against a “same hour last week” rule, a 39% reduction. Hour of day and last week’s demand drive most of the forecast; weather adds the rest.</p>
+      <p class="tools">Python, pandas, scikit-learn, statsmodels, matplotlib, Jupyter</p>
+      <dl class="results">
+        <div><dt>Rentals/hour mean absolute error, best model</dt><dd>41.0</dd></div>
+        <div><dt>Same hour last week, the best baseline</dt><dd>67.5</dd></div>
+        <div><dt>Weighted absolute percentage error, down from 27.9%</dt><dd>16.9%</dd></div>
+        <div><dt>Hours forecast, Sep–Dec 2012</dt><dd>2,821</dd></div>
+      </dl>
     </div>
 
-    <h2>Findings</h2>
-    <div class="tbl">
-      <table>
-        <caption class="sr-only">Test-set error by method</caption>
-        <thead><tr><th scope="col">Method (test: Sep-Dec 2012)</th><th scope="col">MAE</th><th scope="col">RMSE</th><th scope="col">WAPE</th></tr></thead>
-        <tbody>
-          <tr><td>Baseline: same hour last week</td><td>67.5</td><td>114.0</td><td>27.9%</td></tr>
-          <tr><td>Baseline: same hour yesterday</td><td>79.2</td><td>132.5</td><td>32.7%</td></tr>
-          <tr><td>GBM: calendar + lags</td><td>53.5</td><td>84.5</td><td>22.1%</td></tr>
-          <tr class="best"><td>GBM: calendar + lags + weather</td><td>41.0</td><td>64.9</td><td>16.9%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul class="list">
-      <li>Hour of day is the strongest feature (shuffling it adds 62.9 to MAE), then last week's count (38.9), yesterday's count (17.9) and the working-day flag (17.8).</li>
-      <li>Temperature (11.8) and humidity (8.9) are the most useful weather inputs.</li>
-      <li>Monthly test MAE stays in a narrow band: 38.2 (Sep), 46.3 (Oct), 41.2 (Nov), 38.8 (Dec).</li>
-      <li>The worst days are 2 Oct, Thanksgiving, the day after Thanksgiving, and Christmas Day. Holidays are rare in two years of data.</li>
-    </ul>
+    <img class="cover" src="images/cover.png" width="1200" height="675" alt="Line chart of actual and forecast hourly rentals for 8 to 21 October 2012; the dashed forecast closely tracks the daily commute peaks." fetchpriority="high">
 
-    <h2>Limitations</h2>
-    <ul class="list">
-      <li>The weather model uses observed weather, not a forecast, so live error would be higher than 41.0. The no-weather model (53.5) is the fairer guide for a day-ahead forecast.</li>
-      <li>One split and one four-month autumn/winter test window; no rolling backtest and no prediction intervals.</li>
-      <li>Hyperparameters were set once, not tuned. The data covers one city in 2011-2012.</li>
-    </ul>
+    <section class="part" aria-labelledby="question">
+      <h2 id="question">The question</h2>
+      <div><p>How many bikes will be rented in each hour, and how much better than a simple rule can a model do? What drives the forecast: time of day, recent demand, or weather?</p></div>
+    </section>
 
-    <div class="links">
-      <a class="btn primary" href="../../index.html#projects">Back to portfolio</a>
-      <a class="btn ghost" href="https://github.com/shreyas7019/shreyas7019.github.io/tree/main/projects/python-demand-forecasting">Source code</a>
-    </div>
+    <section class="part" aria-labelledby="data">
+      <h2 id="data">Data</h2>
+      <div><p><a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">UCI Bike Sharing dataset</a> (Fanaee-T &amp; Gama, 2013, CC BY 4.0), hourly file: 17,379 hours from 1 Jan 2011 to 31 Dec 2012.</p></div>
+    </section>
+
+    <section class="part" aria-labelledby="approach">
+      <h2 id="approach">Approach</h2>
+      <div>
+        <ul class="list">
+          <li>Split by time, with no shuffling: train on 8 Jan 2011 to 31 Aug 2012 (14,129 hours), score on 1 Sep to 31 Dec 2012 (2,821 hours).</li>
+          <li>Two baselines: the same hour last week (168-hour lag) and the same hour yesterday (24-hour lag).</li>
+          <li>Model: scikit-learn <code>HistGradientBoostingRegressor</code> with Poisson loss, on calendar features plus 24-hour and 168-hour lags, fitted with and without weather.</li>
+          <li>Scored on the held-out months with MAE, RMSE and WAPE. MAPE is left out because night hours have tiny counts.</li>
+          <li>The 165 hours missing from the clock, most on 29–30 Oct 2012 during Hurricane Sandy, are left as gaps rather than filled.</li>
+          <li>Exploration with an hour × weekday heatmap, a daily trend and an STL decomposition in statsmodels; permutation importance explains the model.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="findings">
+      <h2 id="findings">What it shows</h2>
+      <div>
+        <div class="tbl">
+          <table>
+            <caption class="sr-only">Error by method on the held-out months, September to December 2012</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col" class="n">MAE</th><th scope="col" class="n">RMSE</th><th scope="col" class="n">WAPE</th></tr></thead>
+            <tbody>
+              <tr><td>Same hour last week</td><td class="n">67.5</td><td class="n">114.0</td><td class="n">27.9%</td></tr>
+              <tr><td>Same hour yesterday</td><td class="n">79.2</td><td class="n">132.5</td><td class="n">32.7%</td></tr>
+              <tr><td>Gradient boosting: calendar + lags</td><td class="n">53.5</td><td class="n">84.5</td><td class="n">22.1%</td></tr>
+              <tr><th scope="row">Gradient boosting: + weather</th><td class="n"><strong>41.0</strong></td><td class="n"><strong>64.9</strong></td><td class="n"><strong>16.9%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list">
+          <li>Hour of day is the strongest feature (shuffling it adds 62.9 to MAE), then last week’s count (38.9), yesterday’s count (17.9) and the working-day flag (17.8).</li>
+          <li>Temperature (11.8) and humidity (8.9) are the most useful weather inputs. The weather model uses recorded weather; without weather the model still reaches 53.5.</li>
+          <li>Monthly error stays in a narrow band: 38.2 in September, 46.3 in October, 41.2 in November, 38.8 in December.</li>
+          <li>The hardest days are 2 October, Thanksgiving, the day after Thanksgiving and Christmas Day, when demand breaks from the weekly pattern.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="visuals">
+      <h2 id="visuals">Visuals</h2>
+      <div class="wide figs">
+        <figure>
+          <img src="images/seasonality_heatmap.png" loading="lazy" width="1100" height="462" alt="Heatmap of mean rentals by hour and weekday: dark cells at 08:00 and 17:00-18:00 on Monday to Friday, a broad midday band on Saturday and Sunday.">
+          <figcaption>Weekdays have two commute peaks; weekends have one broad midday peak.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/daily_trend.png" loading="lazy" width="1100" height="462" alt="Daily rentals from 2011 to 2012 with a 28-day mean: rising through each spring, falling each winter, with 2012 higher than 2011; the forecast period from September 2012 is shaded.">
+          <figcaption>Daily rentals with a 28-day mean. The shaded forecast period runs into the seasonal fall into winter.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/stl_decomposition.png" loading="lazy" width="1100" height="715" alt="Three panels from an STL decomposition of daily rentals: a trend rising to about 7,500 per day in autumn 2012, a weekly component swinging up to about 1,000 either way, and residuals with a few large negative spikes.">
+          <figcaption>STL decomposition with a weekly period. On average Sunday sits 236 rentals below trend and Friday 158 above.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/model_comparison.png" loading="lazy" width="1100" height="418" alt="Bar chart of MAE: gradient boosting with weather 41.0, without weather 53.5, same hour last week 67.5, same hour yesterday 79.2.">
+          <figcaption>Mean absolute error in rentals per hour, September to December 2012.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/feature_importance.png" loading="lazy" width="1100" height="506" alt="Horizontal bar chart of permutation importance: hour of day highest, then the 168-hour lag, the 24-hour lag, the working-day flag, temperature and humidity.">
+          <figcaption>Permutation importance: how much the error rises when one feature is shuffled.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/forecast_vs_actual.png" loading="lazy" width="1100" height="484" alt="Line chart of actual and forecast hourly rentals over two October 2012 weeks; the forecast follows the peaks but undershoots some of the tallest ones.">
+          <figcaption>Two October weeks: the forecast tracks the daily shape and undershoots some of the sharpest peaks.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="files">
+      <h2 id="files">Files</h2>
+      <div class="wide">
+        <ul class="files">
+          <li><a href="notebooks/demand_forecasting.ipynb">notebooks/demand_forecasting.ipynb</a><span>Executed notebook with every step and chart</span></li>
+          <li><a href="src/forecast.py">src/forecast.py</a><span>Features, baselines, model and charts</span></li>
+          <li><a href="src/download_data.py">src/download_data.py</a><span>Downloads the hourly file</span></li>
+          <li><a href="requirements.txt">requirements.txt</a><span>Python packages</span></li>
+          <li><a href="data/processed/metrics.csv">data/processed/metrics.csv</a><span>Error by method</span></li>
+          <li><a href="data/processed/feature_importance.csv">data/processed/feature_importance.csv</a><span>Permutation importance by feature</span></li>
+          <li><a href="data/processed/test_predictions.csv">data/processed/test_predictions.csv</a><span>Hourly actuals and forecasts, Sep–Dec 2012</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="case-end" aria-label="Project links">
+      <a href="https://github.com/shreyas7019/shreyas7019.github.io/tree/main/projects/python-demand-forecasting">Source on GitHub</a>
+      <a href="../../#work">Back to all work</a>
+    </nav>
   </main>
-  <footer><div class="wrap foot"><span>© 2026 Shreyas Adyanthaya</span><a href="#main">Back to top</a></div></footer>
+
+  <footer class="wrap"><div class="foot"><span>© 2026 Shreyas Adyanthaya</span><a href="mailto:shreyas.a7019@gmail.com">shreyas.a7019@gmail.com</a></div></footer>
 </body>
 </html>

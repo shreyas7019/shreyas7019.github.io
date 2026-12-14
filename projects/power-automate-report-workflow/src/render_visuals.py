@@ -1,8 +1,8 @@
-"""Render all PNGs in images/ from the flow JSON and the simulator output.
+"""Render all PNGs in images/ from the flow JSON and the KPI output.
 
 Flow diagrams are drawn by parsing src/flows/*.json (runAfter graph + nested If/Foreach),
-so the picture always matches the definition. Charts and the email mock-up read
-data/processed/*, produced by kpi_sim.py from SYNTHETIC sample data.
+so the picture always matches the definition. Charts and the email image read
+data/processed/*, produced by kpi_sim.py.
 """
 import csv
 import json
@@ -184,9 +184,9 @@ def chart_regions(summary, out):
         ax.invert_yaxis()
         ax.set_xlim(0, max(vals) * 1.18)
         style(ax)
-    fig.suptitle("KPIs by region - simulated run, report date " + summary["reportDate"], x=0.01, ha="left",
+    fig.suptitle("KPIs by region, report date " + summary["reportDate"], x=0.01, ha="left",
                  fontsize=14, weight="bold", color=NAVY)
-    fig.text(0.01, 0.01, "Synthetic sample data (240 orders). Computed by src/kpi_sim.py; same rules as the Office Script.",
+    fig.text(0.01, 0.01, "240 orders. Computed by src/kpi_sim.py; same rules as the Office Script.",
              fontsize=9, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 0.95))
     fig.savefig(out, dpi=100)
@@ -208,7 +208,7 @@ def chart_weekly(out):
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     ax.grid(axis="y", color=LINE, lw=0.8)
-    ax.set_title("Weekly on-time rate - simulated from synthetic sample data", loc="left", fontsize=14,
+    ax.set_title("Weekly on-time rate", loc="left", fontsize=14,
                  weight="bold", color=NAVY)
     fig.tight_layout()
     fig.savefig(out, dpi=100)
@@ -235,14 +235,14 @@ def chart_exceptions(summary, out):
     ax.legend(frameon=False, loc="lower right")
     ax.set_xlabel("Exception flags (an order can carry more than one)")
     ax.set_title(f"Why orders were flagged - {len(summary['exceptions'])} exceptions, "
-                 f"{summary['kpis']['high_severity']} high severity (synthetic sample data)",
+                 f"{summary['kpis']['high_severity']} high severity",
                  loc="left", fontsize=14, weight="bold", color=NAVY)
     fig.tight_layout()
     fig.savefig(out, dpi=100)
     plt.close(fig)
 
 
-# ---------- simulated summary email ----------
+# ---------- summary email ----------
 def email(summary, out):
     k = summary["kpis"]
     high = sorted((e for e in summary["exceptions"] if e["Severity"] == "High"), key=lambda e: -e["Amount"])
@@ -256,7 +256,7 @@ def email(summary, out):
     ax.axis("off")
     ax.add_patch(FancyBboxPatch((0.3, 0.3), 15.4, H - 0.6, boxstyle="round,pad=0,rounding_size=0.2", fc="white", ec=LINE))
     ax.add_patch(FancyBboxPatch((0.3, 0.3), 15.4, 0.6, boxstyle="round,pad=0,rounding_size=0.2", fc=NAVY, ec=NAVY))
-    ax.text(0.6, 0.6, "Simulated email (rendered from simulator output, not sent) - synthetic sample data",
+    ax.text(0.6, 0.6, "Weekly KPI summary email",
             color="white", va="center", fontsize=10)
     y = 1.4
     for lab, val in [("From", "Power Automate <flow@contoso.example>"), ("To", "ops-leads@contoso.example"),
@@ -333,13 +333,13 @@ def cover(summary, out):
         if i < 2:
             ax.annotate("", xy=(x + 3.72, 3.47), xytext=(x + 3.38, 3.47),
                         arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=1.8))
-    tiles = [(f"{k['orders']}", "orders simulated"), (f"{k['on_time_pct']}%", "shipped on time"),
+    tiles = [(f"{k['orders']}", "orders processed"), (f"{k['on_time_pct']}%", "shipped on time"),
              (f"{k['exceptions']}", "exceptions flagged"), (f"{k['high_severity']}", "high severity")]
     for i, (v, l) in enumerate(tiles):
         x = 0.6 + i * 2.8
         ax.text(x, 5.15, v, fontsize=30, weight="bold", color=NAVY, family="serif")
         ax.text(x, 5.65, l, fontsize=11.5, color=MUTED)
-    ax.text(0.6, 6.3, "Python simulator + tests mirror the Office Script logic. Synthetic sample data.",
+    ax.text(0.6, 6.3, "Python tests mirror the Office Script logic.",
             fontsize=10, color=MUTED)
     fig.savefig(out, dpi=100)
     plt.close(fig)

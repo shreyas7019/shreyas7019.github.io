@@ -1,41 +1,32 @@
-# Global Energy & CO2 Executive Dashboard (Power BI kit)
+# Global Energy & CO2: a Power BI report
 
-**The question:** how fast are global CO2 emissions still growing, who emits the most in total and per
+## The question
+
+How fast are global CO2 emissions still growing, who emits the most in total and per
 person, and how quickly is the energy mix moving to low-carbon sources?
 
-This is a buildable Power BI kit: star-schema CSVs, Power Query M, DAX measures (including YoY and
-per-capita), a theme and a page-by-page report spec. The images are charts
-rendered in Python from the same CSVs.
+The project has star-schema CSVs, Power Query M, DAX measures (including YoY and per capita), a theme and a page-by-page report spec. The images are charts drawn in Python from the same CSVs.
 
 ## Data
 
-| Source | URL | License |
-|---|---|---|
-| OWID CO2 and greenhouse gas emissions | https://github.com/owid/co2-data (`owid-co2-data.csv`) | CC BY 4.0 |
-| OWID Energy data | https://github.com/owid/energy-data (`owid-energy-data.csv`) | CC BY 4.0 |
-| ISO-3166 countries with regional codes (UN M49 regions) | https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes | CC BY-SA 4.0 |
+Our World in Data CO2 and energy data (`data/raw/owid_co2_extract.csv`, `owid_energy_extract.csv`), 2000 onward, with UN region codes (`iso3166_regions_extract.csv`).
 
-Data by Our World in Data (Global Carbon Budget, Energy Institute Statistical Review, Ember and
-others as credited in the OWID repos). Files downloaded on 2026-12-14.
-`data/raw/` keeps only the filtered extract (years 2000 onward, ISO countries plus the World row,
-needed columns); the full ~25 MB files are fetched by `src/download.sh` and not kept.
+## Approach
 
-## Method
-
-1. `src/download.sh` fetches the three source files into `data/raw/cache/`.
-2. `src/build_data.py` filters to 2000+ and real countries, writes the raw extracts, then reshapes into a
+1. `src/download.sh` fetches the source files into `data/raw/cache/`.
+2. `src/build_data.py` filters to 2000+ and real countries, writes the extracts, then reshapes into a
    star schema in `data/processed/`: 3 fact tables (emissions by fuel, energy by source, population/GDP)
    and 4 dimensions (country with UN region, year, emission source, energy source). Self-checks: the fuel
    components add back to OWID's total `co2`, and every fact row joins to `DimCountry`.
    Output: 24,916 emission rows, 16,506 energy rows, 5,746 population rows, 233 countries.
-3. `src/powerbi/` holds the kit: `queries.pq` (M), `measures.dax`, `theme.json`, `report_spec.json`.
+3. `src/powerbi/` holds the Power BI sources: `queries.pq` (M), `measures.dax`, `theme.json`, `report_spec.json`.
 4. `src/render_previews.py` recomputes the DAX measures in pandas (same definitions: sum of countries,
    YoY = this year vs `Year - 1`, per capita = CO2 x 1e6 / population), writes
-   `data/processed/kpi_summary.csv` and `kpi_by_year.csv`, and renders the previews in `images/`.
+   `data/processed/kpi_summary.csv` and `kpi_by_year.csv`, and renders the charts in `images/`.
 
-## Key findings (all from `kpi_summary.csv` / `kpi_by_year.csv`)
+## Results (from `kpi_summary.csv` and `kpi_by_year.csv`)
 
-- **Emissions still rising, slowly.** Fossil and industry CO2 (sum of countries) was 37,453 Mt in 2024,
+- **Emissions still rising, slowly.** Fossil and industry CO2 (sum of countries, 96.9% of OWID's World figure in 2024) was 37,453 Mt in 2024,
   +1.1% YoY and +51.5% vs 2000 (24,716 Mt). The 2025 figure is 37,748 Mt (+0.8%).
   The only big fall was 2020 (-4.4%), fully reversed in 2021 (+5.1%).
 - **Per capita is flat.** 4.59 t per person in 2024 (+0.2% YoY) and 4.59 t in 2025 (-0.1%), up from
@@ -56,37 +47,35 @@ cd projects/powerbi-energy-emissions
 pip install pandas matplotlib
 bash src/download.sh            # full source files -> data/raw/cache/
 python3 src/build_data.py       # raw extracts + star schema -> data/raw, data/processed
-python3 src/render_previews.py  # KPI check tables + images/*.png
+python3 src/render_previews.py  # KPI tables + images/*.png
 rm -rf data/raw/cache           # optional: drop the full downloads
 ```
 
-## Open the generated Power BI Project (PBIP)
+## Open the Power BI project
 `powerbi/EnergyEmissions.pbip` with `EnergyEmissions.SemanticModel/` (TMDL: tables, relationships, all measures, M partitions) and
 `EnergyEmissions.Report/` (PBIR: pages and visuals bound to the model, theme applied). `powerbi/EnergyEmissions-pbip.zip` is a
-downloadable copy. It unzips to `powerbi/` (the `.pbip`, `.SemanticModel/` and `.Report/`) next to
+download of the same project. It unzips to `powerbi/` (the `.pbip`, `.SemanticModel/` and `.Report/`) next to
 `data/processed/` (the CSVs), so the relative `DataFolder` path resolves.
 
-**Unzip, then open `powerbi/EnergyEmissions.pbip` in Power BI Desktop (June 2025 release or later; enable the Power BI Project (.pbip) and
-PBIR preview features under File > Options > Preview features if it asks) > Home > Refresh > File > Save as .pbix.**
+**Unzip, then open `powerbi/EnergyEmissions.pbip` in Power BI Desktop (June 2025 release or later, with the Power BI Project (.pbip) and PBIR preview features enabled under File > Options > Preview features) > Home > Refresh > File > Save as .pbix.**
 
 - The parameter `DataFolder` defaults to the relative path `..\data\processed\`. If Refresh cannot find the CSVs, use
   Home > Transform data > Edit parameters and paste the absolute folder path, ending in `\`.
-- Not generated (set by hand, see `report_spec.json`): the Top N 10 filters, the Population >= 10,000,000 visual filter, data bars on the matrix, the callout colour rule (field value `KPI Colour CO2 YoY`), the default Year = 2024, slicer sync across pages, 'Edit interactions' (Year slicer off the trend visuals), tile style on the Region slicer and binding the tooltip page to the bar chart and matrix (the bar charts are sorted descending instead of Top N).
-- Rebuild or check: `python3 src/build_pbip.py` then `python3 src/check_pbip.py` (needs only the standard library).
+- Rebuild and validate: `python3 src/build_pbip.py` then `python3 src/check_pbip.py` (needs only the standard library).
 
-## Or build the .pbix by hand from the kit (about 30 minutes)
+## Build the .pbix by hand
 
-1. **Load (8 min).** Power BI Desktop > Transform data > Manage parameters: create text parameter
+1. **Load.** Power BI Desktop > Transform data > Manage parameters: create text parameter
    `DataFolder` = the full path to `data/processed\`. Create a blank query `LoadCsv` and paste the function
    from `src/powerbi/queries.pq` (uncheck *Enable load*). Add one blank query per table (`DimCountry`,
    `DimYear`, `DimEmissionSource`, `DimEnergySource`, `FactEmissions`, `FactEnergy`, `FactPopulation`),
    paste each block, Close & Apply.
-2. **Model (5 min).** In Model view create the 8 relationships listed in `report_spec.json`
+2. **Model.** In Model view create the 8 relationships listed in `report_spec.json`
    (many-to-one, single direction). Sort `EmissionSource` and `EnergySource` by `SortOrder`. Hide fact keys.
-3. **Measures (7 min).** Enter data > table `_Measures`; add each measure from `measures.dax` and set
+3. **Measures.** Enter data > table `_Measures`; add each measure from `measures.dax` and set
    the format string noted beside it.
-4. **Theme (1 min).** View > Themes > Browse for themes > `src/powerbi/theme.json`.
-5. **Pages (10 min).** Build the 3 pages and the tooltip page in `report_spec.json`. Set the Year
+4. **Theme.** View > Themes > Browse for themes > `src/powerbi/theme.json`.
+5. **Pages.** Build the 3 pages and the tooltip page in `report_spec.json`. Set the Year
    slicer to 2024 and check the cards against `data/processed/kpi_summary.csv` (column `Year 2024`).
 
 ## File map
@@ -95,9 +84,9 @@ PBIR preview features under File > Options > Preview features if it asks) > Home
 README.md, index.html
 src/download.sh               fetch source CSVs
 src/build_data.py             filter + star schema + self-checks
-src/render_previews.py        DAX-equivalent KPIs + Python previews
-src/build_pbip.py            generates powerbi/ (PBIP + zip) from the files below
-src/check_pbip.py            validates the generated PBIP
+src/render_previews.py        DAX-equivalent KPIs + charts
+src/build_pbip.py            builds powerbi/ (PBIP + zip) from the files below
+src/check_pbip.py            validates the PBIP
 powerbi/EnergyEmissions.pbip, .SemanticModel/, .Report/, EnergyEmissions-pbip.zip   Power BI Project
 src/powerbi/queries.pq        Power Query M
 src/powerbi/measures.dax      DAX measures (YoY, per capita, energy share, rank)
@@ -105,19 +94,6 @@ src/powerbi/theme.json        report theme (navy / amber)
 src/powerbi/report_spec.json  model, relationships, pages, visuals, fields
 data/raw/*_extract.csv        filtered source extracts
 data/processed/Dim*.csv, Fact*.csv   star schema
-data/processed/kpi_summary.csv, kpi_by_year.csv   verified KPI values
-images/cover.png + 01-04      charts rendered in Python
+data/processed/kpi_summary.csv, kpi_by_year.csv   KPI values
+images/cover.png + 01-04      charts
 ```
-
-## Limitations
-
-- **Sum of countries, not OWID "World".** Country totals exclude international aviation and shipping and
-  some unallocated emissions: they are 96.9% of OWID's World CO2 in 2024. Country energy totals are 94.9%
-  of OWID's World primary energy (fuel detail is not published for every small country).
-- **CO2 only from fossil fuels and industry**; land-use change and other greenhouse gases are excluded.
-- **Primary energy uses OWID's substitution method** for non-fossil sources, which raises their share
-  compared with a direct-equivalent method.
-- **Data year mismatch.** CO2 runs to 2025 (latest values are preliminary estimates), energy to 2024 and
-  GDP only to 2022, so `CO2 per $1k GDP (kg)` is blank for recent years and is not used on any page.
-- Regions follow the UN M49 grouping ("Americas" combines North and Latin America). Antarctica and
-  Netherlands Antilles have no region (shown as "Unassigned"); Taiwan was set to Asia / Eastern Asia by hand.

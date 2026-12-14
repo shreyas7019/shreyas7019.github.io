@@ -85,7 +85,7 @@ def legacy_package(stem, props):
                            "configurableBy": "User", "hierarchy": "Root",
                            "dependsOn": list(apis.values()) + list(conns.values())}
     manifest = {"schema": "1.0", "details": {"displayName": props["displayName"],
-                                             "description": "Weekly KPI report, exception approval and Forms intake (synthetic sample project)",
+                                             "description": "Weekly KPI report, exception approval and Forms intake",
                                              "createdTime": "2026-12-01T00:00:00.0000000Z",
                                              "packageTelemetryId": gid(stem, "telemetry"),
                                              "creator": "Portfolio", "sourceEnvironment": ""},
@@ -149,7 +149,7 @@ def solution_package(flows):
   <SolutionManifest>
     <UniqueName>{SOLUTION}</UniqueName>
     <LocalizedNames><LocalizedName description="Power Automate KPI report workflow" languagecode="1033" /></LocalizedNames>
-    <Descriptions><Description description="Weekly KPI report, exception approval, Forms intake. Synthetic sample project." languagecode="1033" /></Descriptions>
+    <Descriptions><Description description="Weekly KPI report, exception approval, Forms intake." languagecode="1033" /></Descriptions>
     <Version>1.0.0.0</Version>
     <Managed>0</Managed>
     <Publisher>

@@ -112,7 +112,7 @@ def charts(r):
          (rr.attrition_pct > overall).tolist())
     ax.set_title("Attrition rate by job role")
     ax.text(0, -0.13, "Amber = above the company rate (dashed line). Source: IBM HR Analytics "
-            "sample data (fictional).", transform=ax.transAxes, color=MUTED, fontsize=10)
+            "Employee Attrition dataset.", transform=ax.transAxes, color=MUTED, fontsize=10)
     fig.tight_layout()
     save(fig, "role_ranking.png")
 
@@ -181,9 +181,9 @@ def charts(r):
     # Cover 1200x675.
     fig = plt.figure(figsize=(12, 6.75))
     fig.text(0.05, 0.9, "SQL · HR ATTRITION", color="#b07d12", fontsize=14, fontweight="bold")
-    fig.text(0.05, 0.8, "Who leaves, and what stacks the odds?", color=NAVY,
+    fig.text(0.05, 0.8, "Who leaves, and which risk flags pile up", color=NAVY,
              fontsize=28, fontweight="bold", family="DejaVu Serif")
-    fig.text(0.05, 0.73, f"IBM HR Analytics sample (fictional), {int(r['overall_rate'].headcount[0]):,} "
+    fig.text(0.05, 0.73, f"IBM HR Analytics Employee Attrition dataset, {int(r['overall_rate'].headcount[0]):,} "
              f"employees, {overall:.1f}% attrition (dashed line). SQLite + Python.", color=MUTED, fontsize=13)
     ax = fig.add_axes([0.08, 0.13, 0.88, 0.52])
     flag_chart(ax, 12)

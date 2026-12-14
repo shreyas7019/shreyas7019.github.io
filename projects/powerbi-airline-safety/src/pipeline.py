@@ -147,7 +147,7 @@ def scatter(wide, s):
         ax.set_title(f"{t}  (r = {s['rate_correlation_r'][m]:.2f})", loc="left", fontsize=12)
         ax.set_xlabel("Rate 1985-1999"); ax.grid(color=GRID, lw=0.6)
     axes[0].set_ylabel("Rate 2000-2014")
-    fig.suptitle("Does an airline's past rate predict its later rate? (per trillion ASK)", x=0.01, ha="left",
+    fig.suptitle("An airline's earlier rate and its later rate (per trillion ASK)", x=0.01, ha="left",
                  weight="bold", color=INK, fontsize=14)
     fig.text(0.01, 0.01, "r = Pearson correlation across 56 airlines.", fontsize=9, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 0.95)); fig.savefig(IMG / "past_vs_present.png"); plt.close(fig)
