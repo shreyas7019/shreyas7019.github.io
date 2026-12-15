@@ -91,7 +91,7 @@ a1.scatter([LATEST_CO2], [co2_y[LATEST_CO2] / 1000], color=AMBER, zorder=3, s=60
 a1.annotate(f"{LATEST_CO2}: {mt(co2_y[LATEST_CO2])}", (LATEST_CO2, co2_y[LATEST_CO2] / 1000),
             xytext=(-150, -6), textcoords="offset points", color=NAVY, fontweight="bold")
 a1.set_ylabel("Fossil + industry CO2 (Gt)")
-a1.set_title("Page 1 - Global CO2 emissions, sum of countries, 2000 onward")
+a1.set_title("Global CO2 emissions, sum of countries, 2000 onward")
 a1.grid(axis="y", color=LINE)
 yoy = co2_y.pct_change().dropna() * 100
 a2.bar(yoy.index, yoy, color=[AMBER if v >= 0 else NAVY for v in yoy])
@@ -130,7 +130,7 @@ mix = energy.pivot_table(index="Year", columns="EnergySource", values="Consumpti
 colors = ["#13294b", "#3d5a80", "#8fa9c7", "#7a7a7a", "#5b8fb9", "#f2b632", "#f7d27a", "#b5651d"]
 fig, (c1, c2) = plt.subplots(1, 2, gridspec_kw={"width_ratios": [1.6, 1], "wspace": 0.28})
 c1.stackplot(mix.index, (mix / 1000).T.values, labels=mix.columns, colors=colors, alpha=0.95)
-c1.set_title("Page 3 - Primary energy by source (PWh)")
+c1.set_title("Primary energy by source (PWh)")
 c1.legend(loc="upper left", fontsize=8.5, ncol=2, frameon=False)
 c1.set_xlim(mix.index.min(), mix.index.max())
 c2.plot(lc_y.index, lc_y * 100, color=NAVY, lw=2.6)
@@ -148,7 +148,7 @@ reg = co2_c.groupby(["Year", "Region"]).CO2_Mt.sum().reset_index().merge(
     pop.merge(country, on="ISO3").groupby(["Year", "Region"]).Population.sum().reset_index(), on=["Year", "Region"])
 reg = reg[reg.Region != "Unassigned"].assign(pc=lambda d: d.CO2_Mt * 1e6 / d.Population)
 fig, ax = plt.subplots()
-pal = {"Americas": NAVY, "Europe": "#5b8fb9", "Asia": AMBER, "Oceania": "#b5651d", "Africa": "#7a7a7a"}
+pal = {"Americas": NAVY, "Europe": "#5b8fb9", "Asia": AMBER, "Oceania": "#8a6d1f", "Africa": MUTED}  # ink/amber/muted family
 for r, g in reg.groupby("Region"):
     ax.plot(g.Year, g.pc, color=pal.get(r, MUTED), lw=2.4)
     ax.text(g.Year.iloc[-1] + 0.3, g.pc.iloc[-1], f"{r} {g.pc.iloc[-1]:.1f}", va="center", color=pal.get(r, MUTED),
@@ -156,16 +156,14 @@ for r, g in reg.groupby("Region"):
 ax.plot(pc_y.index, pc_y, color=NAVY, ls=":", lw=1.6)
 ax.text(pc_y.index[0], pc_y.iloc[0] + 0.25, "World", color=NAVY, fontsize=9)
 ax.set_xlim(pc_y.index.min(), pc_y.index.max() + 4)
-ax.set_title("Page 2 - CO2 per capita by region (t per person)")
+ax.set_title("CO2 per capita by region (t per person)")
 ax.grid(axis="y", color=LINE)
 fig.subplots_adjust(left=0.06, right=0.97, top=0.92, bottom=0.1)
 save(fig, "04_per_capita_by_region.png")
 
-# --- cover: executive overview page mock (1200x675) ---
+# --- cover: KPI cards and charts for the latest year with energy data (1200x675) ---
 fig = plt.figure()
-fig.patches.append(plt.Rectangle((0, 0.89), 1, 0.11, transform=fig.transFigure, color=NAVY))
-fig.text(0.03, 0.935, "Global Energy & CO2 - Executive Overview", color="white", fontsize=20, fontweight="bold")
-fig.text(0.97, 0.935, f"Year: {YEAR}", color=AMBER, fontsize=14, fontweight="bold", ha="right")
+fig.text(0.03, 0.915, f"Global CO2 and energy, {YEAR}", color=NAVY, fontsize=20, fontweight="bold")
 tiles = [("Total CO2", mt(k["Total CO2 (Mt)"]), f"{k['CO2 YoY %']:+.1%} YoY"),
          ("CO2 per capita", f"{k['CO2 per Capita (t)']:.2f} t", f"{k['CO2 per Capita YoY %']:+.1%} YoY"),
          ("Primary energy", f"{k['Primary Energy (TWh)'] / 1000:,.0f} PWh", f"{k['Energy YoY %']:+.1%} YoY"),

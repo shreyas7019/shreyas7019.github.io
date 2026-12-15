@@ -5,7 +5,7 @@
 How fast are global CO2 emissions still growing, who emits the most in total and per
 person, and how quickly is the energy mix moving to low-carbon sources?
 
-The project has star-schema CSVs, Power Query M, DAX measures (including YoY and per capita), a theme and a page-by-page report spec. The images are charts drawn in Python from the same CSVs.
+The project has star-schema CSVs, Power Query M, DAX measures (including YoY and per capita), a theme and a page-by-page report spec. The charts are rendered from the same CSVs.
 
 ## Data
 

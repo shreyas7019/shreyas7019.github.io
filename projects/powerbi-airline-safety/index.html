@@ -1,110 +1,313 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Power BI report comparing incident and fatal-accident rates for 56 airlines, 1985–1999 against 2000–2014.">
-  <meta name="theme-color" content="#f5f3ee">
   <title>Airline Safety &amp; Reliability Dashboard | Shreyas Adyanthaya</title>
+  <meta name="description" content="Power BI case study: incident and fatal-accident rates for 56 airlines, 1985–1999 against 2000–2014, normalised by seat-kilometres. Star schema, DAX measures, .pbip download.">
+  <link rel="canonical" href="https://shreyas7019.github.io/projects/powerbi-airline-safety/">
+  <meta name="theme-color" content="#f3efe6">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Shreyas Adyanthaya">
+  <meta property="og:title" content="Airline Safety &amp; Reliability Dashboard (Power BI)">
+  <meta property="og:description" content="Incident and fatal-accident rates for 56 airlines across two fifteen-year periods, per trillion seat-km. Star schema, DAX measures and the .pbip project.">
+  <meta property="og:url" content="https://shreyas7019.github.io/projects/powerbi-airline-safety/">
+  <meta property="og:image" content="https://shreyas7019.github.io/assets/og-powerbi-airline-safety.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Airline Safety &amp; Reliability Dashboard, a case study by Shreyas Adyanthaya.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Airline Safety &amp; Reliability Dashboard (Power BI)">
+  <meta name="twitter:description" content="56 airlines, two fifteen-year periods, rates per trillion seat-km. Star schema, DAX measures and the .pbip project.">
+  <meta name="twitter:image" content="https://shreyas7019.github.io/assets/og-powerbi-airline-safety.png">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=4">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/libre-caslon-text-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css?v=3">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="../../assets/site.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap mast">
-    <a class="brand" href="../../">Shreyas Adyanthaya</a>
-    <nav aria-label="Main"><a href="../../#work">All work</a><a href="../../#contact">Contact</a></nav>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="mast">
+    <div class="wrap">
+      <a class="brand" href="../../"><span class="mono" aria-hidden="true">S</span><span class="full">Shreyas Adyanthaya</span></a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../../#work">Work</a></li>
+          <li class="opt2"><a href="../../#experience">Experience</a></li>
+          <li><a href="../../#contact">Contact</a></li>
+          <li><a class="mail" href="mailto:shreyas.a7019@gmail.com">Email me</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main id="main" class="wrap">
-    <div class="case-head">
-      <p class="label">Power BI · Case study 01</p>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#work">Work</a><span aria-hidden="true">/</span><span aria-current="page">Case study 01 of 05</span></nav>
+
+    <header class="cs-head">
+      <p class="kicker"><span class="accent">01</span> · Power BI · Report and data model</p>
       <h1>Airline Safety &amp; Reliability Dashboard</h1>
-      <p class="overview">A Power BI report that compares safety records for 56 airlines across two fifteen-year periods, 1985–1999 and 2000–2014. Incidents, fatal accidents and fatalities are divided by the seat-kilometres each airline flies, so large and small carriers sit on one scale. Rates fell sharply between the periods, and an airline’s earlier record turns out to be only a weak guide to its later one.</p>
-      <p class="tools">Power BI, DAX, Power Query M, Python, pandas, matplotlib</p>
-      <dl class="results">
-        <div><dt>Incident rate per trillion seat-km, 6.65 to 3.82</dt><dd>−42.6%</dd></div>
-        <div><dt>Fatal-accident rate, 2.02 to 0.61</dt><dd>−69.7%</dd></div>
-        <div><dt>Airlines with no fatal accident</dt><dd>17 → 32</dd></div>
-        <div><dt>Earlier vs later incident rate, correlation</dt><dd>r = 0.37</dd></div>
+      <p class="standfirst">A four-page Power BI report on a star-schema model comparing 56 airlines across 1985–1999 and 2000–2014, with every rate divided by the seat-kilometres flown.</p>
+      <div class="actions">
+        <a class="btn btn--ink" href="powerbi/AirlineSafety-pbip.zip" download>Download the Power BI project <span class="arr" aria-hidden="true">&#8595;</span><span class="sr-only"> (.pbip, zip, 27 KB)</span></a>
+        <a class="btn btn--line" href="#findings">Jump to findings</a>
+        <a class="btn btn--line" href="https://github.com/shreyas7019/shreyas7019.github.io/tree/main/projects/powerbi-airline-safety">Source on GitHub<span class="sr-only"> (external site)</span></a>
+      </div>
+
+      <dl class="g12 sheet">
+        <div><dt>Question</dt><dd>Have incident and fatal-accident rates fallen, and does the past predict the present?</dd></div>
+        <div><dt>Data</dt><dd>FiveThirtyEight airline-safety data (Aviation Safety Network), 56 airlines, two periods</dd></div>
+        <div><dt>Deliverable</dt><dd>Four-page Power BI report, star schema, DAX measures, theme</dd></div>
+        <div><dt>Tools</dt><dd>Power BI, DAX, Power Query M, Python, pandas, matplotlib</dd></div>
+        <div class="chk"><dt>Checks</dt><dd>Fact totals reconcile to the source; DAX results match the Python calculation</dd></div>
       </dl>
+
+      <dl class="kpis">
+        <div><dt>Fatal-accident rate per trillion seat-km, 2.02 to 0.61</dt><dd>−69.7%</dd></div>
+        <div><dt>Incident rate per trillion seat-km, 6.65 to 3.82</dt><dd>−42.6%</dd></div>
+        <div><dt>Airlines with no fatal accident, of 56</dt><dd>17 → 32</dd></div>
+        <div><dt>Correlation, earlier against later incident rate</dt><dd>r = 0.37</dd></div>
+      </dl>
+    </header>
+
+    <figure class="plate">
+      <picture><source type="image/webp" srcset="images/cover-800.webp 800w, images/cover.webp 1200w" sizes="(min-width:1312px) 1184px, 100vw"><img src="images/cover.png" width="1200" height="675" alt="Overview page layout: incident rate down 43%, fatal-accident rate down 70%, 30 of 56 airlines with a lower incident rate, and column charts comparing 1985–1999 with 2000–2014 for incidents, fatal accidents and fatalities." fetchpriority="high"></picture>
+      <figcaption><span class="plate-no">Fig. 1</span>Overview page layout, rendered from the project data (the same star-schema CSVs the report loads).</figcaption>
+    </figure>
+
+    <div class="g12 cs-body">
+      <nav class="toc-m" aria-label="Contents">
+        <details><summary>Contents</summary>
+          <ol>
+            <li><a href="#context"><span class="no">1</span>Context</a></li>
+            <li><a href="#objective"><span class="no">2</span>Objective</a></li>
+            <li><a href="#dataset"><span class="no">3</span>Dataset</a></li>
+            <li><a href="#tools"><span class="no">4</span>Tools</a></li>
+            <li><a href="#approach"><span class="no">5</span>Approach</a></li>
+            <li><a href="#implementation"><span class="no">6</span>Implementation</a></li>
+            <li><a href="#findings"><span class="no">7</span>Key findings</a></li>
+            <li><a href="#results"><span class="no">8</span>Results</a></li>
+            <li><a href="#visuals"><span class="no">9</span>Visuals</a></li>
+            <li><a href="#learned"><span class="no">10</span>What I learned</a></li>
+            <li><a href="#files"><span class="no">11</span>Files &amp; downloads</a></li>
+          </ol>
+        </details>
+      </nav>
+      <nav class="toc" aria-label="On this page">
+        <div>
+          <p class="lbl">Contents</p>
+          <ol>
+            <li><a href="#context"><span class="no">1</span>Context</a></li>
+            <li><a href="#objective"><span class="no">2</span>Objective</a></li>
+            <li><a href="#dataset"><span class="no">3</span>Dataset</a></li>
+            <li><a href="#tools"><span class="no">4</span>Tools</a></li>
+            <li><a href="#approach"><span class="no">5</span>Approach</a></li>
+            <li><a href="#implementation"><span class="no">6</span>Implementation</a></li>
+            <li><a href="#findings"><span class="no">7</span>Key findings</a></li>
+            <li><a href="#results"><span class="no">8</span>Results</a></li>
+            <li><a href="#visuals"><span class="no">9</span>Visuals</a></li>
+            <li><a href="#learned"><span class="no">10</span>What I learned</a></li>
+            <li><a href="#files"><span class="no">11</span>Files &amp; downloads</a></li>
+          </ol>
+        </div>
+      </nav>
+
+      <div class="cs-main">
+        <section class="part" id="context" aria-labelledby="h-context" data-reveal>
+          <h2 id="h-context"><span class="no">1</span>Context</h2>
+          <p class="intro">Raw counts favour airlines that fly less. To compare carriers of very different size, every incident, fatal accident and fatality has to be divided by exposure: here, the seat-kilometres each airline flies.</p>
+          <div class="prose">
+            <p>These are reliability questions: rates per unit of exposure, compared over time and across operators. The source covers 56 airlines in two fifteen-year periods, 1985–1999 and 2000–2014.</p>
+          </div>
+        </section>
+
+        <section class="part" id="objective" aria-labelledby="h-objective" data-reveal>
+          <h2 id="h-objective"><span class="no">2</span>Objective</h2>
+          <p class="intro">Have airline incident and fatal-accident rates fallen between 1985–1999 and 2000–2014, and does an airline’s earlier safety record predict its later one?</p>
+          <div class="prose">
+            <p>Answer both in a Power BI report built on a proper data model, with every headline figure reproducible from the files on this page.</p>
+          </div>
+        </section>
+
+        <section class="part" id="dataset" aria-labelledby="h-dataset" data-reveal>
+          <h2 id="h-dataset"><span class="no">3</span>Dataset</h2>
+          <div class="prose">
+            <p>FiveThirtyEight airline-safety data, compiled from the Aviation Safety Network (CC BY 4.0). One wide row per airline: incidents, fatal accidents and fatalities for each period, plus available seat-kilometres (ASK) per week.</p>
+          </div>
+          <p class="srclinks"><span class="lbl">Source</span> <a class="more" href="https://github.com/fivethirtyeight/data/tree/master/airline-safety">FiveThirtyEight airline-safety data <span class="arr" aria-hidden="true">&#8599;</span><span class="sr-only"> (external site)</span></a></p>
+          <div class="scroller" role="region" aria-label="Tables in the data model" tabindex="0">
+            <table>
+              <caption>Tables in the model, from <code>data/processed/</code>.</caption>
+              <thead><tr><th scope="col">Table</th><th scope="col" style="text-align:left">Grain</th><th scope="col">Rows</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>FactSafety</code></th><td class="txt">Airline × period</td><td>112</td></tr>
+                <tr><th scope="row"><code>DimAirline</code></th><td class="txt">Airline</td><td>56</td></tr>
+                <tr><th scope="row"><code>DimPeriod</code></th><td class="txt">Period</td><td>2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="part" id="tools" aria-labelledby="h-tools" data-reveal>
+          <h2 id="h-tools"><span class="no">4</span>Tools</h2>
+          <dl class="tools-list">
+            <div><dt>Power BI</dt><dd>Report pages, model relationships, JSON theme; shipped as a .pbip project</dd></div>
+            <div><dt>DAX</dt><dd>Rates, period-over-period change and airline counts</dd></div>
+            <div><dt>Power Query M</dt><dd>Loads the CSVs through a <code>CsvFolder</code> parameter</dd></div>
+            <div><dt>Python, pandas</dt><dd>Unpivots the source into a star schema and computes the same figures</dd></div>
+            <div><dt>matplotlib</dt><dd>Draws the charts on this page</dd></div>
+          </dl>
+        </section>
+
+        <section class="part" id="approach" aria-labelledby="h-approach" data-reveal>
+          <h2 id="h-approach"><span class="no">5</span>Approach</h2>
+          <ol class="steps">
+            <li><p>A Python script unpivots the wide source table into a star schema, <code>DimAirline</code>, <code>DimPeriod</code> and <code>FactSafety</code>, and checks that the totals still match the source.</p></li>
+            <li><p>Exposure is weekly ASK × 52 × 15 years. Every rate is per trillion ASK.</p></li>
+            <li><p>Power Query M loads the CSVs; DAX measures compute the rates, the change between periods and airline counts.</p></li>
+            <li><p>A JSON theme and four report pages finish the report: Overview, Airline comparison, Is the past predictive?, and Data model.</p></li>
+          </ol>
+        </section>
+
+        <section class="part" id="implementation" aria-labelledby="h-implementation" data-reveal>
+          <h2 id="h-implementation"><span class="no">6</span>Implementation</h2>
+          <div class="prose">
+            <p>One fact table joined one-to-many to two dimensions, single direction. The report uses measures only; key and numeric columns are hidden. Three of the measures, as written in the file:</p>
+          </div>
+          <div class="code">
+            <div class="code__bar"><code>src/<wbr>powerbi/<wbr>measures.dax</code><span class="lbl">DAX</span></div>
+            <pre role="region" aria-label="DAX measures" tabindex="0"><code><span class="m">Incident Rate</span> = DIVIDE ( [Total Incidents], [Exposure ASK] ) * 1e12
+
+<span class="m">Incident Rate Change %</span> = DIVIDE ( [Incident Rate 2000-2014] - [Incident Rate 1985-1999], [Incident Rate 1985-1999] )
+
+<span class="m">Airlines With Lower Incident Rate</span> =
+COUNTROWS (
+    FILTER ( VALUES ( DimAirline[AirlineKey] ), [Incident Rate 2000-2014] &lt; [Incident Rate 1985-1999] )
+)</code></pre>
+          </div>
+          <figure class="plate">
+            <picture><source type="image/webp" srcset="images/star_schema-800.webp 800w, images/star_schema.webp 872w" sizes="(min-width:1100px) 880px, 100vw"><img src="images/star_schema.png" width="872" height="432" loading="lazy" decoding="async" alt="Star schema diagram: FactSafety in the centre, joined one-to-many to DimAirline and DimPeriod."></picture>
+            <figcaption><span class="plate-no">Fig. 2</span>Data model: <code>FactSafety</code> joined one-to-many to <code>DimAirline</code> and <code>DimPeriod</code>.</figcaption>
+          </figure>
+          <h3 class="lbl" style="margin-top:var(--s4)">Checks</h3>
+          <ul class="checks">
+            <li><code>src/pipeline.py</code> asserts the source has 56 unique airlines, and that the unpivoted fact table adds back up to the raw incident and fatality totals.</li>
+            <li>The DAX measures match the Python calculations: Incident Rate shows 6.65 and 3.82 per period, Fatal Accident Rate 2.02 and 0.61.</li>
+            <li><code>src/check_pbip.py</code> validates the generated project without Power BI: JSON and TMDL parse, every DAX and visual reference resolves, and the zip is complete.</li>
+          </ul>
+        </section>
+
+        <section class="part" id="findings" aria-labelledby="h-findings" data-reveal>
+          <h2 id="h-findings"><span class="no">7</span>Key findings</h2>
+          <ol class="findings">
+            <li><span class="fig">−42.6%</span><p>The incident rate fell from 6.65 to 3.82 per trillion ASK. Incidents went from 402 to 231.</p></li>
+            <li><span class="fig">−69.7%</span><p>The fatal-accident rate fell from 2.02 to 0.61 per trillion ASK. Fatalities fell from 6,295 to 3,109.</p></li>
+            <li><span class="fig">17 → 32</span><p>Airlines with no fatal accident, of 56. And 30 of 56 airlines had a lower incident rate in the later period.</p></li>
+            <li><span class="fig">r = 0.37</span><p>Past rates are a weak predictor: r = 0.37 for incidents, 0.31 for fatal accidents and 0.00 for fatalities. Fatalities depend on a few rare, large events.</p></li>
+          </ol>
+        </section>
+
+        <section class="part" id="results" aria-labelledby="h-results" data-reveal>
+          <h2 id="h-results"><span class="no">8</span>Results</h2>
+          <div class="scroller" role="region" aria-label="Results by period" tabindex="0">
+            <table>
+              <caption>All 56 airlines. Rates per trillion available seat-kilometres. Source: <code>data/processed/stats.json</code>.</caption>
+              <thead><tr><th scope="col">Measure</th><th scope="col">1985–1999</th><th scope="col">2000–2014</th><th scope="col">Change</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Incidents</th><td>402</td><td>231</td><td></td></tr>
+                <tr><th scope="row">Fatal accidents</th><td>122</td><td>37</td><td></td></tr>
+                <tr><th scope="row">Fatalities</th><td>6,295</td><td>3,109</td><td></td></tr>
+                <tr><th scope="row">Incident rate</th><td>6.65</td><td>3.82</td><td class="up">−42.6%</td></tr>
+                <tr><th scope="row">Fatal-accident rate</th><td>2.017</td><td>0.612</td><td class="up">−69.7%</td></tr>
+                <tr><th scope="row">Airlines with no fatal accident</th><td>17</td><td>32</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="scroller" role="region" aria-label="Correlation between periods" tabindex="0">
+            <table>
+              <caption>Pearson r between each airline’s 1985–1999 and 2000–2014 rate, 56 airlines.</caption>
+              <thead><tr><th scope="col">Series</th><th scope="col">r</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Incidents</th><td>0.37</td></tr>
+                <tr><th scope="row">Fatal accidents</th><td>0.31</td></tr>
+                <tr><th scope="row">Fatalities</th><td>0.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="part" id="visuals" aria-labelledby="h-visuals" data-reveal>
+          <h2 id="h-visuals"><span class="no">9</span>Visuals</h2>
+          <div class="g12 plates">
+            <figure class="tall">
+              <picture><source type="image/webp" srcset="images/incident_rate_by_airline-800.webp 800w, images/incident_rate_by_airline.webp 1000w" sizes="(min-width:1100px) 480px, 100vw"><img src="images/incident_rate_by_airline.png" width="1000" height="1400" loading="lazy" decoding="async" alt="Dumbbell chart of incidents per trillion seat km for 56 airlines in 1985-1999 and 2000-2014. Most airlines moved lower, a few moved higher."></picture>
+              <figcaption><span class="plate-no">Fig. 3</span><b>Most airlines moved lower.</b> Incident rate by airline, 1985–1999 against 2000–2014; 30 of 56 fell. Rendered from the project data. <a href="images/incident_rate_by_airline.png">Open full size<span class="sr-only">: incident rate by airline chart</span></a></figcaption>
+            </figure>
+            <figure style="grid-column:1/-1">
+              <picture><source type="image/webp" srcset="images/past_vs_present-800.webp 800w, images/past_vs_present.webp 1300w" sizes="(min-width:1100px) 880px, 100vw"><img src="images/past_vs_present.png" width="1300" height="460" loading="lazy" decoding="async" alt="Three scatter plots of 1985-1999 rate against 2000-2014 rate per airline: incidents r = 0.37, fatal accidents r = 0.31, fatalities r = 0.00."></picture>
+              <figcaption><span class="plate-no">Fig. 4</span><b>The past is a weak guide.</b> Earlier against later rate for each airline; the fatality panel shows no relationship. <a href="images/past_vs_present.png">Open full size<span class="sr-only">: past against present scatter plots</span></a></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="part" id="learned" aria-labelledby="h-learned" data-reveal>
+          <h2 id="h-learned"><span class="no">10</span>What I learned</h2>
+          <ul class="learn">
+            <li><h3>A rate needs the right denominator.</h3><p>Dividing by seat-kilometres, not by flights or years, is what lets a carrier the size of Delta / Northwest sit on the same axis as Aer Lingus.</p></li>
+            <li><h3>Rare, large events make poor indicators.</h3><p>Fatalities correlate at 0.00 between periods, against 0.37 for incidents. For tracking an operator over time, the incident rate is the more stable series.</p></li>
+            <li><h3>Compute every headline twice.</h3><p>Keeping the DAX and the pandas calculations identical gives a built-in check: the report’s cards must read 6.65 and 3.82, or something in the model is wrong.</p></li>
+            <li><h3>Ship the model as text.</h3><p>Saving the report as a .pbip project (TMDL model, PBIR pages) turns it into files a script can validate and a reviewer can diff, and a relative <code>CsvFolder</code> parameter keeps it working after unzipping.</p></li>
+          </ul>
+        </section>
+
+        <section class="part" id="files" aria-labelledby="h-files" data-reveal>
+          <h2 id="h-files"><span class="no">11</span>Files &amp; downloads</h2>
+          <div class="prose"><p>Unzip, open <code>powerbi/AirlineSafety.pbip</code> in Power BI Desktop and refresh. The README in the source folder has the full steps.</p></div>
+          <ul class="files">
+            <li><a href="powerbi/AirlineSafety-pbip.zip" download><code>powerbi/AirlineSafety-pbip.zip</code><span>Power BI project (.pbip), model, report and CSVs</span><span class="size">27 KB</span></a></li>
+            <li><a href="src/powerbi/measures.dax"><code>src/powerbi/measures.dax</code><span>DAX measures for rates and period change</span><span class="size">1.4 KB</span></a></li>
+            <li><a href="src/powerbi/FactSafety.pq"><code>src/powerbi/FactSafety.pq</code><span>Power Query M for the fact table</span><span class="size">0.5 KB</span></a></li>
+            <li><a href="src/powerbi/DimAirline.pq"><code>src/powerbi/DimAirline.pq</code><span>Power Query M for the airline dimension</span><span class="size">0.5 KB</span></a></li>
+            <li><a href="src/powerbi/DimPeriod.pq"><code>src/powerbi/DimPeriod.pq</code><span>Power Query M for the period dimension</span><span class="size">0.4 KB</span></a></li>
+            <li><a href="src/powerbi/CsvFolder.pq"><code>src/powerbi/CsvFolder.pq</code><span>Folder parameter for the CSVs</span><span class="size">0.2 KB</span></a></li>
+            <li><a href="src/powerbi/theme.json"><code>src/powerbi/theme.json</code><span>Report theme</span><span class="size">0.8 KB</span></a></li>
+            <li><a href="src/powerbi/report_spec.json"><code>src/powerbi/report_spec.json</code><span>Pages, visuals and fields</span><span class="size">2.9 KB</span></a></li>
+            <li><a href="src/pipeline.py"><code>src/pipeline.py</code><span>Builds the star schema, checks totals, draws the charts</span><span class="size">9.7 KB</span></a></li>
+            <li><a href="src/build_pbip.py"><code>src/build_pbip.py</code><span>Builds the .pbip project and zip</span><span class="size">20 KB</span></a></li>
+            <li><a href="src/check_pbip.py"><code>src/check_pbip.py</code><span>Validates the .pbip project</span><span class="size">8.7 KB</span></a></li>
+            <li><a href="data/processed/FactSafety.csv"><code>data/processed/FactSafety.csv</code><span>Fact table, one row per airline and period</span><span class="size">2.8 KB</span></a></li>
+            <li><a href="data/processed/DimAirline.csv"><code>data/processed/DimAirline.csv</code><span>Airline dimension</span><span class="size">1.8 KB</span></a></li>
+            <li><a href="data/processed/stats.json"><code>data/processed/stats.json</code><span>Headline figures quoted on this page</span><span class="size">0.6 KB</span></a></li>
+          </ul>
+          <p style="margin-top:var(--s3)"><a class="more" href="https://github.com/shreyas7019/shreyas7019.github.io/tree/main/projects/powerbi-airline-safety">Full source on GitHub <span class="arr" aria-hidden="true">&#8594;</span><span class="sr-only"> (external site)</span></a></p>
+        </section>
+      </div>
     </div>
 
-    <img class="cover" src="images/cover.png" width="1200" height="675" alt="Overview page: incident rate down 43%, fatal-accident rate down 70%, 30 of 56 airlines with a lower incident rate, and bar charts comparing 1985-1999 with 2000-2014." fetchpriority="high">
-
-    <section class="part" aria-labelledby="question">
-      <h2 id="question">The question</h2>
-      <div><p>Have airline incident and fatal-accident rates fallen between 1985–1999 and 2000–2014, and does an airline’s earlier record predict its later one? These are reliability questions: rates per unit of exposure, compared over time and across operators.</p></div>
-    </section>
-
-    <section class="part" aria-labelledby="data">
-      <h2 id="data">Data</h2>
-      <div><p><a href="https://github.com/fivethirtyeight/data/tree/master/airline-safety">FiveThirtyEight airline-safety data</a>, compiled from the Aviation Safety Network (CC BY 4.0).</p></div>
-    </section>
-
-    <section class="part" aria-labelledby="approach">
-      <h2 id="approach">Approach</h2>
-      <div>
-        <ul class="list">
-          <li>A Python script unpivots the wide source table into a star schema, <code>DimAirline</code>, <code>DimPeriod</code> and <code>FactSafety</code>, and checks that the totals still match the source.</li>
-          <li>Exposure is weekly available seat-kilometres (ASK) × 52 × 15 years. Every rate is per trillion ASK.</li>
-          <li>Power Query M loads the CSVs through a <code>CsvFolder</code> parameter. DAX measures compute the rates, the change between periods and airline counts.</li>
-          <li>A JSON theme and four report pages finish the report. The same calculations run in Python to draw the charts on this page.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="part" aria-labelledby="findings">
-      <h2 id="findings">What it shows</h2>
-      <div>
-        <ul class="list">
-          <li>The incident rate fell from 6.65 to 3.82 per trillion ASK (−42.6%).</li>
-          <li>The fatal-accident rate fell from 2.02 to 0.61 per trillion ASK (−69.7%). Fatalities fell from 6,295 to 3,109.</li>
-          <li>Airlines with no fatal accidents rose from 17 to 32 of 56, and 30 of 56 airlines had a lower incident rate in the later period.</li>
-          <li>Past rates are a weak predictor: r = 0.37 for incidents, 0.31 for fatal accidents and 0.00 for fatalities. Incident rates carry more signal than fatality counts, which depend on a few rare, large events.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="part" aria-labelledby="visuals">
-      <h2 id="visuals">Visuals</h2>
-      <div class="wide figs">
-        <figure>
-          <img src="images/incident_rate_by_airline.png" width="1000" height="1400" loading="lazy" alt="Dumbbell chart of incidents per trillion seat km for 56 airlines in 1985-1999 and 2000-2014. Most airlines moved lower, a few moved higher.">
-          <figcaption>Incident rate by airline, 1985–1999 against 2000–2014. Most airlines moved lower.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/past_vs_present.png" width="1300" height="460" loading="lazy" alt="Three scatter plots of 1985-1999 rate against 2000-2014 rate per airline: incidents r = 0.37, fatal accidents r = 0.31, fatalities r = 0.00.">
-          <figcaption>Earlier against later rate for each airline. The fatality panel shows no relationship.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/star_schema.png" width="872" height="432" loading="lazy" alt="Star schema diagram: FactSafety in the centre, joined one-to-many to DimAirline and DimPeriod.">
-          <figcaption>Data model: one fact table joined to two dimensions.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="part" aria-labelledby="files">
-      <h2 id="files">Files</h2>
-      <div class="wide">
-        <ul class="files">
-          <li><a href="powerbi/AirlineSafety-pbip.zip" download>powerbi/AirlineSafety-pbip.zip</a><span>Power BI project. Unzip, open <code>AirlineSafety.pbip</code> in Power BI Desktop and refresh.</span></li>
-          <li><a href="src/powerbi/measures.dax">src/powerbi/measures.dax</a><span>DAX measures for rates and period change</span></li>
-          <li><a href="src/powerbi/FactSafety.pq">src/powerbi/FactSafety.pq</a><span>Power Query M for the fact table</span></li>
-          <li><a href="src/powerbi/theme.json">src/powerbi/theme.json</a><span>Report theme</span></li>
-          <li><a href="src/pipeline.py">src/pipeline.py</a><span>Builds the star schema and the charts</span></li>
-          <li><a href="data/processed/FactSafety.csv">data/processed/FactSafety.csv</a><span>Fact table, one row per airline and period</span></li>
-          <li><a href="data/processed/stats.json">data/processed/stats.json</a><span>Headline figures quoted on this page</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <nav class="case-end" aria-label="Project links">
-      <a href="https://github.com/shreyas7019/shreyas7019.github.io/tree/main/projects/powerbi-airline-safety">Source on GitHub</a>
-      <a href="../../#work">Back to all work</a>
+    <nav class="g12 pager" aria-label="More case studies">
+      <a class="prev" href="../sql-hr-attrition/"><span class="kicker">Previous · 05</span><span class="t">Employee Attrition in SQL</span></a>
+      <a class="next" href="../powerbi-energy-emissions/"><span class="kicker">Next · 02</span><span class="t">Global Energy &amp; CO2 Executive Dashboard</span></a>
     </nav>
+
+    <section class="g12 cs-contact" aria-labelledby="cs-contact-title">
+      <h2 class="serif" id="cs-contact-title">Questions about this report, or a role where it fits?</h2>
+      <div>
+        <a class="btn btn--ink" href="mailto:shreyas.a7019@gmail.com">Email me</a>
+        <a class="btn btn--line" href="https://www.linkedin.com/in/shreyas7019/">LinkedIn<span class="sr-only"> (external site)</span></a>
+      </div>
+    </section>
   </main>
 
-  <footer class="wrap"><div class="foot"><span>© 2026 Shreyas Adyanthaya</span><a href="mailto:shreyas.a7019@gmail.com">shreyas.a7019@gmail.com</a></div></footer>
+  <footer class="colophon">
+    <div class="wrap">
+      <span>© 2026 Shreyas Adyanthaya</span>
+      <a href="mailto:shreyas.a7019@gmail.com">shreyas.a7019@gmail.com</a>
+      <a href="../../">Home</a>
+    </div>
+  </footer>
 </body>
 </html>

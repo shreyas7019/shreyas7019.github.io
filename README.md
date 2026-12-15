@@ -16,8 +16,20 @@ Each project folder has an `index.html` case study, a `README.md`, `data/`, `ima
 
 ## Layout
 
-- `index.html`, `style.css`, `script.js`: the homepage.
-- `assets/`: favicon, images and the self-hosted Libre Caslon Text font with its license.
+- `index.html`: the homepage. `404.html`: the not-found page (root-absolute paths, so it works at any depth).
+- `projects/<slug>/index.html`: the five case studies, one shared template (context to files, prev/next links).
+- `assets/site.css`, `assets/site.js`: the one stylesheet and one script every page uses. The script is progressive enhancement only (sticky-header hairline, active section, reveals, project filter); every page is complete without it.
+- `assets/fonts/`: self-hosted Libre Caslon Text and Public Sans (woff2) with their OFL licences (`assets/LibreCaslon-LICENSE.txt`, `assets/fonts/OFL-PublicSans.txt`). `assets/libre-caslon-text.ttf` is only used by `tools/make_og.py` and `tools/make_cards.py`.
+- `assets/og.png` (1200x630 social card for the homepage), `assets/og-<slug>.png` (one per case study), `assets/apple-touch-icon.png`, `assets/favicon.svg`.
+- `robots.txt`, `sitemap.xml`, `.nojekyll`.
+
+## Tools (author time only, need Pillow)
+
+- `python3 tools/optimize_images.py`: writes `<name>.webp` and `<name>-800.webp` next to every chart PNG in `projects/*/images/`. Pages serve them through `<picture>` with the PNG as fallback. Re-run after changing a chart.
+- `python3 tools/make_og.py`: redraws `assets/og.png`, the five `assets/og-<slug>.png` cards and `assets/apple-touch-icon.png`.
+- `python3 tools/make_cards.py`: redraws the homepage card for each case study (`projects/<slug>/images/card.png`, 1200x750) from its `data/processed` files; run `tools/optimize_images.py` after it.
+
+When `site.css` or `site.js` change, bump the `?v=` query in the pages.
 
 ## GitHub Pages
 

@@ -1,139 +1,323 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Three Power Automate flows: a weekly Excel and Office Script KPI report, exception approvals with escalation, and a Microsoft Forms intake.">
-  <meta name="theme-color" content="#f5f3ee">
   <title>Automated KPI Report &amp; Exception Approvals | Shreyas Adyanthaya</title>
+  <meta name="description" content="Power Automate case study: three cloud flows for a weekly KPI email, exception approvals with escalation and a validated Forms intake. Office Script, tests and importable packages.">
+  <link rel="canonical" href="https://shreyas7019.github.io/projects/power-automate-report-workflow/">
+  <meta name="theme-color" content="#f3efe6">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Shreyas Adyanthaya">
+  <meta property="og:title" content="Automated KPI Report &amp; Exception Approvals (Power Automate)">
+  <meta property="og:description" content="Three Power Automate flows: weekly KPI report, approvals with escalation, Forms intake. Office Script, pytest and importable packages.">
+  <meta property="og:url" content="https://shreyas7019.github.io/projects/power-automate-report-workflow/">
+  <meta property="og:image" content="https://shreyas7019.github.io/assets/og-power-automate-report-workflow.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Automated KPI Report &amp; Exception Approvals, a case study by Shreyas Adyanthaya.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Automated KPI Report &amp; Exception Approvals (Power Automate)">
+  <meta name="twitter:description" content="Three Power Automate flows: weekly KPI report, approvals with escalation, Forms intake. Office Script, pytest and importable packages.">
+  <meta name="twitter:image" content="https://shreyas7019.github.io/assets/og-power-automate-report-workflow.png">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=4">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/libre-caslon-text-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css?v=3">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="../../assets/site.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap mast">
-    <a class="brand" href="../../">Shreyas Adyanthaya</a>
-    <nav aria-label="Main"><a href="../../#work">All work</a><a href="../../#contact">Contact</a></nav>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="mast">
+    <div class="wrap">
+      <a class="brand" href="../../"><span class="mono" aria-hidden="true">S</span><span class="full">Shreyas Adyanthaya</span></a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../../#work">Work</a></li>
+          <li class="opt2"><a href="../../#experience">Experience</a></li>
+          <li><a href="../../#contact">Contact</a></li>
+          <li><a class="mail" href="mailto:shreyas.a7019@gmail.com">Email me</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main id="main" class="wrap">
-    <div class="case-head">
-      <p class="label">Power Automate · Case study 03</p>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#work">Work</a><span aria-hidden="true">/</span><span aria-current="page">Case study 03 of 05</span></nav>
+
+    <header class="cs-head">
+      <p class="kicker"><span class="accent">03</span> · Power Automate · Reporting workflow</p>
       <h1>Automated KPI Report &amp; Exception Approvals</h1>
-      <p class="overview">Three Power Automate cloud flows that run a weekly operations report end to end. An Office Script computes KPIs from an Excel table and the flow sends the summary by email and Teams; every flagged order goes to a named approver and escalates when nobody answers; report requests arrive through Microsoft Forms and are checked before they reach a SharePoint list. The same rules run in Python, with tests, so the logic can be checked outside Microsoft 365.</p>
-      <p class="tools">Power Automate, Office Scripts (TypeScript), Excel Online, SharePoint, Microsoft Forms, Approvals, Outlook, Teams, Python, pytest</p>
-      <dl class="results">
-        <div><dt>Orders in the weekly report</dt><dd>240</dd></div>
-        <div><dt>Shipped orders on time</dt><dd>84.0%</dd></div>
+      <p class="standfirst">Three Power Automate cloud flows that run a weekly operations report end to end: an Office Script computes the KPIs, flagged orders go to a named approver with escalation, and report requests arrive through a validated form.</p>
+      <div class="actions">
+        <a class="btn btn--ink" href="package/PowerAutomateKpiReport_1_0_0_0.zip" download>Download the solution <span class="arr" aria-hidden="true">&#8595;</span><span class="sr-only"> (unmanaged solution, zip, 9 KB)</span></a>
+        <a class="btn btn--line" href="#findings">Jump to findings</a>
+        <a class="btn btn--line" href="https://github.com/shreyas7019/shreyas7019.github.io/tree/main/projects/power-automate-report-workflow">Source on GitHub<span class="sr-only"> (external site)</span></a>
+      </div>
+
+      <dl class="g12 sheet">
+        <div><dt>Question</dt><dd>Can a weekly operations report run end to end with standard Microsoft 365 tools?</dd></div>
+        <div><dt>Data</dt><dd>240 order records generated for this project, four regions, plus 12 form responses</dd></div>
+        <div><dt>Deliverable</dt><dd>Three flows as one importable solution and three single-flow packages, plus the Office Script</dd></div>
+        <div><dt>Tools</dt><dd>Power Automate, Office Scripts, Excel Online, SharePoint, Forms, Approvals, Outlook, Teams, Python</dd></div>
+        <div class="chk"><dt>Checks</dt><dd>Office Script and Python give identical output on all 240 rows; pytest covers rules and packages</dd></div>
+      </dl>
+
+      <dl class="kpis">
+        <div><dt>Shipped orders on time, in the weekly report</dt><dd>84.0%</dd></div>
+        <div><dt>Orders in the report, 219 shipped</dt><dd>240</dd></div>
         <div><dt>Exceptions routed for approval, 14 high severity</dt><dd>78</dd></div>
         <div><dt>Form requests accepted, 2 rejected with a reason</dt><dd>10 of 12</dd></div>
       </dl>
+    </header>
+
+    <figure class="plate">
+      <picture><source type="image/webp" srcset="images/cover-800.webp 800w, images/cover.webp 1200w" sizes="(min-width:1312px) 1184px, 100vw"><img src="images/cover.png" width="1200" height="675" alt="Project overview: three flows, weekly KPI report, exception approval and Forms intake, above figures of 240 orders, 84.0% shipped on time, 78 exceptions and 14 high severity." fetchpriority="high"></picture>
+      <figcaption><span class="plate-no">Fig. 1</span>The three flows and the report’s headline figures, rendered from the project data.</figcaption>
+    </figure>
+
+    <div class="g12 cs-body">
+      <nav class="toc-m" aria-label="Contents">
+        <details><summary>Contents</summary>
+          <ol>
+            <li><a href="#context"><span class="no">1</span>Context</a></li>
+            <li><a href="#objective"><span class="no">2</span>Objective</a></li>
+            <li><a href="#dataset"><span class="no">3</span>Dataset</a></li>
+            <li><a href="#tools"><span class="no">4</span>Tools</a></li>
+            <li><a href="#approach"><span class="no">5</span>Approach</a></li>
+            <li><a href="#implementation"><span class="no">6</span>Implementation</a></li>
+            <li><a href="#findings"><span class="no">7</span>Key findings</a></li>
+            <li><a href="#results"><span class="no">8</span>Results</a></li>
+            <li><a href="#visuals"><span class="no">9</span>Visuals</a></li>
+            <li><a href="#learned"><span class="no">10</span>What I learned</a></li>
+            <li><a href="#files"><span class="no">11</span>Files &amp; downloads</a></li>
+          </ol>
+        </details>
+      </nav>
+      <nav class="toc" aria-label="On this page">
+        <div>
+          <p class="lbl">Contents</p>
+          <ol>
+            <li><a href="#context"><span class="no">1</span>Context</a></li>
+            <li><a href="#objective"><span class="no">2</span>Objective</a></li>
+            <li><a href="#dataset"><span class="no">3</span>Dataset</a></li>
+            <li><a href="#tools"><span class="no">4</span>Tools</a></li>
+            <li><a href="#approach"><span class="no">5</span>Approach</a></li>
+            <li><a href="#implementation"><span class="no">6</span>Implementation</a></li>
+            <li><a href="#findings"><span class="no">7</span>Key findings</a></li>
+            <li><a href="#results"><span class="no">8</span>Results</a></li>
+            <li><a href="#visuals"><span class="no">9</span>Visuals</a></li>
+            <li><a href="#learned"><span class="no">10</span>What I learned</a></li>
+            <li><a href="#files"><span class="no">11</span>Files &amp; downloads</a></li>
+          </ol>
+        </div>
+      </nav>
+
+      <div class="cs-main">
+        <section class="part" id="context" aria-labelledby="h-context" data-reveal>
+          <h2 id="h-context"><span class="no">1</span>Context</h2>
+          <p class="intro">A weekly operations report has three recurring parts: compute the numbers, chase the exceptions, and take requests for changes. Each is a hand-off that can be automated with the tools already in Microsoft 365.</p>
+          <div class="prose">
+            <p>This project builds all three as cloud flows around one Excel table of orders, and keeps the business rules in one place so they can be tested outside Microsoft 365.</p>
+          </div>
+        </section>
+
+        <section class="part" id="objective" aria-labelledby="h-objective" data-reveal>
+          <h2 id="h-objective"><span class="no">2</span>Objective</h2>
+          <p class="intro">Can a weekly operations report run end to end with standard Microsoft 365 tools?</p>
+          <div class="prose">
+            <p>KPIs are computed from an Excel table and sent out without anyone opening the workbook; every flagged exception gets a named approver and escalates when nobody answers; report requests arrive through a form, and bad input is rejected.</p>
+          </div>
+        </section>
+
+        <section class="part" id="dataset" aria-labelledby="h-dataset" data-reveal>
+          <h2 id="h-dataset"><span class="no">3</span>Dataset</h2>
+          <div class="prose">
+            <p>Order records generated for this project by <code>src/make_sample_data.py</code>: 240 orders across four regions, as a CSV and as an Excel workbook with a table named <code>Orders</code>, plus 12 Microsoft Forms responses. The report date is 30 November 2026.</p>
+          </div>
+          <div class="scroller" role="region" aria-label="Business rules" tabindex="0">
+            <table>
+              <caption>Business rules, written once in the Office Script and once in <code>src/kpi_sim.py</code>.</caption>
+              <thead><tr><th scope="col">Flag</th><th scope="col" style="text-align:left">Rule</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>LATE</code></th><td class="txt">More than 2 days past the promised date (shipped late, or still open on the report date)</td></tr>
+                <tr><th scope="row"><code>HIGH_DISCOUNT</code></th><td class="txt">Discount above 20%</td></tr>
+                <tr><th scope="row"><code>MISSING_DATA</code></th><td class="txt">Blank customer or region, or amount of zero or less</td></tr>
+                <tr><th scope="row">High severity</th><td class="txt">Amount of 10,000 or more, or more than 7 days late; otherwise Medium</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="part" id="tools" aria-labelledby="h-tools" data-reveal>
+          <h2 id="h-tools"><span class="no">4</span>Tools</h2>
+          <dl class="tools-list">
+            <div><dt>Power Automate</dt><dd>Three cloud flows: recurrence, list-item and Forms triggers</dd></div>
+            <div><dt>Office Scripts</dt><dd>TypeScript in Excel for the web that computes KPIs and exceptions</dd></div>
+            <div><dt>Microsoft 365</dt><dd>SharePoint lists, Microsoft Forms, Approvals, Outlook and Teams connectors</dd></div>
+            <div><dt>Python, pytest</dt><dd>The same rules in <code>kpi_sim.py</code>, with tests; builds the import packages</dd></div>
+            <div><dt>Node</dt><dd>Runs the Office Script against the CSV and compares with Python</dd></div>
+          </dl>
+        </section>
+
+        <section class="part" id="approach" aria-labelledby="h-approach" data-reveal>
+          <h2 id="h-approach"><span class="no">5</span>Approach</h2>
+          <ol class="steps">
+            <li><p><b>Weekly KPI report.</b> Every Monday at 07:00 Eastern, run the <code>ComputeKpis</code> Office Script, build HTML tables, email the summary and post to Teams, and log each new exception to a SharePoint list. If the script fails, email the owner.</p></li>
+            <li><p><b>Exception approval.</b> A new exception item starts an approval. High severity: regional manager (48 h), then the operations director (48 h), then Expired. Medium: team lead (72 h), then regional manager (72 h). The outcome is written back to the item.</p></li>
+            <li><p><b>Forms intake.</b> Trim the fields, require a title and an order ID that is empty or looks like <code>SO-12345</code>, then create a request with a due date by priority, or email the requester what to fix.</p></li>
+            <li><p>A build script turns the flow definitions into importable zips: one package per flow and one unmanaged solution with all three.</p></li>
+          </ol>
+        </section>
+
+        <section class="part" id="implementation" aria-labelledby="h-implementation" data-reveal>
+          <h2 id="h-implementation"><span class="no">6</span>Implementation</h2>
+          <div class="prose">
+            <p>The flags are a few lines in the Office Script that flow 1 calls; <code>kpi_sim.py</code> applies the same rules in Python:</p>
+          </div>
+          <div class="code">
+            <div class="code__bar"><code>src/<wbr>office-scripts/<wbr>ComputeKpis.ts</code><span class="lbl">TypeScript</span></div>
+            <pre role="region" aria-label="Office Script excerpt" tabindex="0"><code><span class="m">const</span> LATE_GRACE_DAYS = 2;
+<span class="m">const</span> DISCOUNT_LIMIT = 0.2;
+<span class="m">const</span> HIGH_AMOUNT = 10000;
+<span class="m">const</span> HIGH_LATE_DAYS = 7;
+...
+    if (late &gt; LATE_GRACE_DAYS) reasons.push("LATE");
+    if (o.discount &gt; DISCOUNT_LIMIT) reasons.push("HIGH_DISCOUNT");
+    if (!o.customer || !o.region || o.amount &lt;= 0) reasons.push("MISSING_DATA");
+    ...
+      const high = o.amount &gt;= HIGH_AMOUNT || late &gt; HIGH_LATE_DAYS;</code></pre>
+          </div>
+          <h3 class="lbl" style="margin-top:var(--s4)">Checks</h3>
+          <ul class="checks">
+            <li><code>src/check_office_script.mjs</code> runs the Office Script in Node against the order CSV and asserts its output equals the Python output.</li>
+            <li><code>src/test_kpi_sim.py</code>: seven pytest tests for the grace-day and discount boundaries, severity, KPI arithmetic, escalation timing, form validation and an end-to-end run where region totals add up to 240 orders.</li>
+            <li><code>src/test_packages.py</code> opens every package zip, checks its manifest and connection references, and confirms the committed zips rebuild byte for byte.</li>
+          </ul>
+        </section>
+
+        <section class="part" id="findings" aria-labelledby="h-findings" data-reveal>
+          <h2 id="h-findings"><span class="no">7</span>Key findings</h2>
+          <ol class="findings">
+            <li><span class="fig">84.0%</span><p>Of 219 shipped orders, 84.0% arrived on time. Average lead time was 6.12 days; 21 orders were still open, 3 of them overdue.</p></li>
+            <li><span class="fig">78</span><p>Exceptions, 14 of them high severity. Flags: 55 high discount, 24 late, 6 missing data; an order can carry more than one.</p></li>
+            <li><span class="fig">87.0%</span><p>North had the best on-time rate, East the lowest at 80.0%; South 84.2%, West 83.0%.</p></li>
+            <li><span class="fig">10 of 12</span><p>Form requests accepted. The two rejected had a blank title and a malformed order ID.</p></li>
+          </ol>
+        </section>
+
+        <section class="part" id="results" aria-labelledby="h-results" data-reveal>
+          <h2 id="h-results"><span class="no">8</span>Results</h2>
+          <div class="scroller" role="region" aria-label="KPIs by region" tabindex="0">
+            <table>
+              <caption>Weekly report for 30 November 2026. Source: <code>data/processed/region_kpis.csv</code> and <code>summary.json</code>.</caption>
+              <thead><tr><th scope="col">Region</th><th scope="col">Orders</th><th scope="col">Shipped</th><th scope="col">On time</th><th scope="col">Lead, days</th><th scope="col">Exceptions</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">North</th><td>74</td><td>69</td><td>87.0%</td><td>6.09</td><td>21</td></tr>
+                <tr><th scope="row">South</th><td>64</td><td>57</td><td>84.2%</td><td>6.21</td><td>19</td></tr>
+                <tr><th scope="row">West</th><td>59</td><td>53</td><td>83.0%</td><td>6.08</td><td>21</td></tr>
+                <tr><th scope="row">East</th><td>43</td><td>40</td><td>80.0%</td><td>6.10</td><td>17</td></tr>
+                <tr><th scope="row">All</th><td>240</td><td>219</td><td>84.0%</td><td>6.12</td><td>78</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose"><p>Revenue in the period was $894,017. The Office Script and the Python code produce identical output on all 240 rows.</p></div>
+        </section>
+
+        <section class="part" id="visuals" aria-labelledby="h-visuals" data-reveal>
+          <h2 id="h-visuals"><span class="no">9</span>Visuals</h2>
+          <div class="g12 plates">
+            <figure style="grid-column:1/-1">
+              <picture><source type="image/webp" srcset="images/flow_1-weekly-kpi-report-800.webp 800w, images/flow_1-weekly-kpi-report.webp 1200w" sizes="(min-width:1100px) 880px, 100vw"><img src="images/flow_1-weekly-kpi-report.png" width="1200" height="842" loading="lazy" decoding="async" alt="Diagram of flow 1: weekly trigger, compose report date, run Office Script, then in parallel build region and high-severity tables, post to Teams, and for each exception check SharePoint and create an item; tables feed the summary email; a failure branch emails the owner."></picture>
+              <figcaption><span class="plate-no">Fig. 2</span><b>Flow 1, weekly KPI report.</b> Drawn from the flow definition.</figcaption>
+            </figure>
+            <figure style="grid-column:1/-1">
+              <picture><source type="image/webp" srcset="images/flow_2-exception-approval-800.webp 800w, images/flow_2-exception-approval.webp 1200w" sizes="(min-width:1100px) 880px, 100vw"><img src="images/flow_2-exception-approval.png" width="1200" height="902" loading="lazy" decoding="async" alt="Diagram of flow 2: on a new exception item, a condition on severity. High goes to the regional manager with a 48 hour timeout, then the director, then expired. Medium goes to the team lead with 72 hours, then the regional manager, then expired. Then update the item and email ops."></picture>
+              <figcaption><span class="plate-no">Fig. 3</span><b>Flow 2, approval with escalation on timeout.</b> Amber steps wait for a person.</figcaption>
+            </figure>
+            <figure style="grid-column:1/-1">
+              <picture><source type="image/webp" srcset="images/flow_3-forms-intake-800.webp 800w, images/flow_3-forms-intake.webp 1120w" sizes="(min-width:1100px) 880px, 100vw"><img src="images/flow_3-forms-intake.png" width="1120" height="844" loading="lazy" decoding="async" alt="Diagram of flow 3: new Forms response, get details, compose fields, condition on validity; valid creates a SharePoint item and confirms by email, invalid emails the requester."></picture>
+              <figcaption><span class="plate-no">Fig. 4</span><b>Flow 3, Forms intake with validation.</b></figcaption>
+            </figure>
+            <figure style="grid-column:1/-1">
+              <picture><source type="image/webp" srcset="images/summary_email-800.webp 800w, images/summary_email.webp 1200w" sizes="(min-width:1100px) 880px, 100vw"><img src="images/summary_email.png" width="1200" height="1065" loading="lazy" decoding="async" alt="Summary email: subject with 84.0% on time and 78 exceptions, KPI tiles, a by-region table and a table of the 14 high-severity exceptions."></picture>
+              <figcaption><span class="plate-no">Fig. 5</span><b>The weekly summary email.</b> KPI tiles, a region table and the high-severity exceptions, rendered from the project data.</figcaption>
+            </figure>
+            <figure style="grid-column:1/-1">
+              <picture><source type="image/webp" srcset="images/kpi_by_region-800.webp 800w, images/kpi_by_region.webp 1200w" sizes="(min-width:1100px) 880px, 100vw"><img src="images/kpi_by_region.png" width="1200" height="460" loading="lazy" decoding="async" alt="Bar charts by region. On time: North 87.0%, South 84.2%, West 83.0%, East 80.0%. Exceptions: North 21, West 21, South 19, East 17."></picture>
+              <figcaption><span class="plate-no">Fig. 6</span>On-time rate and exceptions by region.</figcaption>
+            </figure>
+            <figure style="grid-column:1/-1">
+              <picture><source type="image/webp" srcset="images/exceptions_by_reason-800.webp 800w, images/exceptions_by_reason.webp 1200w" sizes="(min-width:1100px) 880px, 100vw"><img src="images/exceptions_by_reason.png" width="1200" height="460" loading="lazy" decoding="async" alt="Exception flags by reason and severity. Late: 12 high, 12 medium. Discount above 20%: 6 high, 49 medium. Missing data: 0 high, 6 medium."></picture>
+              <figcaption><span class="plate-no">Fig. 7</span>Why orders were flagged, split by severity.</figcaption>
+            </figure>
+            <figure style="grid-column:1/-1">
+              <picture><source type="image/webp" srcset="images/weekly_on_time-800.webp 800w, images/weekly_on_time.webp 1200w" sizes="(min-width:1100px) 880px, 100vw"><img src="images/weekly_on_time.png" width="1200" height="460" loading="lazy" decoding="async" alt="Line chart of weekly on-time rate by week of promised date, from 64% in the week of 5 October to between 77% and 88% in the middle weeks and 100% in the last two weeks; the final week has one shipped order."></picture>
+              <figcaption><span class="plate-no">Fig. 8</span>Weekly on-time rate; n under each week is the number of shipped orders.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="part" id="learned" aria-labelledby="h-learned" data-reveal>
+          <h2 id="h-learned"><span class="no">10</span>What I learned</h2>
+          <ul class="learn">
+            <li><h3>Keep the rules where they can be tested.</h3><p>Flows are hard to unit-test. Putting the logic in an Office Script, mirrored in Python with pytest, makes boundaries like “exactly 2 days late” or “exactly 20% discount” checkable in seconds.</p></li>
+            <li><h3>Prove the two copies agree.</h3><p>Running the TypeScript in Node against the same CSV and asserting equal output turns “the same rules in two languages” from a claim into a check.</p></li>
+            <li><h3>Escalation is a timeout, not a loop.</h3><p>Approvals escalate through the action’s timeout setting (48 or 72 hours) and “run after: has timed out”, which keeps each flow linear and readable.</p></li>
+            <li><h3>Validate at the door.</h3><p>Rejecting a blank title or a malformed order ID in the intake flow, with an email that says what to fix, keeps bad rows out of the tracked list.</p></li>
+          </ul>
+        </section>
+
+        <section class="part" id="files" aria-labelledby="h-files" data-reveal>
+          <h2 id="h-files"><span class="no">11</span>Files &amp; downloads</h2>
+          <div class="prose"><p>Import the solution under Solutions, or a single flow under My flows › Import package (legacy), then map one connection per connector. The README in the source folder has the setup steps.</p></div>
+          <ul class="files">
+            <li><a href="package/PowerAutomateKpiReport_1_0_0_0.zip" download><code>package/PowerAutomateKpiReport_1_0_0_0.zip</code><span>All three flows as an unmanaged solution</span><span class="size">9.2 KB</span></a></li>
+            <li><a href="package/1-weekly-kpi-report_legacy_package.zip" download><code>package/1-weekly-kpi-report_legacy_package.zip</code><span>Flow 1, weekly KPI report</span><span class="size">4.8 KB</span></a></li>
+            <li><a href="package/2-exception-approval_legacy_package.zip" download><code>package/2-exception-approval_legacy_package.zip</code><span>Flow 2, exception approval</span><span class="size">3.8 KB</span></a></li>
+            <li><a href="package/3-forms-intake_legacy_package.zip" download><code>package/3-forms-intake_legacy_package.zip</code><span>Flow 3, Forms intake</span><span class="size">3.7 KB</span></a></li>
+            <li><a href="src/office-scripts/ComputeKpis.ts"><code>src/office-scripts/ComputeKpis.ts</code><span>Office Script that computes the KPIs and exceptions</span><span class="size">4.1 KB</span></a></li>
+            <li><a href="src/flows/1-weekly-kpi-report.json"><code>src/flows/1-weekly-kpi-report.json</code><span>Flow 1 definition</span><span class="size">11 KB</span></a></li>
+            <li><a href="src/flows/2-exception-approval.json"><code>src/flows/2-exception-approval.json</code><span>Flow 2 definition</span><span class="size">9.7 KB</span></a></li>
+            <li><a href="src/flows/3-forms-intake.json"><code>src/flows/3-forms-intake.json</code><span>Flow 3 definition</span><span class="size">7.0 KB</span></a></li>
+            <li><a href="src/kpi_sim.py"><code>src/kpi_sim.py</code><span>The same rules in Python</span><span class="size">7.0 KB</span></a></li>
+            <li><a href="src/test_kpi_sim.py"><code>src/test_kpi_sim.py</code><span>pytest tests for the rules</span><span class="size">2.8 KB</span></a></li>
+            <li><a href="src/check_office_script.mjs"><code>src/check_office_script.mjs</code><span>Runs the Office Script in Node and compares output</span><span class="size">1.6 KB</span></a></li>
+            <li><a href="src/build_packages.py"><code>src/build_packages.py</code><span>Builds the import zips</span><span class="size">11 KB</span></a></li>
+            <li><a href="src/test_packages.py"><code>src/test_packages.py</code><span>Validates every package zip</span><span class="size">3.3 KB</span></a></li>
+            <li><a href="src/make_sample_data.py"><code>src/make_sample_data.py</code><span>Generates the order records and form responses</span><span class="size">3.7 KB</span></a></li>
+            <li><a href="data/raw/orders_sample.xlsx" download><code>data/raw/orders_sample.xlsx</code><span>Order workbook with the <code>Orders</code> table</span><span class="size">16 KB</span></a></li>
+            <li><a href="data/raw/orders_sample.csv"><code>data/raw/orders_sample.csv</code><span>The same orders as CSV</span><span class="size">17 KB</span></a></li>
+            <li><a href="data/processed/summary.json"><code>data/processed/summary.json</code><span>KPIs, regions and exceptions quoted on this page</span><span class="size">14 KB</span></a></li>
+          </ul>
+          <p style="margin-top:var(--s3)"><a class="more" href="https://github.com/shreyas7019/shreyas7019.github.io/tree/main/projects/power-automate-report-workflow">Full source on GitHub <span class="arr" aria-hidden="true">&#8594;</span><span class="sr-only"> (external site)</span></a></p>
+        </section>
+      </div>
     </div>
 
-    <img class="cover" src="images/cover.png" width="1200" height="675" alt="Project overview: three flows, weekly KPI report, exception approval and Forms intake, above figures of 240 orders, 84.0% shipped on time, 78 exceptions and 14 high severity." fetchpriority="high">
-
-    <section class="part" aria-labelledby="question">
-      <h2 id="question">The question</h2>
-      <div><p>Can a weekly operations report run on its own with standard Microsoft 365 tools, so that KPIs are computed from an Excel table and sent out, every flagged exception reaches a named approver and escalates when ignored, and report requests come in through a form with bad input rejected?</p></div>
-    </section>
-
-    <section class="part" aria-labelledby="data">
-      <h2 id="data">Data</h2>
-      <div><p>Order records generated for this project (<a href="data/raw/orders_sample.csv">data/raw/orders_sample.csv</a>).</p></div>
-    </section>
-
-    <section class="part" aria-labelledby="approach">
-      <h2 id="approach">Approach</h2>
-      <div class="wide">
-        <div class="tbl">
-          <table>
-            <caption class="sr-only">The three flows</caption>
-            <thead><tr><th scope="col">Flow</th><th scope="col">Trigger</th><th scope="col">Steps</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">1. Weekly KPI report</th><td>Recurrence, Monday 07:00 ET</td><td>Run the <code>ComputeKpis</code> Office Script, parse its JSON, build HTML tables, email and post to Teams, log new exceptions to a SharePoint list; email the owner if the script fails.</td></tr>
-              <tr><th scope="row">2. Exception approval</th><td>New list item</td><td>High: regional manager (48 h), then director (48 h), then Expired. Medium: team lead (72 h), then regional manager (72 h), then Expired. Write the outcome back.</td></tr>
-              <tr><th scope="row">3. Forms intake</th><td>New Forms response</td><td>Trim and validate (title required, order ID like SO-12345), create a list item with a due date by priority, confirm or reject by email.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Rules: an order is late when it is more than two days past its promised date, a discount above 20% is flagged, and a blank customer or region or a non-positive amount counts as missing data. Severity is High when the amount is at least 10,000 or the order is more than seven days late. The same rules live in the Office Script and in <code>kpi_sim.py</code>; a Node check runs the TypeScript against a mock workbook and confirms identical output, and seven pytest tests cover the rule boundaries, escalation timing and form validation.</p>
-        <p>A build script turns the flow definitions into importable zips: one package per flow and one unmanaged solution with all three. After import, map each connector and point the flows at your own site, list, workbook, Teams channel and form.</p>
-      </div>
-    </section>
-
-    <section class="part" aria-labelledby="findings">
-      <h2 id="findings">What it shows</h2>
-      <div>
-        <ul class="list">
-          <li>For the report date 30 November 2026: 240 orders, $894,017 revenue, 219 shipped, 84.0% on time, 6.12 days average lead time, 21 open (3 overdue).</li>
-          <li>78 exceptions, 14 of them high severity. Flags: 55 high discount, 24 late, 6 missing data; an order can carry more than one.</li>
-          <li>On time by region: North 87.0%, South 84.2%, West 83.0%, East 80.0%.</li>
-          <li>The Forms intake accepted 10 of 12 requests and rejected two, one with a blank title and one with a malformed order ID.</li>
-          <li>The Office Script and the Python rules give identical output on all 240 rows.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="part" aria-labelledby="visuals">
-      <h2 id="visuals">Visuals</h2>
-      <div class="wide figs">
-        <figure>
-          <img src="images/flow_1-weekly-kpi-report.png" width="1200" height="842" loading="lazy" alt="Diagram of flow 1: weekly trigger, compose report date, run Office Script, then in parallel build region and high-severity tables, post to Teams, and for each exception check SharePoint and create an item; tables feed the summary email; a failure branch emails the owner.">
-          <figcaption>Flow 1, weekly KPI report, drawn from the flow definition.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/flow_2-exception-approval.png" width="1200" height="902" loading="lazy" alt="Diagram of flow 2: on a new exception item, a condition on severity. High goes to the regional manager with a 48 hour timeout, then the director, then expired. Medium goes to the team lead with 72 hours, then the regional manager, then expired. Then update the item and email ops.">
-          <figcaption>Flow 2, approval with escalation on timeout. Amber steps wait for a person.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/flow_3-forms-intake.png" width="1120" height="844" loading="lazy" alt="Diagram of flow 3: new Forms response, get details, compose fields, condition on validity; valid creates a SharePoint item and confirms by email, invalid emails the requester.">
-          <figcaption>Flow 3, Forms intake with validation.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/summary_email.png" width="1200" height="1065" loading="lazy" alt="Summary email: subject with 84.0% on time and 78 exceptions, KPI tiles, a by-region table and a table of the 14 high-severity exceptions.">
-          <figcaption>The weekly summary email: KPI tiles, a region table and the high-severity exceptions.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/kpi_by_region.png" width="1200" height="460" loading="lazy" alt="Bar charts by region. On time: North 87.0%, South 84.2%, West 83.0%, East 80.0%. Exceptions: North 21, West 21, South 19, East 17.">
-          <figcaption>On-time rate and exceptions by region.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/exceptions_by_reason.png" width="1200" height="460" loading="lazy" alt="Exception flags by reason and severity. Late: 12 high, 12 medium. Discount above 20%: 6 high, 49 medium. Missing data: 0 high, 6 medium.">
-          <figcaption>Why orders were flagged, split by severity.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/weekly_on_time.png" width="1200" height="460" loading="lazy" alt="Line chart of weekly on-time rate by week of promised date, from 64% in the week of 5 October to between 77% and 88% in the middle weeks and 100% in the last two weeks; the final week has one shipped order.">
-          <figcaption>Weekly on-time rate; n under each week is the number of shipped orders.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="part" aria-labelledby="files">
-      <h2 id="files">Files</h2>
-      <div class="wide">
-        <ul class="files">
-          <li><a href="package/PowerAutomateKpiReport_1_0_0_0.zip" download>package/PowerAutomateKpiReport_1_0_0_0.zip</a><span>All three flows as an unmanaged solution. Import under Solutions.</span></li>
-          <li><a href="package/1-weekly-kpi-report_legacy_package.zip" download>package/1-weekly-kpi-report_legacy_package.zip</a><span>Flow 1, weekly KPI report (import package)</span></li>
-          <li><a href="package/2-exception-approval_legacy_package.zip" download>package/2-exception-approval_legacy_package.zip</a><span>Flow 2, exception approval (import package)</span></li>
-          <li><a href="package/3-forms-intake_legacy_package.zip" download>package/3-forms-intake_legacy_package.zip</a><span>Flow 3, Forms intake (import package)</span></li>
-          <li><a href="src/office-scripts/ComputeKpis.ts">src/office-scripts/ComputeKpis.ts</a><span>Office Script that computes the KPIs and exceptions</span></li>
-          <li><a href="src/flows/1-weekly-kpi-report.json">src/flows/1-weekly-kpi-report.json</a><span>Flow 1 definition</span></li>
-          <li><a href="src/flows/2-exception-approval.json">src/flows/2-exception-approval.json</a><span>Flow 2 definition</span></li>
-          <li><a href="src/flows/3-forms-intake.json">src/flows/3-forms-intake.json</a><span>Flow 3 definition</span></li>
-          <li><a href="src/kpi_sim.py">src/kpi_sim.py</a><span>The same rules in Python</span></li>
-          <li><a href="src/test_kpi_sim.py">src/test_kpi_sim.py</a><span>pytest tests for the rules</span></li>
-          <li><a href="src/check_office_script.mjs">src/check_office_script.mjs</a><span>Runs the Office Script in Node and compares output</span></li>
-          <li><a href="src/build_packages.py">src/build_packages.py</a><span>Builds the import zips</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <nav class="case-end" aria-label="Project links">
-      <a href="https://github.com/shreyas7019/shreyas7019.github.io/tree/main/projects/power-automate-report-workflow">Source on GitHub</a>
-      <a href="../../#work">Back to all work</a>
+    <nav class="g12 pager" aria-label="More case studies">
+      <a class="prev" href="../powerbi-energy-emissions/"><span class="kicker">Previous · 02</span><span class="t">Global Energy &amp; CO2 Executive Dashboard</span></a>
+      <a class="next" href="../python-demand-forecasting/"><span class="kicker">Next · 04</span><span class="t">Forecasting Hourly Bike-Rental Demand</span></a>
     </nav>
+
+    <section class="g12 cs-contact" aria-labelledby="cs-contact-title">
+      <h2 class="serif" id="cs-contact-title">Questions about this workflow, or a role where it fits?</h2>
+      <div>
+        <a class="btn btn--ink" href="mailto:shreyas.a7019@gmail.com">Email me</a>
+        <a class="btn btn--line" href="https://www.linkedin.com/in/shreyas7019/">LinkedIn<span class="sr-only"> (external site)</span></a>
+      </div>
+    </section>
   </main>
 
-  <footer class="wrap"><div class="foot"><span>© 2026 Shreyas Adyanthaya</span><a href="mailto:shreyas.a7019@gmail.com">shreyas.a7019@gmail.com</a></div></footer>
+  <footer class="colophon">
+    <div class="wrap">
+      <span>© 2026 Shreyas Adyanthaya</span>
+      <a href="mailto:shreyas.a7019@gmail.com">shreyas.a7019@gmail.com</a>
+      <a href="../../">Home</a>
+    </div>
+  </footer>
 </body>
 </html>
